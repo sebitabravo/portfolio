@@ -1,0 +1,42 @@
+---
+// Resolución — pausa editorial entre Proyectos y Experiencia (landing-page-design §B11):
+// el manifiesto de t.story se ilumina palabra por palabra al cruzar el viewport con
+// IntersectionObserver + rAF. Sin JS o con movimiento reducido queda al 100% desde el inicio.
+import { getTranslations, type Locale } from "@/lib/i18n"
+
+interface Props {
+  locale?: Locale
+}
+
+const { locale = "es" } = Astro.props
+const t = getTranslations(locale)
+---
+
+<section class="statement" aria-label={t.story.label} data-statement>
+  <div class="wrap">
+    <p class="statement-text">
+      {
+        t.story.acts.map((line) => (
+          <span class="statement-line">
+            {line.split(" ").map((word, idx, list) => (
+              <>
+                <span class="st-w" data-st-word>
+                  {word}
+                </span>
+                {idx < list.length - 1 ? " " : ""}
+              </>
+            ))}
+          </span>
+        ))
+      }
+    </p>
+  </div>
+</section>
+
+<script>
+  import { setupStatement, teardownStatement } from "@/scripts/statement"
+
+  setupStatement()
+  document.addEventListener("astro:page-load", setupStatement)
+  document.addEventListener("astro:before-swap", teardownStatement)
+</script>

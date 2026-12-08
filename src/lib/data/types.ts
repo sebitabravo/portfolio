@@ -44,6 +44,8 @@ export interface Project {
   title: string
   tagline: string
   description: string
+  /** Etiqueta breve de dominio para el índice del escenario (p. ej. "Salud · PWA"). */
+  domain?: string
   stage: ProjectStage
   tags: string[]
   /** Bandera del diseño (DESIGN.md §10): presencia del proyecto fuera del escenario del home. */

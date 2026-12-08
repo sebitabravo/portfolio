@@ -15,7 +15,7 @@
     "formation": "Education",
     "linkedin": "LinkedIn",
     "cta": "Let's talk",
-    "links": "links"
+    "links": "Links"
   },
   "boot": {
     "version": "Developer portfolio · Version 2.6",
@@ -31,12 +31,18 @@
     "specialization": "Production web · Applied ML",
     "language": "English C1",
     "metaLabel": "Availability and location",
-    "intro": "I turn ideas into production web platforms and apply Machine Learning to real-world problems, from concept to deployment.",
+    "intro": "I build production web platforms, applied AI systems, and fast browser software.",
     "contact": "Contact",
     "available": "Available for work",
     "downloadCv": "Download CV",
     "timezone": "Chile",
-    "viewProjects": "View projects"
+    "viewProjects": "View projects",
+    "proofLabel": "Verifiable highlights",
+    "proof": [
+      { "value": "7", "label": "platforms on stage" },
+      { "value": "94.1%", "label": "industrial ML F1-Score" },
+      { "value": "100/100", "label": "production Lighthouse" }
+    ]
   },
   "story": {
     "label": "From concept to deployment",
@@ -107,7 +113,7 @@
   },
   "work": {
     "title": "Experience",
-    "currently": "Currently...",
+    "currently": "Currently…",
     "viewMore": "View more →",
     "viewCaseStudy": "Read case study",
     "period": "Period",
@@ -115,7 +121,7 @@
     "company": "Company",
     "mode": "Type",
     "timeline": "Between contracts: 2023–2026 · Computer Engineering at INACAP and production personal projects.",
-    "noExperience": "Work experience coming soon..."
+    "noExperience": "Work experience coming soon…"
   },
   "contact": {
     "headline": "Had enough reading?",

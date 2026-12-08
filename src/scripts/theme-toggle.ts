@@ -7,6 +7,11 @@ import { sound } from "./sound/engine"
 
 const THEME_KEY = "sb-theme"
 
+function syncThemeColor(theme: string): void {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+  if (meta) meta.content = theme === "light" ? "#ffffff" : "#000000"
+}
+
 let themeCleanup: (() => void) | null = null
 
 export function initThemeToggle(): void {
@@ -21,11 +26,13 @@ export function initThemeToggle(): void {
   themeCleanup = null
 
   button.dataset.themeBound = "true"
+  syncThemeColor(document.documentElement.dataset.theme ?? "dark")
 
   const onToggle = (): void => {
     const root = document.documentElement
     const next = root.dataset.theme === "light" ? "dark" : "light"
     root.dataset.theme = next
+    syncThemeColor(next)
     try {
       localStorage.setItem(THEME_KEY, next)
     } catch {

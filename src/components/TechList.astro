@@ -16,7 +16,7 @@ const { items, label } = Astro.props
     items.map((item) => (
       <li>
         {techIcons[item] && <Icon icon={techIcons[item]} size={14} />}
-        <span>{item}</span>
+        <span translate={techIcons[item] ? "no" : undefined}>{item}</span>
       </li>
     ))
   }

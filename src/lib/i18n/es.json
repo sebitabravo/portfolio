@@ -15,7 +15,7 @@
     "formation": "Formación",
     "linkedin": "LinkedIn",
     "cta": "Hablemos",
-    "links": "links"
+    "links": "Links"
   },
   "boot": {
     "version": "Portfolio de desarrollo · Versión 2.6",
@@ -31,12 +31,18 @@
     "specialization": "Web en producción · ML aplicado",
     "language": "Inglés C1",
     "metaLabel": "Disponibilidad y ubicación",
-    "intro": "Convierto ideas en plataformas web en producción y aplico Machine Learning a problemas reales, del concepto al despliegue.",
+    "intro": "Construyo plataformas web en producción, sistemas con IA y herramientas que corren rápido en el navegador.",
     "contact": "Contactar",
     "available": "Disponible para trabajar",
     "downloadCv": "Descargar CV",
     "timezone": "Chile",
-    "viewProjects": "Ver proyectos"
+    "viewProjects": "Ver proyectos",
+    "proofLabel": "Indicadores verificables",
+    "proof": [
+      { "value": "7", "label": "plataformas en el escenario" },
+      { "value": "94.1%", "label": "F1-Score en ML industrial" },
+      { "value": "100/100", "label": "Lighthouse en producción" }
+    ]
   },
   "story": {
     "label": "Del concepto al despliegue",
@@ -111,7 +117,7 @@
   },
   "work": {
     "title": "Experiencia",
-    "currently": "Actualmente...",
+    "currently": "Actualmente…",
     "viewMore": "Ver más →",
     "viewCaseStudy": "Ver caso de estudio",
     "period": "Periodo",
@@ -119,7 +125,7 @@
     "company": "Empresa",
     "mode": "Modalidad",
     "timeline": "Entre contratos: 2023–2026 · Ingeniería Informática en INACAP y proyectos personales en producción.",
-    "noExperience": "Experiencia laboral próximamente..."
+    "noExperience": "Experiencia laboral próximamente…"
   },
   "contact": {
     "headline": "¿Suficiente lectura?",

@@ -1,0 +1,186 @@
+---
+// Resolución — hub de enlaces (/links y /en/links): tarjeta centrada con perfil,
+// filas .lk con ícono, descripción y acción clara, copia rápida de email y utilidades
+// de YouTube / vista previa plegadas por defecto para mantener la portada limpia.
+import { Image } from "astro:assets"
+
+import perfilImage from "@/assets/perfil.jpeg"
+import Icon from "@/components/Icon.astro"
+import Layout from "@/layouts/Layout.astro"
+import { personalInfo } from "@/lib/data"
+import { hubContent } from "@/lib/data/links"
+import { createStaticAlternates, getTranslations, type Locale } from "@/lib/i18n"
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getTranslations(locale)
+const c = hubContent[locale]
+const canonicalUrl = locale === "es" ? "https://sebita.dev/links" : "https://sebita.dev/en/links"
+const alternates = createStaticAlternates(locale, "https://sebita.dev/links", "https://sebita.dev/en/links")
+const [mailUser, mailDomain] = personalInfo.email.split("@")
+---
+
+<Layout
+  title={c.metaTitle}
+  description={c.metaDescription}
+  locale={locale}
+  minimalNav
+  canonicalUrl={canonicalUrl}
+  alternates={alternates}
+>
+  <main id="main-content">
+    <section class="hub-page" aria-labelledby="h-links">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap hub">
+        <div class="hub-card">
+          <header class="hub-head">
+            <div class="hub-avatar">
+              <Image
+                src={perfilImage}
+                alt={personalInfo.displayName}
+                width={184}
+                height={184}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <p class="hub-role small">{c.role.toLowerCase()}</p>
+            <h1 id="h-links" class="hub-title" data-load-resolve translate="no">{personalInfo.displayName}</h1>
+            <p class="hub-lead">{c.lead}</p>
+            <div class="hub-meta small">
+              {
+                personalInfo.available && (
+                  <span>
+                    <span class="dot" aria-hidden="true" />
+                    {t.hero.available}
+                  </span>
+                )
+              }
+              <span>{t.hero.timezone}</span>
+            </div>
+          </header>
+
+          <div class="hub-links-wrap" aria-labelledby="h-links-list">
+            <h2 id="h-links-list" class="sr">{c.linksHeading}</h2>
+            <div class="hub-list">
+              {
+                c.links.map((link) => (
+                  <a
+                    class={link.featured ? "lk featured" : "lk"}
+                    href={link.href}
+                    download={link.download ? true : undefined}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "me noopener noreferrer" : undefined}
+                  >
+                    <span class="lk-ico" aria-hidden="true">
+                      <Icon name={link.icon} size={20} />
+                    </span>
+                    <span class="lk-body">
+                      <span class="t">{link.title}</span>
+                      <span class="d">{link.description}</span>
+                    </span>
+                    <span class="u">
+                      <span class="u-label">{link.action}</span>
+                      <span class="u-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="hub-card-foot">
+            <button
+              class="hub-mail"
+              id="mail"
+              type="button"
+              aria-label={c.emailAria}
+              data-email={personalInfo.email}
+              data-copied={c.emailCopied}
+              data-failed={c.emailFailed}
+              data-ok={t.contact.copied}
+              data-error={t.contact.copyError}
+            >
+              <span class="hub-mail-main">
+                <Icon name="mail" size={16} />
+                <span class="hub-mail-addr">
+                  <span>{mailUser}</span><span aria-hidden="true">@</span><span>{mailDomain}</span>
+                </span>
+              </span>
+              <span class="hub-mail-action small" id="mail-u">{c.emailAction}</span>
+            </button>
+            <p class="sr" id="mail-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <details class="hub-tools">
+          <summary class="hub-tools-summary small">
+            <span>{c.toolsSummary}</span>
+            <span class="hub-tools-chev" aria-hidden="true">
+              <Icon name="chevron-down" size={16} />
+            </span>
+          </summary>
+          <div class="hub-tools-body">
+            <div class="hub-tools-sec" aria-labelledby="h-youtube">
+              <h2 id="h-youtube">{c.youtubeHeading}</h2>
+              <p class="hub-note">{c.youtubeNote}</p>
+              {
+                c.blocks.map((block) => (
+                  <div class="hub-snippet">
+                    <h3>{block.label}</h3>
+                    <pre class="copyblock" id={block.id} tabindex="0" set:text={block.content} />
+                    <button
+                      class={`btn ${block.variant}`}
+                      type="button"
+                      data-copy={block.id}
+                      data-copied={t.blog.copied}
+                      data-retry={t.blog.retry}
+                      data-ok={c.textCopied}
+                    >
+                      {block.button}
+                    </button>
+                  </div>
+                ))
+              }
+              <p class="sr" id="copy-status" role="status" aria-live="polite"></p>
+            </div>
+            <div class="hub-tools-sec hub-preview">
+              <h3>{c.previewHeading}</h3>
+              <img
+                src={`/og/${locale}/links.svg`}
+                width="1200"
+                height="630"
+                alt={c.previewAlt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import { setupDotField, teardownDotField } from "@/scripts/dot-field"
+  import { setupHub } from "@/scripts/hub"
+  import { setupPageResolve } from "@/scripts/page-resolve"
+
+  setupHub()
+  setupPageResolve()
+  setupDotField()
+  document.addEventListener("astro:page-load", () => {
+    setupHub()
+    setupPageResolve()
+    setupDotField()
+  })
+  document.addEventListener("astro:before-swap", () => {
+    teardownDotField()
+  })
+</script>

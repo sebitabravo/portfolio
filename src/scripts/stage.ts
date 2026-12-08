@@ -106,6 +106,18 @@ function focusShot(panel: HTMLElement, ctx: StageContext): void {
     })
 }
 
+function syncStageUrl(slug: string, isFirst: boolean): void {
+  try {
+    const url = new URL(window.location.href)
+    const param = document.documentElement.lang === "en" ? "project" : "proyecto"
+    if (isFirst) url.searchParams.delete(param)
+    else url.searchParams.set(param, slug)
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`)
+  } catch {
+    /* entorno sin History API mutable */
+  }
+}
+
 function select(slug: string, ctx: StageContext, user: boolean): void {
   const index = ctx.tabs.findIndex((tab) => tab.dataset.slug === slug)
   if (index === -1) return
@@ -118,7 +130,10 @@ function select(slug: string, ctx: StageContext, user: boolean): void {
   ctx.panels.forEach((p, i) => {
     p.hidden = i !== index
   })
-  if (user) sound.play("shutter")
+  if (user) {
+    sound.play("shutter")
+    syncStageUrl(slug, index === 0)
+  }
   countMetrics(panel, ctx)
   focusShot(panel, ctx)
 }
@@ -149,17 +164,25 @@ export function setupStage(): void {
     })
     tab.addEventListener("focus", () => select(tab.dataset.slug ?? "", ctx, false))
     tab.addEventListener("keydown", (e) => {
-      const delta = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0
+      const delta =
+        e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0
       if (delta === 0 && e.key !== "Home" && e.key !== "End") return
       e.preventDefault()
       const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + delta + tabs.length) % tabs.length
       tabs[next].focus()
+      tabs[next].scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" })
     })
   })
 
-  // Estado inicial: primer proyecto visible, métricas cuentan solo si hay motion.
-  const first = ctx.panels[0]
-  if (first && !first.hidden) countMetrics(first, ctx)
+  // Estado inicial: si viene ?proyecto=<slug> o ?project=<slug>, abre ese proyecto directo.
+  const params = new URLSearchParams(window.location.search)
+  const requested = params.get("proyecto") ?? params.get("project")
+  if (requested && tabs.some((tab) => tab.dataset.slug === requested)) {
+    select(requested, ctx, false)
+  } else {
+    const first = ctx.panels[0]
+    if (first && !first.hidden) countMetrics(first, ctx)
+  }
 
   teardown = () => {
     for (const timer of ctx.focusTimers.values()) clearInterval(timer)

@@ -31,7 +31,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     stageOrder: 0,
     status: "demo",
     publishDate: new Date("2026-12-05"),
-    githubUrl: "https://github.com/sebitabravo/kintumed",
+    githubUrl: undefined,
     liveUrl: "https://kintumed.vercel.app",
     order: 0,
     es: {

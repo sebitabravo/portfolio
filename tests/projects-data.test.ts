@@ -30,24 +30,44 @@ describe("projects data", () => {
 
     expect(english.map(sharedFacts)).toEqual(spanish.map(sharedFacts))
     expect(spanish.map((project) => [project.slug, project.blogSlug])).toEqual([
+      ["kintumed", undefined],
+      ["nodo", undefined],
+      ["breach-protocol", undefined],
       ["copiloto", "copiloto-recepcion-hotel-ia-local"],
-      ["manttoai", "manttoai-ml-iot-random-forest"],
-      ["vulcania", "vulcania-monitoreo-volcanico-comunitario"],
-      ["rapido-sur", "rapido-sur-erp-mantenimiento-flotas"],
       ["wenuke", "wenuke-asistente-climatico-whatsapp"],
+      ["vulcania", "vulcania-monitoreo-volcanico-comunitario"],
+      ["manttoai", "manttoai-ml-iot-random-forest"],
+      ["rapido-sur", "rapido-sur-erp-mantenimiento-flotas"],
     ])
     expect(english.map((project) => [project.slug, project.blogSlug])).toEqual([
+      ["kintumed", undefined],
+      ["nodo", undefined],
+      ["breach-protocol", undefined],
       ["copiloto", "copiloto-recepcion-hotel-ia-local-en"],
-      ["manttoai", "manttoai-ml-iot-random-forest-en"],
-      ["vulcania", "vulcania-monitoreo-volcanico-comunitario-en"],
-      ["rapido-sur", "rapido-sur-erp-mantenimiento-flotas"],
       ["wenuke", "wenuke-asistente-climatico-whatsapp"],
+      ["vulcania", "vulcania-monitoreo-volcanico-comunitario-en"],
+      ["manttoai", "manttoai-ml-iot-random-forest-en"],
+      ["rapido-sur", "rapido-sur-erp-mantenimiento-flotas"],
     ])
     expect(spanish.map((project) => project.slug).sort()).toEqual([
-      "copiloto", "manttoai", "rapido-sur", "vulcania", "wenuke",
+      "breach-protocol",
+      "copiloto",
+      "kintumed",
+      "manttoai",
+      "nodo",
+      "rapido-sur",
+      "vulcania",
+      "wenuke",
     ])
     expect(spanish.slice().sort((a, b) => a.order - b.order).map((project) => project.slug)).toEqual([
-      "copiloto", "vulcania", "wenuke", "manttoai", "rapido-sur",
+      "kintumed",
+      "nodo",
+      "breach-protocol",
+      "copiloto",
+      "wenuke",
+      "vulcania",
+      "manttoai",
+      "rapido-sur",
     ])
   })
 

@@ -8,7 +8,7 @@ export const personalInfo = {
   descriptionEn:
     "Full-Stack Developer. I build production web platforms with React, TypeScript, IoT and Machine Learning. English C1.",
   email: "sebitabravocontacto@gmail.com",
-  location: "Chile 🇨🇱",
+  location: "Chile",
   available: true,
 }
 

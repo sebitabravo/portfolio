@@ -55,10 +55,12 @@
     color var(--t-feedback),
     transform var(--t-feedback);
 }
-.nav-main a:hover,
-.controls > *:hover {
-  background: var(--fill);
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .nav-main a:hover,
+  .controls > *:hover {
+    background: var(--fill);
+    color: var(--fg);
+  }
 }
 .nav-main a[aria-disabled="true"] {
   cursor: default;
@@ -120,6 +122,9 @@
     grid-template-columns: auto 1fr auto;
     column-gap: 32px;
   }
+  .site-header.is-minimal .wrap {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
   .nav-main {
     grid-column: 2;
     grid-row: 1;
@@ -161,22 +166,24 @@
   background: var(--fg);
   color: var(--bg);
 }
-.btn.primary:hover {
-  background: var(--bg);
-  color: var(--fg);
-}
-.btn.ghost:hover {
-  background: var(--fg);
-  color: var(--bg);
-}
 .btn.sm {
   height: 32px;
   padding: 0 12px;
   border-color: var(--line);
 }
-.btn.sm:hover {
-  border-color: var(--fg);
-  background: var(--fill);
+@media (hover: hover) and (pointer: fine) {
+  .btn.primary:hover {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .btn.ghost:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btn.sm:hover {
+    border-color: var(--fg);
+    background: var(--fill);
+  }
 }
 
 /* ---------- Íconos y chips de tecnología ---------- */
@@ -247,9 +254,11 @@
     border-color var(--t-feedback),
     transform var(--t-feedback);
 }
-.chip:hover {
-  border-color: var(--fg);
-  background: var(--fill);
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    border-color: var(--fg);
+    background: var(--fill);
+  }
 }
 .chip[aria-pressed="true"] {
   background: var(--fg);
@@ -328,6 +337,11 @@
 }
 html.motion .reveal.in .mark {
   animation: blink 480ms steps(2, end) 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.motion .reveal.in .mark {
+    animation: none;
+  }
 }
 .row .main {
   min-width: 0;
@@ -438,8 +452,10 @@ html.motion .reveal.in .mark {
   white-space: pre;
   min-height: 1em;
 }
-.mail:hover {
-  background: var(--fill);
+@media (hover: hover) and (pointer: fine) {
+  .mail:hover {
+    background: var(--fill);
+  }
 }
 .mail-hint {
   color: var(--fg-faint);
@@ -465,6 +481,7 @@ html.motion .reveal.in .mark {
 footer {
   border-top: 1px solid var(--line);
   padding-block: 32px;
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
   color: var(--fg-faint);
   font-size: var(--fs-small);
 }
@@ -491,50 +508,136 @@ footer nav {
   }
 }
 
-/* ---------- Links: filas del hub ---------- */
+/* ---------- Links: tarjetas del hub ---------- */
 .lk {
   position: relative;
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 8px;
+  column-gap: 16px;
   width: 100%;
-  min-height: 64px;
-  padding: 8px 8px 8px 0;
-  border-top: 1px solid var(--line);
+  min-height: 72px;
+  padding: 16px 20px;
+  background: var(--bg);
+  border: 1px solid var(--line);
   text-decoration: none;
   text-align: left;
   transition:
     background-color var(--t-feedback),
+    border-color var(--t-feedback),
     transform var(--t-feedback);
 }
-.lk::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  margin-left: 8px;
-  background: var(--fg);
-  opacity: 0;
-  transition: opacity var(--t-feedback);
+.lk.featured {
+  border-color: var(--fg-faint);
 }
-.lk:hover {
+.lk:focus-visible {
+  border-color: var(--fg);
   background: var(--fill);
 }
-.lk:hover::before,
-.lk:focus-visible::before {
-  opacity: 1;
+.lk-ico {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--fg-muted);
+  flex: none;
+  transition:
+    background-color var(--t-feedback),
+    border-color var(--t-feedback),
+    color var(--t-feedback);
+}
+.lk.featured .lk-ico {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.lk:focus-visible .lk-ico {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.lk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 .lk .t {
   font-family: var(--pixel);
-  font-size: 1.5rem;
-  line-height: 32px;
+  font-size: 1.25rem;
+  line-height: 24px;
+  color: var(--fg);
+}
+.lk .d {
+  font-size: var(--fs-small);
+  line-height: 19px;
+  color: var(--fg-muted);
 }
 .lk .u {
-  color: var(--fg-faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-muted);
   font-size: var(--fs-small);
   line-height: 20px;
   text-align: right;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  flex: none;
+  transition: color var(--t-feedback);
+}
+.lk.featured .u,
+.lk:focus-visible .u {
+  color: var(--fg);
+}
+.lk .u-arrow {
+  display: inline-block;
+  transition: transform var(--t-feedback);
+}
+.lk:focus-visible .u-arrow {
+  transform: translateX(3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lk:hover {
+    border-color: var(--fg);
+    background: var(--fill);
+  }
+  .lk:hover .lk-ico {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .lk:hover .u {
+    color: var(--fg);
+  }
+  .lk:hover .u-arrow {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 520px) {
+  .lk {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    padding: 14px;
+    min-height: 64px;
+  }
+  .lk-ico {
+    width: 36px;
+    height: 36px;
+  }
+  .lk .u-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .lk .u-arrow {
+    font-size: 18px;
+    line-height: 1;
+  }
 }
 .lk[aria-disabled="true"] {
   cursor: default;
@@ -543,8 +646,68 @@ footer nav {
   color: var(--fg-faint);
 }
 .lk[aria-disabled="true"]:hover {
-  background: none;
+  background: var(--bg);
+  border-color: var(--line);
 }
-.lk[aria-disabled="true"]:hover::before {
-  opacity: 0;
+.hub-mail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  max-width: 100%;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  color: var(--fg-muted);
+  font-size: var(--fs-small);
+  line-height: 20px;
+  transition:
+    border-color var(--t-feedback),
+    background-color var(--t-feedback),
+    color var(--t-feedback),
+    transform var(--t-feedback);
+}
+.hub-mail:focus-visible {
+  border-color: var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+.hub-mail:active {
+  transform: translateY(2px);
+}
+.hub-mail-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.hub-mail-addr {
+  overflow-wrap: anywhere;
+}
+.hub-mail-action {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  transition:
+    border-color var(--t-feedback),
+    background-color var(--t-feedback),
+    color var(--t-feedback);
+}
+.hub-mail:focus-visible .hub-mail-action {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hub-mail:hover {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .hub-mail:hover .hub-mail-action {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
 }

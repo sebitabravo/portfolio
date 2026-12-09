@@ -7,6 +7,8 @@ topic: "ia-datos"
 image: "wenuke"
 ---
 
+import Diagram from "@/components/blog/Diagram.astro"
+
 Los pequeños agricultores de La Araucanía toman decisiones que definen su cosecha — cuándo sembrar, cuándo fumigar, cuándo proteger contra la helada — con la información del noticiero de la tele o de la radio. Una helada no pronosticada puede costarles hasta el 30% de su producción anual.
 
 No tienen acceso a datos climáticos precisos por ubicación. Las apps que existen asumen smartphones modernos, conectividad permanente y cierta alfabetización digital. Pero WhatsApp es distinto: funciona hasta con señal 3G, no consume datos apenas, no hay que instalar nada, no tiene curva de aprendizaje. Está en todos lados — incluso en zonas rurales donde no llega bien la señal.
@@ -76,12 +78,9 @@ El scheduler es un loop `asyncio` que cada 6 horas evalúa las reglas por cultiv
 
 ## Arquitectura
 
-<div class="note">
-  <p><strong>FastAPI (webhook handler + REST API)</strong> → Twilio WhatsApp Business API → Groq LLM (Llama 3.1 70B) → Open-Meteo API (datos climáticos) → Turso DB (libsql, edge).</p>
-  <p>APScheduler para alertas programadas cada 6 horas.</p>
-  <p>Fallback offline con reglas expertas si no hay API key de Groq disponible.</p>
-  <p>Vercel para hosting serverless del frontend informativo. GitHub Actions: ruff + mypy + pytest.</p>
-</div>
+<Diagram id="wenuke" locale="es" />
+
+FastAPI atiende tanto el webhook directo de **WhatsApp Business Cloud API (Meta Graph v21.0)** como el loop `asyncio` cada 6 horas que cruza **Open-Meteo** y **ODEPA** con las parcelas guardadas en **Turso / aiosqlite**. Cuando hay conectividad y clave, redacta con **Groq Llama 3.1 70B**; si no, responde el motor de reglas agronómicas offline.
 
 ## Resultados
 
@@ -97,7 +96,7 @@ El scheduler es un loop `asyncio` que cada 6 horas evalúa las reglas por cultiv
 - **WhatsApp como plataforma de delivery** tiene tasas de engagement mucho más altas que apps propias en zonas rurales. Funciona con 3G, no consume datos apenas, no tiene curva de aprendizaje.
 - **Prompt engineering con ejemplos del dominio (few-shot)** fue más efectivo que fine-tuning para adaptar el LLM a terminología agrícola chilena. Iterar prompts es más rápido y barato que preparar datasets de fine-tuning.
 - **Turso (libsql) en edge** da latencias de lectura `<1ms` pero las escrituras son más lentas que PostgreSQL tradicional. Ideal para cargas read-heavy como preferencias de usuario. Para serverless, SQLite sobre HTTP evita el problema de conexiones persistentes.
-- **APScheduler en el mismo proceso FastAPI** funciona para alertas simples con pocos usuarios. Para escala mayor, separar scheduler a un worker independiente con Redis o BullMQ.
+- **El loop `asyncio` dentro del mismo proceso FastAPI** funciona bien para alertas simples con pocos usuarios. Para escala mayor, conviene mover las alertas a un worker dedicado o cron externo con cola.
 - **El español chileno importa más de lo que parece.** Los agricultores responden mejor cuando el bot habla como un vecino, no como un informe meteorológico. La personalización del tono no es un lujo — es accesibilidad cultural.
 
 ## Código abierto

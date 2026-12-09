@@ -1,0 +1,47 @@
+---
+title: "Nodo: checkout chileno con Flow.cl, contrato legal y dropshipping firmado con HMAC"
+description: "E-commerce de accesorios Mac en Chile con Next.js 16, Neon Postgres, validación de RUT módulo 11, webhooks Flow.cl HMAC-SHA256, Resend (Ley 19.496) y despacho blindDropship con filtro SSRF."
+publishDate: 2026-11-29
+tags: ["Next.js", "TypeScript", "PostgreSQL", "Flow.cl", "Resend", "E-commerce"]
+topic: "web"
+image: "nodo"
+translationKey: "nodo"
+---
+
+import Diagram from "@/components/blog/Diagram.astro"
+
+La mayoría de los proyectos de e-commerce de portafolio terminan en un botón que dice «Comprar» y cambia un estado en memoria. En Chile, vender en serio implica varias piezas incómodas: validar RUT en checkout, calcular despacho por región, firmar solicitudes contra pasarelas locales como Flow.cl, entregar copia íntegra del contrato al consumidor (Ley 19.496) y despachar al proveedor sin exponer tu margen ni abrir un vector SSRF.
+
+Construí **Nodo** como tienda de accesorios de escritorio para Mac con todo ese circuito funcionando de punta a punta, incluyendo modo dual: **Neon Postgres** en producción y respaldo local en memoria para levantar la demo sin credenciales.
+
+## Stack y flujo transaccional
+
+| Capa | Tecnología |
+|------|------------|
+| Frontend y API | Next.js 16 (App Router) + TypeScript + Route Handlers (`/api/*`) |
+| Base de datos | Neon PostgreSQL (`db/schema.sql`) con fallback local automático |
+| Pagos | Flow.cl API v1 con firma oficial `HMAC-SHA256` y webhook `/api/flow/*` |
+| Autenticación | Contraseñas con `scrypt` + salt, cookies `HttpOnly` firmadas `HMAC-SHA256` |
+| Correo y legal | Resend API con contrato Ley 19.496, retracto (10 días) y garantía (6 meses) |
+| Despacho | Motor `blindDropship` por email y/o webhook HTTPS con `X-NODO-Signature` |
+
+<Diagram id="nodo" locale="es" />
+
+## Decisiones técnicas clave
+
+**Verificador de compatibilidad antes del carro.** El mayor motivo de devolución en hubs USB-C y cables de video para Mac es comprar el accesorio equivocado para el chip. `/compatibilidad` cruza 23 modelos de Mac con especificaciones verificadas de Apple y TP-Link antes de llegar al checkout.
+
+**Checkout adaptado a operación chilena.** El formulario valida el RUT con dígito verificador módulo 11, calcula envío según región y genera la vista previa del correo de confirmación con la copia íntegra del contrato antes del pago. Si Flow.cl no tiene llaves productivas configuradas, entra un sandbox controlado que recorre exactamente las mismas transiciones de estado.
+
+**Despacho `blindDropship` con firma HMAC y filtro SSRF.** Al confirmarse `status === 2` en el webhook de Flow.cl, `lib/supplier-dispatch.ts` arma una Orden de Compra ciega (sin precios públicos ni márgenes) y la envía por Resend y/o webhook HTTPS con cabecera `X-NODO-Signature` (`HMAC-SHA256`). Como la URL del webhook es configurable desde administración, `isSafeWebhookUrl()` exige `https:` y bloquea `localhost`, `::1`, dominios `.local`/`.internal` y rangos privados (`127/8`, `10/8`, `172.16/12`, `192.168/16`, `169.254/16`) para evitar SSRF.
+
+**Economía unitaria en el panel `/admin/economia`.** Además del CRUD de catálogo, pedidos y posventa, el panel mide margen unitario y compuertas de caja (`G1–G4`) para ver rápido si un SKU deja de ser rentable tras comisiones de pasarela y despacho.
+
+## Límites actuales
+
+- La demo pública en [nodo-rho-eosin.vercel.app](https://nodo-rho-eosin.vercel.app) opera con Flow.cl en modo sandbox para poder probar el checkout completo sin tarjetas reales.
+- Cuando no hay canal automático de proveedor configurado, el motor marca el despacho como `manual` y deja la orden lista para copiar en un clic sin bloquear la confirmación al cliente.
+
+## Código abierto
+
+[github.com/sebitabravo/nodo](https://github.com/sebitabravo/nodo)

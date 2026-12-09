@@ -1,0 +1,50 @@
+---
+title: "KintuMed: arquitectura hexagonal, RLS doble y sincronización offline para traslados hospitalarios"
+description: "Piloto de coordinación y trazabilidad de traslados con Astro SSR, islas Preact, Drizzle, Supabase RLS y PWA offline con IndexedDB. Dominio puro sin imports de framework y eventos append-only."
+publishDate: 2026-12-05
+tags: ["Astro", "Preact", "TypeScript", "Supabase", "Drizzle ORM", "PWA", "PostgreSQL"]
+topic: "web"
+image: "kintumed"
+translationKey: "kintumed"
+---
+
+import Diagram from "@/components/blog/Diagram.astro"
+
+Coordinar un traslado intrahospitalario o en red suele depender de planillas, llamadas y mensajes dispersos. Cuando una ambulancia sale de cobertura o pasa por un subterráneo, el estado del traslado queda desfasado entre la operadora en consola y la tripulación en terreno.
+
+KintuMed es mi Proyecto de Título (TIHI84, INACAP Temuco, junto a Luis Huiriqueo) pensado alrededor del flujo de una unidad de gestión y transporte de pacientes. El despliegue actual es un **piloto con datos 100% sintéticos**, sin datos reales de pacientes y sin conexión al hospital (gate G0 y habilitación bajo la Ley 21.719 pendientes).
+
+## Stack y arquitectura
+
+| Capa | Tecnología |
+|------|------------|
+| Aplicación | Astro en modo servidor (adaptador Vercel) + islas Preact selectivas |
+| Dominio | TypeScript puro en `src/lib/` (estados, RBAC, KPI, sync, export) |
+| Datos | PostgreSQL en Supabase + Drizzle ORM + esquemas Zod compartidos |
+| Seguridad | `@supabase/ssr` con cookie JWT en middleware + Row Level Security en BD |
+| Terreno | PWA con `@vite-pwa/astro` + cola local en IndexedDB (`idb`) |
+| Pruebas | Vitest (dominio e integración contra Postgres real), Playwright y k6 |
+
+<Diagram id="kintumed" locale="es" />
+
+La regla más dura del repositorio está forzada por ESLint: **nada dentro de `src/lib/` puede importar `astro`, `@astrojs/*` ni `@supabase/*`**. El dominio completo —la máquina de estados, el cálculo de KPIs, la lógica de replay offline y el RBAC— se ejecuta en Vitest sin levantar navegador ni base de datos.
+
+## Decisiones que definieron el diseño
+
+**Una sola máquina de estados.** Ninguna pantalla ni endpoint decide transiciones por su cuenta. Todas pasan por `src/lib/estados.ts`, y los mismos esquemas Zod validan tanto el formulario en la isla Preact como el endpoint delgado en `src/pages/api/`.
+
+**Doble autorización verificada por separado.** El `src/middleware.ts` valida sesión JWT y rol por ruta antes de llegar a los casos de uso (`src/actions/`), y Supabase aplica políticas **Row Level Security** en la base de datos. Ambas capas tienen tests dedicados contra Postgres real corriendo en Docker, sin skips ni mocks de seguridad.
+
+**Log `evento` inmutable y sincronización tolerante a cortes.** Cada hito registrado por la tripulación en la PWA se encola en IndexedDB con el **UUID del dispositivo**. La tabla `evento` es estrictamente append-only: nunca se edita ni se borra una fila. La suite de pruebas cubre desconexión prolongada, replay en lote, UUID duplicado, respuesta HTTP perdida tras escribir en servidor y eventos que llegan fuera de orden.
+
+**Presupuestos medidos en CI.** El pipeline bloquea cualquier merge si el Service Worker supera los `300 KB` gzip de precache, si el JavaScript cliente excede `220 KB` gzip o si la cobertura del dominio cae bajo el 80%. Además, una prueba automática (`src/repo-guardas.test.ts`) falla si alguien intenta versionar planillas con filas reales.
+
+## Migraciones sin sorpresas
+
+Mezclar Drizzle con políticas SQL de Supabase suele romper entornos cuando se ejecutan en distinto orden. Fijamos una ruta única: el DDL vive en `src/db/schema.ts` y genera SQL en `drizzle/`; las políticas RLS, triggers y vistas viven a mano en `supabase/migrations/`. En local y en producción siempre corre `drizzle/` primero y `supabase/migrations/` después, nunca desde el dashboard web.
+
+## Límites conocidos
+
+- El piloto en [kintumed.vercel.app](https://kintumed.vercel.app) opera únicamente con códigos sintéticos (`es_sintetico = true`, del tipo `PAC-0001`).
+- No existe integración con HIS ni ficha clínica institucional hasta contar con autorización escrita (gate G0) y base de licitud formal bajo la Ley N.º 21.719.
+- Si Realtime se desactiva para ahorrar memoria en entornos locales modestos, la bandeja hace fallback limpio a polling HTTP cada 30 segundos.

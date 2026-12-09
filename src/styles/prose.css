@@ -297,6 +297,31 @@
 .prose .note p + p {
   margin-top: 8px;
 }
+.prose .diagram-fig {
+  margin: 28px 0;
+}
+.prose .diagram-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 12px;
+}
+.prose .diagram-scroll:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+.prose .diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose .diagram-cap {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  line-height: 20px;
+  color: var(--fg-faint);
+}
 .prose a {
   color: var(--fg);
 }

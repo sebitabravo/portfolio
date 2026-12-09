@@ -1,0 +1,51 @@
+---
+title: "KintuMed: hexagonal architecture, dual RLS, and offline sync for patient transport"
+description: "Patient-transfer coordination pilot built with Astro SSR, Preact islands, Drizzle, Supabase RLS, and an IndexedDB offline PWA. Framework-free domain and append-only event log."
+publishDate: 2026-12-05
+tags: ["Astro", "Preact", "TypeScript", "Supabase", "Drizzle ORM", "PWA", "PostgreSQL"]
+topic: "web"
+image: "kintumed"
+locale: "en"
+translationKey: "kintumed"
+---
+
+import Diagram from "@/components/blog/Diagram.astro"
+
+Coordinating patient transfers across a hospital network still relies heavily on spreadsheets, phone calls, and chat threads. When an ambulance loses signal in a basement or rural stretch, the dispatch console and the crew fall out of sync.
+
+KintuMed is my final-year capstone project (TIHI84, INACAP Temuco, built with Luis Huiriqueo) designed around a regional patient-transport unit. The live deployment is a **100% synthetic-data pilot** with no real patient information and no connection to hospital systems (institutional gate G0 and Law 21.719 authorization pending).
+
+## Stack and architecture
+
+| Layer | Technology |
+|------|------------|
+| Application | Astro SSR (Vercel adapter) with selective Preact islands |
+| Domain | Pure TypeScript in `src/lib/` (state machine, RBAC, KPIs, sync, exports) |
+| Data | Supabase PostgreSQL, Drizzle ORM, shared Zod schemas |
+| Security | `@supabase/ssr` JWT cookies in middleware + database Row Level Security |
+| Field PWA | `@vite-pwa/astro` + offline queue in IndexedDB (`idb`) |
+| Testing | Vitest (unit + real Postgres integration), Playwright, and k6 |
+
+<Diagram id="kintumed" locale="en" />
+
+The strictest rule in the repository is enforced by ESLint: **nothing inside `src/lib/` may import `astro`, `@astrojs/*`, or `@supabase/*`**. The entire domain—state transitions, KPI calculation, offline replay logic, and RBAC—runs in Vitest without a browser or database.
+
+## Key engineering decisions
+
+**A single state machine.** No page or endpoint decides state transitions on its own. Every change goes through `src/lib/estados.ts`, and the exact same Zod schemas validate both the Preact island form and the thin API route in `src/pages/api/`.
+
+**Dual authorization tested independently.** `src/middleware.ts` checks JWT sessions and route-level RBAC before reaching use-case handlers (`src/actions/`), while Postgres enforces **Row Level Security** directly on tables. Both layers have dedicated tests running against a real local Postgres instance in Docker—no mocked security shortcuts.
+
+**Append-only `evento` table and offline replay.** Milestones captured by field crews are queued in IndexedDB with a **device UUID**. The `evento` table is strictly append-only (never updated or deleted). Sync tests cover prolonged disconnects, batch replay, duplicate UUID submissions, lost responses after server writes, and out-of-order arrivals.
+
+**Enforced CI budgets.** Merges fail automatically if Service Worker precache exceeds `300 KB` gzip, if client JavaScript exceeds `220 KB` gzip, or if domain coverage drops below 80%. A repository guard test (`src/repo-guardas.test.ts`) also rejects any real spreadsheet file committed by mistake.
+
+## Deterministic migrations
+
+Mixing Drizzle schema generation with manual Supabase SQL often breaks fresh environments. We locked down one path: table DDL lives in `src/db/schema.ts` and generates migrations under `drizzle/`; RLS policies, triggers, and views live in `supabase/migrations/`. Every environment applies `drizzle/` first and `supabase/migrations/` second—never edited through the web dashboard.
+
+## Known limits
+
+- The pilot at [kintumed.vercel.app](https://kintumed.vercel.app) stores synthetic codes only (`es_sintetico = true`, such as `PAC-0001`).
+- No HIS or electronic health record integration exists until formal hospital sign-off (gate G0) and legal basis under Chilean Law 21.719 are in place.
+- When Realtime is disabled in lightweight local setups, the dispatch inbox degrades cleanly to 30-second HTTP polling.

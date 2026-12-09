@@ -1,0 +1,240 @@
+---
+import { getDiagram } from "@/lib/diagrams"
+import { EDGE_STYLE, NODE_STYLE } from "@/lib/diagrams/builders"
+import { buildOrthogonalPath, computeLabelMask, computeTagWidth } from "@/lib/diagrams/geometry"
+import type { DiagramId, DiagramLocale } from "@/lib/diagrams/types"
+
+interface Props {
+  id: DiagramId
+  locale?: DiagramLocale
+}
+
+const { id, locale = "es" } = Astro.props
+const spec = getDiagram(id, locale)
+const uid = `d-${spec.id}-${spec.locale}`
+const legendY = spec.height - 20
+const legendStep = spec.legend?.length ? Math.floor((spec.width - 32) / spec.legend.length) : 0
+---
+
+<figure class="diagram-fig">
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label={spec.title}>
+    <svg
+      class="diagram-svg"
+      viewBox={`0 0 ${spec.width} ${spec.height}`}
+      width={spec.width}
+      height={spec.height}
+      role="img"
+      aria-labelledby={`${uid}-title ${uid}-desc`}
+      style={`min-width: ${Math.min(spec.width, 640)}px;`}
+    >
+      <title id={`${uid}-title`}>{spec.title}</title>
+      <desc id={`${uid}-desc`}>{spec.description}</desc>
+      <defs>
+        <marker id={`${uid}-arrow`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--fg-muted)"></polygon>
+        </marker>
+        <marker id={`${uid}-arrow-focal`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--fg)"></polygon>
+        </marker>
+        <marker id={`${uid}-arrow-dashed`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--fg-faint)"></polygon>
+        </marker>
+      </defs>
+
+      <rect width={spec.width} height={spec.height} fill="var(--bg)"></rect>
+
+      {
+        spec.zones?.map((z) => {
+          const zMaskW = Math.ceil((z.label.length * 6.2 + 12) / 4) * 4
+          return (
+            <g>
+              <rect
+                x={z.x}
+                y={z.y}
+                width={z.w}
+                height={z.h}
+                fill="var(--fill)"
+                fill-opacity="0.45"
+                stroke="var(--fg-faint)"
+                stroke-width="0.9"
+                stroke-dasharray="4,4"
+              />
+              <rect x={z.x + 8} y={z.y + 4} width={zMaskW} height="12" fill="var(--bg)" />
+              <text
+                x={z.x + 12}
+                y={z.y + 13}
+                fill="var(--fg-faint)"
+                font-size="8"
+                font-family="var(--mono)"
+                letter-spacing="0.12em"
+              >
+                {z.label}
+              </text>
+            </g>
+          )
+        })
+      }
+
+      {
+        spec.edges.map((e) => {
+          const st = EDGE_STYLE[e.role]
+          const mask = e.label ? computeLabelMask(e.label.text, e.label.x, e.label.y, e.label.anchor) : null
+          return (
+            <g>
+              <path
+                d={buildOrthogonalPath(e)}
+                fill="none"
+                stroke={st.stroke}
+                stroke-width={st.width}
+                stroke-dasharray={st.dash}
+                marker-end={`url(#${uid}-${st.suffix})`}
+              />
+              {e.label && mask && (
+                <>
+                  <rect x={mask.x} y={mask.y} width={mask.width} height={mask.height} fill="var(--bg)" />
+                  <text
+                    x={e.label.x}
+                    y={e.label.y}
+                    fill={e.role === "focal" ? "var(--fg)" : "var(--fg-muted)"}
+                    font-size="8"
+                    font-family="var(--mono)"
+                    text-anchor={e.label.anchor ?? "middle"}
+                    letter-spacing="0.06em"
+                  >
+                    {e.label.text}
+                  </text>
+                </>
+              )}
+            </g>
+          )
+        })
+      }
+
+      {
+        spec.nodes.map((n) => {
+          const st = NODE_STYLE[n.role]
+          const cx = n.x + n.w / 2
+          const tagW = computeTagWidth(n.tag)
+          const isFocal = n.role === "focal"
+          const isStore = n.role === "store"
+          return (
+            <g>
+              <rect x={n.x} y={n.y} width={n.w} height={n.h} fill="var(--bg)" />
+              <rect
+                x={n.x}
+                y={n.y}
+                width={n.w}
+                height={n.h}
+                fill={st.fill}
+                stroke={st.stroke}
+                stroke-width={st.width}
+                stroke-dasharray={st.dash}
+              />
+              {isStore && (
+                <line x1={n.x} y1={n.y + 4} x2={n.x + n.w} y2={n.y + 4} stroke="var(--fg-faint)" stroke-width="0.8" />
+              )}
+              <rect
+                x={n.x + 8}
+                y={n.y + (isStore ? 10 : 8)}
+                width={tagW}
+                height="13"
+                fill={isFocal ? "var(--fg)" : "var(--bg)"}
+                stroke={isFocal ? "var(--fg)" : "var(--fg-faint)"}
+                stroke-width="0.8"
+              />
+              <text
+                x={n.x + 8 + tagW / 2}
+                y={n.y + (isStore ? 19 : 17)}
+                fill={isFocal ? "var(--bg)" : "var(--fg-muted)"}
+                font-size="7.5"
+                font-weight="500"
+                font-family="var(--mono)"
+                text-anchor="middle"
+                letter-spacing="0.08em"
+              >
+                {n.tag}
+              </text>
+              <text
+                x={cx}
+                y={n.y + Math.round(n.h * 0.58)}
+                fill="var(--fg)"
+                font-size="11.5"
+                font-weight="500"
+                font-family="var(--mono)"
+                text-anchor="middle"
+              >
+                {n.name}
+              </text>
+              <text
+                x={cx}
+                y={n.y + Math.round(n.h * 0.82)}
+                fill="var(--fg-muted)"
+                font-size="9"
+                font-family="var(--mono)"
+                text-anchor="middle"
+              >
+                {n.sublabel}
+              </text>
+            </g>
+          )
+        })
+      }
+
+      {
+        spec.legend && spec.legend.length > 0 && (
+          <g>
+            <line
+              x1="16"
+              y1={legendY - 16}
+              x2={spec.width - 16}
+              y2={legendY - 16}
+              stroke="var(--line)"
+              stroke-width="1"
+            />
+            {spec.legend.map((item, idx) => {
+              const x = 16 + idx * legendStep
+              const isLine = item.kind === "default" || item.kind === "dashed"
+              return (
+                <g>
+                  {isLine ? (
+                    <line
+                      x1={x}
+                      y1={legendY - 1}
+                      x2={x + 16}
+                      y2={legendY - 1}
+                      stroke={item.kind === "dashed" ? "var(--fg-faint)" : "var(--fg-muted)"}
+                      stroke-width={item.kind === "dashed" ? "1" : "1.2"}
+                      stroke-dasharray={item.kind === "dashed" ? "4,3" : undefined}
+                    />
+                  ) : (
+                    <rect
+                      x={x}
+                      y={legendY - 6}
+                      width="12"
+                      height="10"
+                      fill="var(--fill)"
+                      stroke={item.kind === "focal" ? "var(--fg)" : "var(--fg-faint)"}
+                      stroke-width={item.kind === "focal" ? "1.5" : "0.9"}
+                      stroke-dasharray={item.kind === "zone" ? "3,2" : undefined}
+                    />
+                  )}
+                  <text
+                    x={x + (isLine ? 22 : 18)}
+                    y={legendY + 2}
+                    fill="var(--fg-muted)"
+                    font-size="8.5"
+                    font-family="var(--mono)"
+                    letter-spacing="0.04em"
+                  >
+                    {item.label}
+                  </text>
+                </g>
+              )
+            })}
+          </g>
+        )
+      }
+    </svg>
+  </div>
+  <figcaption class="diagram-cap">{spec.caption}</figcaption>
+</figure>

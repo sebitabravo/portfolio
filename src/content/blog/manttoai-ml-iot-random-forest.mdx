@@ -8,6 +8,8 @@ image: "manttoai"
 translationKey: "manttoai"
 ---
 
+import Diagram from "@/components/blog/Diagram.astro"
+
 ManttoAI fue mi proyecto de título en Gestión de Proyectos Informáticos en INACAP. La pauta era clara: aplicar metodología PMBOK a un sistema real. No un paper, no un prototipo teórico — un sistema que integrara hardware, software y machine learning, corriendo en Docker, documentado y testeado.
 
 El resultado fue una plataforma de mantenimiento predictivo que toma telemetría de un ESP32 por MQTT, la persiste en MySQL 8, y corre un Random Forest para predecir riesgo de falla. Todo en 4 contenedores Docker Compose. Un `make up` y está corriendo.
@@ -71,12 +73,9 @@ El comando `make ml-report` que genera JSON + Markdown con métricas del modelo 
 
 ## Arquitectura
 
-<div class="note">
-  <p><strong>Microservicios con Docker Compose:</strong> broker MQTT (Mosquitto) → FastAPI ingestion worker → PostgreSQL (timeseries) → FastAPI REST API → React SPA.</p>
-  <p>El modelo ML se sirve como un servicio independiente con joblib.</p>
-  <p>Nginx como reverse proxy.</p>
-  <p>Comunicación asincrónica vía MQTT para telemetría, REST síncrono para queries del dashboard.</p>
-</div>
+<Diagram id="manttoai" locale="es" />
+
+El stack corre en cuatro contenedores con Docker Compose: **Eclipse Mosquitto** recibe la telemetría por MQTT, **FastAPI** ingesta, persiste en **MySQL 8** y evalúa los umbrales en tiempo real, y la **SPA en React 18** consulta el historial vía REST o dispara el **Random Forest** (`modelo.joblib`) bajo demanda.
 
 ## Resultados
 

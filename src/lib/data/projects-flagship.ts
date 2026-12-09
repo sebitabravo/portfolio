@@ -48,7 +48,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
         "PWA offline-first con IndexedDB + Supabase Realtime para registrar controles en terreno sin depender de cobertura móvil.",
       tradeoff:
         "Separar migraciones Drizzle de políticas RLS en Supabase suma disciplina al deploy, pero garantiza cero datos identificables y auditoría firmada.",
-      blogSlug: undefined,
+      blogSlug: "kintumed-arquitectura-hexagonal-pwa-offline",
     },
     en: {
       title: "Kintumed",
@@ -64,7 +64,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
         "Offline-first PWA with IndexedDB + Supabase Realtime so field crews record milestones without relying on cellular signal.",
       tradeoff:
         "Keeping Drizzle migrations separate from Supabase RLS policies adds a deploy step, but enforces zero PII and signed audit trails.",
-      blogSlug: undefined,
+      blogSlug: "kintumed-arquitectura-hexagonal-pwa-offline-en",
     },
   },
   {
@@ -93,7 +93,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
         "Checkout chileno completo que dispara órdenes `blindDropship` firmadas con `HMAC-SHA256` y protección SSRF al confirmarse el pago.",
       tradeoff:
         "El modo dual Neon Postgres + respaldo local permite demos sin credenciales, a cambio de mantener paridad de esquema entre ambos adaptadores.",
-      blogSlug: undefined,
+      blogSlug: "nodo-ecommerce-flow-dropshipping-chile",
     },
     en: {
       title: "NODO",
@@ -109,7 +109,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
         "End-to-end Chilean checkout that dispatches `HMAC-SHA256` signed `blindDropship` orders with SSRF protection upon payment confirmation.",
       tradeoff:
         "Dual Neon Postgres + local fallback enables credential-free demos, at the cost of keeping schema parity across both adapters.",
-      blogSlug: undefined,
+      blogSlug: "nodo-ecommerce-flow-dropshipping-chile-en",
     },
   },
   {
@@ -138,7 +138,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
         "El cliente envía un registro de entradas en vez de un puntaje: el servidor re-ejecuta el mismo crate de Rust para verificar el resultado.",
       tradeoff:
         "Precalentar shaders bajo la pantalla de carga exige tests que interceptan `linkProgram` para asegurar 0 enlaces nuevos en el primer cuadro.",
-      blogSlug: undefined,
+      blogSlug: "breach-protocol-rust-wasm-replay-60hz",
     },
     en: {
       title: "Breach Protocol",
@@ -154,7 +154,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
         "Clients submit an input log instead of a score: the server replays the exact same Rust crate to compute and verify the result.",
       tradeoff:
         "Warming shaders behind the loading screen requires E2E tests intercepting `linkProgram` to enforce 0 new shader links on frame one.",
-      blogSlug: undefined,
+      blogSlug: "breach-protocol-rust-wasm-replay-60hz-en",
     },
   },
 ]

@@ -30,9 +30,9 @@ describe("projects data", () => {
 
     expect(english.map(sharedFacts)).toEqual(spanish.map(sharedFacts))
     expect(spanish.map((project) => [project.slug, project.blogSlug])).toEqual([
-      ["kintumed", undefined],
-      ["nodo", undefined],
-      ["breach-protocol", undefined],
+      ["kintumed", "kintumed-arquitectura-hexagonal-pwa-offline"],
+      ["nodo", "nodo-ecommerce-flow-dropshipping-chile"],
+      ["breach-protocol", "breach-protocol-rust-wasm-replay-60hz"],
       ["copiloto", "copiloto-recepcion-hotel-ia-local"],
       ["wenuke", "wenuke-asistente-climatico-whatsapp"],
       ["vulcania", "vulcania-monitoreo-volcanico-comunitario"],
@@ -40,9 +40,9 @@ describe("projects data", () => {
       ["rapido-sur", "rapido-sur-erp-mantenimiento-flotas"],
     ])
     expect(english.map((project) => [project.slug, project.blogSlug])).toEqual([
-      ["kintumed", undefined],
-      ["nodo", undefined],
-      ["breach-protocol", undefined],
+      ["kintumed", "kintumed-arquitectura-hexagonal-pwa-offline-en"],
+      ["nodo", "nodo-ecommerce-flow-dropshipping-chile-en"],
+      ["breach-protocol", "breach-protocol-rust-wasm-replay-60hz-en"],
       ["copiloto", "copiloto-recepcion-hotel-ia-local-en"],
       ["wenuke", "wenuke-asistente-climatico-whatsapp"],
       ["vulcania", "vulcania-monitoreo-volcanico-comunitario-en"],

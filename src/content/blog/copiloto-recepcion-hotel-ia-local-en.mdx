@@ -9,6 +9,8 @@ locale: "en"
 translationKey: "copiloto"
 ---
 
+import Diagram from "@/components/blog/Diagram.astro"
+
 A boutique hotel in Villarrica loses sales in the minutes right after the first enquiry. The manager puts it plainly: if nobody answers within three minutes, the sale is gone. The guest, meanwhile, is willing to wait a day.
 
 That gap is the business. Enquiries arrive on WhatsApp, a person closes them, and during high season the phone eats 80% of the front desk's time. Night-time enquiries simply go unanswered.
@@ -33,6 +35,8 @@ On the other side, reception sees the conversation in Chatwoot tagged `commercia
 | Infra | Docker Compose, nginx with gzip, pytest for the test suites |
 
 The model runs outside Docker and the container reaches it through `host.docker.internal`, so the stack's memory budget does not include inference.
+
+<Diagram id="copiloto" locale="en" />
 
 ## Three decisions that explain the rest
 

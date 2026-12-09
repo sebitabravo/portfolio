@@ -7,6 +7,8 @@ topic: "apps"
 image: "reducir-ruido"
 ---
 
+import Diagram from "@/components/blog/Diagram.astro"
+
 La mayoría de las apps de reducción de ruido procesan el audio en el servidor: subís un archivo, esperás, descargás el resultado. Este proyecto hace todo en el navegador, en tiempo real, sin enviar un solo byte de audio a ningún servidor. Hablás al micrófono, el audio pasa por una cadena de filtros DSP (Digital Signal Processing) y sale limpio por los altavoces — todo con Web Audio API y latencia mínima.
 
 El servidor Flask es un lujo: solo sirve el HTML y el JavaScript estático. Podría ser un archivo `.html` abierto directamente en el navegador y funcionaría igual.
@@ -25,9 +27,7 @@ El servidor Flask es un lujo: solo sirve el HTML y el JavaScript estático. Podr
 
 El procesamiento de audio es una cadena de cuatro etapas nativas del navegador:
 
-```
-Micrófono → High-Pass Filter → Low-Pass Filter → Compressor → Noise Gate → Altavoces
-```
+<Diagram id="webaudio-dsp" locale="es" />
 
 Cada etapa tiene un propósito específico:
 

@@ -9,6 +9,8 @@ locale: "en"
 translationKey: "manttoai"
 ---
 
+import Diagram from "@/components/blog/Diagram.astro"
+
 ManttoAI was my capstone project for Information Systems Project Management at INACAP. The brief was practical: apply PMBOK to a system that connected hardware, software and machine learning, running in Docker, documented and tested.
 
 The result is a predictive-maintenance platform that receives ESP32 telemetry through MQTT, stores it in MySQL 8 and uses a Random Forest model to estimate failure risk. The complete stack runs in four Docker Compose containers with one command.
@@ -28,6 +30,8 @@ The result is a predictive-maintenance platform that receives ESP32 telemetry th
 The model uses five features — temperature, humidity, vib_x, vib_y and vib_z — over 12,000 synthetic records generated with a fixed seed. The training pipeline uses a stratified train/test split and reports accuracy, precision, recall and F1. The academic gate was F1 >= 0.80; the result was 94.1% F1-Score for imminent-failure detection.
 
 ## Architecture decisions
+
+<Diagram id="manttoai" locale="en" />
 
 The API is organized as router → service → model, with typed validation and automatic OpenAPI documentation. Authentication uses httpOnly JWT cookies with CSRF protection, three RBAC roles and role-based rate limits. The model is not executed for every sensor reading: deterministic thresholds handle immediate alerts, while the Random Forest runs on demand when an operator needs a deeper evaluation.
 

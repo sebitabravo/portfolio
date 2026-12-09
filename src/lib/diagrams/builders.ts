@@ -1,6 +1,4 @@
-import type { DiagramEdge, DiagramNode, EdgeRole, NodeRole, Point } from "./types"
-
-export const pt = (x: number, y: number): Point => ({ x, y })
+import type { DiagramEdge, DiagramNode, EdgeRole, NodeRole } from "./types"
 
 export function node(
   id: string,

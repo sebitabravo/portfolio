@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { DIAGRAM_IDS, getDiagram } from "../src/lib/diagrams"
-import { buildOrthogonalPath, computeLabelMask } from "../src/lib/diagrams/geometry"
+import { buildOrthogonalPath, computeLabelMask, computeTagWidth } from "../src/lib/diagrams/geometry"
 import type { DiagramLocale } from "../src/lib/diagrams/types"
 
 const LOCALES: DiagramLocale[] = ["es", "en"]
@@ -78,4 +78,41 @@ describe("blog SVG diagrams contract (diagram-design + artifact-diagramming)", (
       })
     }
   }
+
+  it("handles degenerate paths, collinear continuation, diagonal rejection, and tag sizing", () => {
+    expect(buildOrthogonalPath({ points: [{ x: 0, y: 0 }], role: "default" })).toBe("")
+    expect(
+      buildOrthogonalPath({
+        points: [
+          { x: 0, y: 0 },
+          { x: 20, y: 0 },
+          { x: 40, y: 0 },
+        ],
+        role: "default",
+      }),
+    ).toBe("M 0,0 H 20 H 40")
+    expect(
+      buildOrthogonalPath({
+        points: [
+          { x: 0, y: 0 },
+          { x: 0, y: 20 },
+          { x: 0, y: 40 },
+        ],
+        role: "default",
+      }),
+    ).toBe("M 0,0 V 20 V 40")
+    expect(() =>
+      buildOrthogonalPath({
+        points: [
+          { x: 0, y: 0 },
+          { x: 12, y: 12 },
+        ],
+        role: "default",
+      }),
+    ).toThrow(/Non-orthogonal/)
+    expect(computeTagWidth("AI")).toBe(28)
+    expect(computeTagWidth("TELEMETRY") % 4).toBe(0)
+    expect(computeTagWidth("TELEMETRY")).toBeGreaterThan(28)
+    expect(getDiagram("kintumed").locale).toBe("es")
+  })
 })

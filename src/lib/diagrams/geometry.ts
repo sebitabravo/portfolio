@@ -1,12 +1,10 @@
-import type { DiagramEdge, Point } from "./types"
+import type { DiagramEdge } from "./types"
 
 const CORNER_RADIUS = 8
-const HOP_RADIUS = 8
 
 /**
  * Builds an orthogonal SVG path from 2+ axis-aligned vertices.
  * Right-angle corners get rounded quadratic curves (r=8 or clamped to half segment).
- * Optionally injects an 8px semicircular bridge/hop at a single crossing point.
  */
 export function buildOrthogonalPath(edge: DiagramEdge): string {
   const pts = edge.points
@@ -29,24 +27,6 @@ export function buildOrthogonalPath(edge: DiagramEdge): string {
     const dirX = Math.sign(curr.x - prev.x)
     const dirY = Math.sign(curr.y - prev.y)
 
-    // If this segment contains a bridge hop, emit line -> arc -> remaining segment.
-    if (edge.hop && segmentContainsHop(prev, curr, edge.hop)) {
-      const { x: hx, y: hy, axis } = edge.hop
-      if (axis === "h" && isHorizontal) {
-        const beforeX = hx - dirX * HOP_RADIUS
-        const afterX = hx + dirX * HOP_RADIUS
-        const sweep = dirX > 0 ? 1 : 0
-        segments.push(`H ${beforeX}`)
-        segments.push(`A ${HOP_RADIUS},${HOP_RADIUS} 0 0,${sweep} ${afterX},${hy}`)
-      } else if (axis === "v" && isVertical) {
-        const beforeY = hy - dirY * HOP_RADIUS
-        const afterY = hy + dirY * HOP_RADIUS
-        const sweep = dirY > 0 ? 0 : 1
-        segments.push(`V ${beforeY}`)
-        segments.push(`A ${HOP_RADIUS},${HOP_RADIUS} 0 0,${sweep} ${hx},${afterY}`)
-      }
-    }
-
     if (!next) {
       segments.push(isHorizontal ? `H ${curr.x}` : `V ${curr.y}`)
       continue
@@ -56,7 +36,6 @@ export function buildOrthogonalPath(edge: DiagramEdge): string {
     const nextDirX = Math.sign(next.x - curr.x)
     const nextDirY = Math.sign(next.y - curr.y)
 
-    // Collinear continuation — no corner needed.
     if (dirX === nextDirX && dirY === nextDirY) {
       segments.push(isHorizontal ? `H ${curr.x}` : `V ${curr.y}`)
       continue
@@ -73,20 +52,6 @@ export function buildOrthogonalPath(edge: DiagramEdge): string {
   }
 
   return segments.join(" ")
-}
-
-function segmentContainsHop(a: Point, b: Point, hop: NonNullable<DiagramEdge["hop"]>): boolean {
-  if (hop.axis === "h" && a.y === b.y && hop.y === a.y) {
-    const minX = Math.min(a.x, b.x) + HOP_RADIUS
-    const maxX = Math.max(a.x, b.x) - HOP_RADIUS
-    return hop.x > minX && hop.x < maxX
-  }
-  if (hop.axis === "v" && a.x === b.x && hop.x === a.x) {
-    const minY = Math.min(a.y, b.y) + HOP_RADIUS
-    const maxY = Math.max(a.y, b.y) - HOP_RADIUS
-    return hop.y > minY && hop.y < maxY
-  }
-  return false
 }
 
 /**

@@ -43,12 +43,6 @@ export interface DiagramEdge {
   points: Point[]
   role: EdgeRole
   label?: DiagramEdgeLabel
-  /** Optional semicircle bridge over another orthogonal stroke at a single crossing. */
-  hop?: {
-    x: number
-    y: number
-    axis: "h" | "v"
-  }
 }
 
 export interface DiagramLegendItem {

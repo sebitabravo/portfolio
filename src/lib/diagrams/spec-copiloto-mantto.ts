@@ -111,8 +111,8 @@ export const manttoaiDiagram = (locale: DiagramLocale): DiagramSpec => {
       ? "Telemetría desde ESP32 o simulador vía Mosquitto MQTT hacia FastAPI y MySQL 8, separando alertas determinísticas en tiempo real de predicciones Random Forest bajo demanda."
       : "Telemetry from ESP32 or simulator over Mosquitto MQTT to FastAPI and MySQL 8, separating deterministic real-time threshold alerts from on-demand Random Forest predictions.",
     caption: es
-      ? "Cada lectura a 1 Hz se valida con umbrales determinísticos sin costo de cómputo; el Random Forest (94.1% F1) corre solo bajo demanda desde el dashboard."
-      : "Each 1 Hz reading is checked against deterministic thresholds at zero compute cost; the Random Forest (94.1% F1) runs only on demand from the dashboard.",
+      ? "Cada lectura a 1 Hz se valida con umbrales determinísticos sin costo de cómputo; el Random Forest (93% F1) corre solo bajo demanda desde el dashboard."
+      : "Each 1 Hz reading is checked against deterministic thresholds at zero compute cost; the Random Forest (93% F1) runs only on demand from the dashboard.",
     nodes: [
       node("esp32", 16, 24, 132, 76, "input", "IOT", "ESP32 / Sim", "1 Hz · JWT + MAC"),
       node("mqtt", 196, 24, 132, 76, "service", "BROKER", "Mosquitto", "MQTT QoS 2"),
@@ -129,7 +129,7 @@ export const manttoaiDiagram = (locale: DiagramLocale): DiagramSpec => {
         es ? "Umbrales" : "Thresholds",
         es ? "email · 0ms" : "email · 0ms",
       ),
-      node("rf", 376, 180, 144, 76, "focal", "ML", "Random Forest", "5 feat · 94.1% F1"),
+      node("rf", 376, 180, 144, 76, "focal", "ML", "Random Forest", "5 feat · 93% F1"),
       node("ui", 568, 180, 120, 76, "service", "SPA", "React 18", "dashboard · RBAC"),
     ],
     edges: [

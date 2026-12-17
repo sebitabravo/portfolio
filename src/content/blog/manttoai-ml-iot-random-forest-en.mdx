@@ -27,7 +27,7 @@ The result is a predictive-maintenance platform that receives ESP32 telemetry th
 | Infrastructure | Docker Compose |
 | Testing | Automated tests and reproducible reports |
 
-The model uses five features — temperature, humidity, vib_x, vib_y and vib_z — over 12,000 synthetic records generated with a fixed seed. The training pipeline uses a stratified train/test split and reports accuracy, precision, recall and F1. The academic gate was F1 >= 0.80; the result was 94.1% F1-Score for imminent-failure detection.
+The model uses five features — temperature, humidity, vib_x, vib_y and vib_z — over 12,000 synthetic records generated with a fixed seed. The training pipeline uses a stratified train/test split and reports accuracy, precision, recall and F1. The academic gate was F1 >= 0.80; the result was a 93% F1-Score (94.1% accuracy) on synthetic data.
 
 ## Architecture decisions
 
@@ -39,7 +39,7 @@ The ESP32 publishes to `manttoai/telemetria/{mac_address}`. A simulator publishe
 
 ## Results
 
-- **94.1% F1-Score** for imminent-failure detection.
+- **93% F1-Score** for failure detection, measured on synthetic data.
 - **Real-time telemetry dashboard** with predictive alerts.
 - **Docker Compose architecture** ready for industrial deployment environments.
 - **End-to-end pipeline** from sensor ingestion to visualization.

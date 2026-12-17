@@ -4,9 +4,9 @@ export const personalInfo = {
   displayName: "Sebastián Bravo",
   title: "Full-Stack Developer",
   description:
-    "Desarrollador Full-Stack. Construyo plataformas web en producción con React, TypeScript, IoT y Machine Learning. Inglés C1.",
+    "Desarrollador Full-Stack. Construyo plataformas web completas con React, TypeScript, Python y PostgreSQL, del modelo de datos al despliegue.",
   descriptionEn:
-    "Full-Stack Developer. I build production web platforms with React, TypeScript, IoT and Machine Learning. English C1.",
+    "Full-Stack Developer. I build complete web platforms with React, TypeScript, Python and PostgreSQL, from data model to deployment.",
   email: "sebitabravocontacto@gmail.com",
   location: "Chile",
   available: true,

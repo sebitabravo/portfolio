@@ -16,11 +16,9 @@ const workEntries: WorkEntry[] = [
     current: false,
     es: {
       position: "Desarrollador Full Stack",
-      description: `Contribuí al desarrollo de una plataforma SaaS de huella de carbono en producción para el sector minero e industrial. Estandaricé la capa de datos migrando módulos legacy a TanStack Query, implementé sistema de permisos granulares con guards por tenant, y lideré una limpieza de codebase que redujo significativamente el bundle y la superficie de ataque.`,
+      description: `Hice mi práctica profesional en una plataforma SaaS de huella de carbono en producción para el sector minero e industrial. Migré módulos legacy a TanStack Query, implementé permisos granulares con guards por tenant y eliminé código sin uso para reducir el bundle. También migré la landing corporativa de HTML estático a WordPress con Docker.`,
       location: "Santiago, Chile (Remoto)",
-      // Preserved verbatim: ES carries the duration detail ("3 meses") while EN
-      // uses the short generic form. Not normalized — copy changes are out of scope.
-      employmentType: "Contrato por proyecto (3 meses)",
+      employmentType: "Práctica profesional",
       skills: ["React", "TypeScript", "Laravel", "TanStack Query", "Docker", "Git"],
       highlights: [
         { label: "Migración", value: "TanStack Query" },
@@ -31,9 +29,9 @@ const workEntries: WorkEntry[] = [
     },
     en: {
       position: "Full Stack Developer",
-      description: `Contributed to a carbon footprint SaaS platform in production for the mining and industrial sector. Standardized the data layer by migrating legacy modules to TanStack Query, implemented a granular permission system with tenant-based guards, and led a codebase cleanup that significantly reduced bundle size and attack surface.`,
+      description: `Completed my internship on a carbon footprint SaaS platform in production for the mining and industrial sector. Migrated legacy modules to TanStack Query, implemented granular permissions with tenant-based guards and removed unused code to reduce the bundle. Also moved the corporate landing page from static HTML to WordPress with Docker.`,
       location: "Santiago, Chile (Remote)",
-      employmentType: "Contract",
+      employmentType: "Internship",
       skills: ["React", "TypeScript", "Laravel", "TanStack Query", "Docker", "Git"],
       highlights: [
         { label: "Migration", value: "TanStack Query" },
@@ -50,7 +48,7 @@ const workEntries: WorkEntry[] = [
     current: false,
     es: {
       position: "Técnico en Redes y Telecomunicaciones",
-      description: `Instalación y soporte de equipos de telecomunicaciones para clientes residenciales y comerciales: 30+ instalaciones semanales para Telsur.`,
+      description: `Instalación y soporte de equipos de telecomunicaciones para clientes residenciales y comerciales de Telsur: fibra óptica para más de 50 clientes.`,
       location: "Temuco, Araucanía, Chile",
       employmentType: "Contrato temporal",
       // Unlike projects.ts tags (shared tech tokens), work skills stay localized:
@@ -61,7 +59,7 @@ const workEntries: WorkEntry[] = [
     },
     en: {
       position: "Network and Telecommunications Technician",
-      description: `Installed and supported telecom equipment for residential and commercial Telsur customers: 30+ installations per week.`,
+      description: `Installed and supported telecom equipment for residential and commercial Telsur customers: fiber optic service for more than 50 customers.`,
       location: "Temuco, Araucanía, Chile",
       employmentType: "Temporary contract",
       skills: ["Network maintenance", "Equipment installation", "Router configuration", "Technical support"],

@@ -50,7 +50,7 @@ Flask sirve la app web en el puerto 8081. Las rutas manejan login, registro de v
 
 ## Lo que aprendí
 
-Migrar de SQLite a MySQL no es solo cambiar el conector. SQLite es permisivo con tipos de datos — podés guardar un string en una columna que declaraste como INTEGER y SQLite no se queja. MySQL es estricto. La migración encontró datos inconsistentes que habían pasado años en producción sin que nadie notara.
+Migrar de SQLite a MySQL no es solo cambiar el conector. SQLite es permisivo con tipos de datos — puedes guardar un string en una columna que declaraste como INTEGER y SQLite no se queja. MySQL es estricto. La migración encontró datos inconsistentes que habían pasado años en producción sin que nadie notara.
 
 El healthcheck de Docker necesita un endpoint dedicado, no usar la ruta principal. Si el healthcheck pega a `/` y la app tiene un bug que solo afecta al dashboard pero no a la ruta raíz, Docker cree que está todo bien mientras los usuarios ven errores. El endpoint `/health` verifica conectividad con la base de datos explícitamente.
 

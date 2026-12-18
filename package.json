@@ -23,6 +23,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "validate:links": "bun scripts/validate-project-links.ts",
+    "generate:cv": "bun scripts/generate-cv.ts",
     "generate:og": "bun scripts/generate-og-images.ts",
     "verify:bundle": "bun scripts/check-bundle-size.ts",
     "verify:csp": "bun scripts/verify-csp-hashes.ts",

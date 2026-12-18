@@ -37,7 +37,7 @@ Los servidores Minecraft que crea el panel se persisten en `../files/servers` �
 
 **Resource limits conservadores.** Minepanel limitado a 0.5 CPU y 512MB RAM con reservas de 0.25 CPU y 256MB. FileBrowser a 0.25 CPU y 256MB con reservas mínimas. Watchtower a 0.1 CPU y 128MB. Los servidores Minecraft en sí no están limitados por este compose — el panel los gestiona como contenedores separados, cada uno con sus propios límites.
 
-**Watchtower en vez de CI/CD.** Para un homelab, Watchtower es más simple que un pipeline de CI/CD. No necesitás GitHub Actions, webhooks ni registry propio. La desventaja: no hay control de versiones granular. Si una actualización rompe algo, tenés que hacer rollback manual.
+**Watchtower en vez de CI/CD.** Para un homelab, Watchtower es más simple que un pipeline de CI/CD. No necesitas GitHub Actions, webhooks ni registry propio. La desventaja: no hay control de versiones granular. Si una actualización rompe algo, tienes que hacer rollback manual.
 
 **Sin Traefik/Nginx en el compose.** El proyecto está diseñado para Dokploy, que ya incluye Traefik como reverse proxy. El compose solo expone puertos internamente — Dokploy se encarga de enrutar el tráfico HTTPS a los puertos correctos. Esto mantiene el compose portable: funciona en Dokploy, en un VPS con Traefik propio, o en localhost para desarrollo.
 
@@ -47,7 +47,7 @@ Un `docker-compose.yml` de 114 líneas puede ser un proyecto completo si está b
 
 Watchtower con `WATCHTOWER_POLL_INTERVAL=21600` (6 horas) es razonable para un homelab. El default es 24 horas, pero para imágenes que reciben actualizaciones frecuentes (Minepanel, FileBrowser), 6 horas reduce la ventana de vulnerabilidad sin sobrecargar el registry.
 
-Los resource limits en Docker Compose no son opcionales cuando compartís el host con los servidores Minecraft. Sin límites, Minepanel podría consumir toda la CPU durante una operación de backup y congelar los servidores de juego.
+Los resource limits en Docker Compose no son opcionales cuando compartes el host con los servidores Minecraft. Sin límites, Minepanel podría consumir toda la CPU durante una operación de backup y congelar los servidores de juego.
 
 ## Código abierto
 

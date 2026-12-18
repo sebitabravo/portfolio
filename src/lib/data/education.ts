@@ -4,8 +4,8 @@ const educationData = {
   es: [
     {
       institution: "INACAP",
-      degree: "Ingeniería Informática",
-      description: `Formación en desarrollo de software, arquitectura de sistemas y gestión de proyectos. Desarrollo de aplicaciones web completas usando React, Django, Python y bases de datos relacionales.`,
+      degree: "Ingeniería en Informática",
+      description: `Formación en desarrollo de software, arquitectura de sistemas y gestión de proyectos. Proyecto de Título aprobado en diciembre de 2026: Kintumed, coordinación de traslados de pacientes con registro sin conexión.`,
       startDate: new Date("2023-03-01"),
       endDate: new Date("2027-12-31"),
       current: true,
@@ -31,7 +31,7 @@ const educationData = {
     {
       institution: "INACAP",
       degree: "Computer Engineering",
-      description: `Training in software development, systems architecture and project management. Development of complete web applications using React, Django, Python and relational databases.`,
+      description: `Training in software development, systems architecture and project management. Capstone project approved in December 2026: Kintumed, patient transport coordination with offline records.`,
       startDate: new Date("2023-03-01"),
       endDate: new Date("2027-12-31"),
       current: true,

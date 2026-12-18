@@ -26,11 +26,11 @@ El docker-compose.yml define cuatro servicios: PostgreSQL 16 Alpine con healthch
 
 ## Moderación
 
-El sistema de moderación tiene 9 comandos slash: kick, ban, unban, mute, unmute, warn, warnings, setup y ping. La moderación automática es configurable por servidor: definís un límite de advertencias (ej. 3) y una acción automática (mute/kick/ban). Cuando un usuario llega a ese límite, la acción se ejecuta sin intervención humana.
+El sistema de moderación tiene 9 comandos slash: kick, ban, unban, mute, unmute, warn, warnings, setup y ping. La moderación automática es configurable por servidor: defines un límite de advertencias (ej. 3) y una acción automática (mute/kick/ban). Cuando un usuario llega a ese límite, la acción se ejecuta sin intervención humana.
 
 Cada acción de moderación se loguea en un canal configurable con embeds de Discord. Los usuarios reciben DMs con el motivo de la sanción. El sistema de mute usa timers para desmutear automáticamente cuando expira la duración.
 
-La validación es multi-capa: permisos del bot, permisos del moderador, jerarquía de roles (no podés banear a alguien con un rol superior al tuyo). Los datos persisten en PostgreSQL con el schema de Prisma: guilds, users, warnings, mutes, bans, kicks, modLogs, autoModConfig.
+La validación es multi-capa: permisos del bot, permisos del moderador, jerarquía de roles (no puedes banear a alguien con un rol superior al tuyo). Los datos persisten en PostgreSQL con el schema de Prisma: guilds, users, warnings, mutes, bans, kicks, modLogs, autoModConfig.
 
 ## Música
 

@@ -42,6 +42,11 @@ describe.each(["es", "en"] as const)("CV source (%s)", (locale) => {
 })
 
 describe("CV translations", () => {
+  it("state the same English level", () => {
+    expect(text(resumes.es.html)).toContain("inglés básico")
+    expect(text(resumes.en.html)).toContain("basic English")
+  })
+
   it("carry the same entries, bullets and years", () => {
     for (const tag of ["section", "li", "h2"]) expect(count(resumes.en.html, tag)).toBe(count(resumes.es.html, tag))
     const years = (html: string) => text(html).match(/\b20\d{2}\b/g)

@@ -14,9 +14,9 @@ export const personalInfo = {
   available: true,
 }
 
-/** Un CV por idioma; el nombre en español se mantiene porque ya circula en LinkedIn y correos. */
+/** Un CV por idioma. Cloudflare guardó `Sebastian_Bravo_CV.pdf` como inmutable: esa URL redirige acá (vercel.json). */
 export const resumeHref: Record<Locale, string> = {
-  es: "/cv/Sebastian_Bravo_CV.pdf",
+  es: "/cv/Sebastian_Bravo_CV_ES.pdf",
   en: "/cv/Sebastian_Bravo_Resume.pdf",
 }
 

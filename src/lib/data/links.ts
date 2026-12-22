@@ -3,7 +3,7 @@
 // completa porque YouTube solo auto-enlaza direcciones enteras. UTM/ref se omiten a propósito.
 import type { UiIconName } from "@/lib/glyphs/ui"
 import type { Locale } from "@/lib/i18n"
-import { personalInfo } from "./personal"
+import { personalInfo, resumeHref } from "./personal"
 
 export interface HubLink {
   title: string
@@ -52,7 +52,6 @@ const YOUTUBE = "https://www.youtube.com/@sebitabravo"
 const SBRAVO = "https://sbravo.app"
 const GITHUB = "https://github.com/sebitabravo"
 const LINKEDIN = "https://linkedin.com/in/sebitabravo"
-const CV = "/cv/Sebastian_Bravo_CV.pdf"
 const PROJECTS: Record<Locale, string> = { es: `${BASE}/#proyectos`, en: `${BASE}/en/#projects` }
 
 const lk = (
@@ -98,7 +97,7 @@ export const hubContent: Record<Locale, HubCopy> = {
         `${BASE}/blog`,
         "sebita.dev/blog",
       ),
-      lk("cv", "Currículum actualizado en formato PDF", "Descargar", "download", CV, "descargar pdf", {
+      lk("cv", "Currículum actualizado en formato PDF", "Descargar", "download", resumeHref.es, "descargar pdf", {
         download: true,
       }),
       lk(
@@ -215,7 +214,7 @@ export const hubContent: Record<Locale, HubCopy> = {
         `${BASE}/en/blog`,
         "sebita.dev/en/blog",
       ),
-      lk("cv", "Up-to-date resume ready to download (PDF)", "Download", "download", CV, "download pdf", {
+      lk("cv", "Up-to-date resume ready to download (PDF)", "Download", "download", resumeHref.en, "download pdf", {
         download: true,
       }),
       lk(

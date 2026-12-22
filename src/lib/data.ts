@@ -4,7 +4,7 @@
  * single 500-line dependency surface for every consumer.
  */
 export type { WorkExperience, Project, Education, Certification } from "./data/types"
-export { personalInfo, social } from "./data/personal"
+export { personalInfo, resumeHref, social } from "./data/personal"
 export { getWorkExperience } from "./data/work"
 export { getProjects } from "./data/projects"
 export { getEducation } from "./data/education"

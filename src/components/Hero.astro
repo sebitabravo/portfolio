@@ -3,7 +3,7 @@
 // a dos líneas, intro, meta (disponibilidad + reloj de Chile), enlaces de texto y CTAs.
 // Clases exactas del contrato: hero, hero-role, hero-intro, hero-meta, hero-links, cta.
 import Icon from "@/components/Icon.astro"
-import { personalInfo, social } from "@/lib/data"
+import { personalInfo, resumeHref, social } from "@/lib/data"
 import { homeSectionFragment } from "@/lib/home-sections"
 import { getTranslations, type Locale } from "@/lib/i18n"
 
@@ -19,7 +19,7 @@ const [mailUser, mailDomain] = personalInfo.email.split("@")
 
 // El h1 es texto real y visible sin JS; la animación de resolución es aditiva (hero.ts).
 const [firstName, lastName] = personalInfo.displayName.split(" ")
-const cvHref = "/cv/Sebastian_Bravo_CV.pdf"
+const cvHref = resumeHref[locale]
 ---
 
 <section class="hero" aria-labelledby="name">

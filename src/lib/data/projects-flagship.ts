@@ -32,22 +32,22 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     status: "demo",
     publishDate: new Date("2026-12-05"),
     githubUrl: undefined,
-    liveUrl: "https://kintumed.vercel.app",
+    liveUrl: "https://kintumed.sbravo.app",
     order: 0,
     es: {
       title: "Kintumed",
       domain: "Salud · PWA offline-first",
       tagline: "Coordinación y trazabilidad de traslados de pacientes con sincronización offline",
       description:
-        "Proyecto de Título (INACAP): consola web para operadoras y PWA móvil para tripulaciones que registra hitos sin señal en IndexedDB y sincroniza al volver la red. Piloto con datos sintéticos, auditoría HMAC, RLS en Supabase y pruebas E2E, integración y carga (k6).",
+        "Proyecto de Título aprobado (INACAP, equipo de dos): consola web para operadoras y PWA móvil para tripulaciones que registra hitos sin señal en IndexedDB y sincroniza al volver la red. Piloto con datos sintéticos, historial que no se puede editar, RLS en Supabase y pruebas unitarias, de integración, E2E y de carga.",
       metrics: [
-        { label: "Casos piloto", value: "200 sintéticos" },
-        { label: "Verificación", value: "Vitest · E2E · k6" },
+        { label: "Pruebas", value: "4.000+ automáticas" },
+        { label: "Sin señal", value: "0 registros perdidos" },
       ],
       decision:
         "PWA offline-first con IndexedDB + Supabase Realtime para registrar controles en terreno sin depender de cobertura móvil.",
       tradeoff:
-        "Separar migraciones Drizzle de políticas RLS en Supabase suma disciplina al deploy, pero garantiza cero datos identificables y auditoría firmada.",
+        "Separar migraciones Drizzle de políticas RLS en Supabase suma disciplina al deploy, pero deja la autorización verificada en dos capas: middleware y base de datos.",
       blogSlug: "kintumed-arquitectura-hexagonal-pwa-offline",
     },
     en: {
@@ -55,15 +55,15 @@ export const flagshipProjectEntries: ProjectEntry[] = [
       domain: "HealthTech · Offline-first PWA",
       tagline: "Patient transport coordination and traceability with offline synchronization",
       description:
-        "Capstone project (INACAP): dispatch web console and mobile PWA for ambulance crews that records milestones offline in IndexedDB and syncs on reconnect. Synthetic-data pilot with HMAC audit logs, Supabase RLS, and Vitest, Playwright, and k6 test suites.",
+        "Approved capstone project (INACAP, team of two): dispatch web console and mobile PWA for ambulance crews that records milestones offline in IndexedDB and syncs on reconnect. Synthetic-data pilot with an append-only history, Supabase RLS, and unit, integration, E2E and load tests.",
       metrics: [
-        { label: "Pilot cases", value: "200 synthetic" },
-        { label: "Verification", value: "Vitest · E2E · k6" },
+        { label: "Tests", value: "4,000+ automated" },
+        { label: "Offline", value: "0 records lost" },
       ],
       decision:
         "Offline-first PWA with IndexedDB + Supabase Realtime so field crews record milestones without relying on cellular signal.",
       tradeoff:
-        "Keeping Drizzle migrations separate from Supabase RLS policies adds a deploy step, but enforces zero PII and signed audit trails.",
+        "Keeping Drizzle migrations separate from Supabase RLS policies adds a deploy step, but keeps authorization checked in two layers: middleware and database.",
       blogSlug: "kintumed-arquitectura-hexagonal-pwa-offline-en",
     },
   },
@@ -122,7 +122,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     status: "production",
     publishDate: new Date("2026-11-25"),
     githubUrl: "https://github.com/sebitabravo/breach-protocol",
-    liveUrl: undefined,
+    liveUrl: "https://sebitabravo.github.io/breach-protocol/",
     order: 2,
     es: {
       title: "Breach Protocol",

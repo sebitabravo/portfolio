@@ -3,9 +3,9 @@ import { expect, test } from "@playwright/test"
 const notFoundRoutes = [
   {
     path: "/404", lang: "es", home: "/",
-    description: "La página que buscás no existe.",
+    description: "La página que buscas no existe.",
     heading: "Esta página se perdió en el deploy",
-    message: "No encontramos lo que buscabas. Volvé al inicio y seguimos desde ahí.",
+    message: "No encontramos lo que buscabas. Vuelve al inicio y seguimos desde ahí.",
     backHome: "Volver al inicio",
   },
   {

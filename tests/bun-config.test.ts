@@ -21,7 +21,7 @@ const OVERRIDES = {
   ajv: ">=8.18.0",
   yaml: ">=2.8.3",
   devalue: "5.9.3",
-  vite: ">=8.2.4",
+  vite: ">=8.3.7",
   picomatch: ">=4.0.4",
   "js-yaml": "4.3.2",
   nanoid: ">=3.3.18",
@@ -32,6 +32,15 @@ const OVERRIDES = {
   "source-map-js": ">=1.2.2",
   undici: ">=8.12.2",
   zod: ">=4.6.6",
+  // Pisos de seguridad para dependencias transitivas: GHSA-p4f5-76q4-ffq7 (vite),
+  // GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y GHSA-9j36-46c5-8qff (css-what),
+  // GHSA-rfgr-cjwv-66j6 (semver), GHSA-wp8c-jm64-5g84 (parse5; hast-util-raw y
+  // hast-util-from-html suben para aceptar parse5 8).
+  "css-what": ">=8.1.0",
+  semver: ">=7.8.6",
+  parse5: ">=8.1.1",
+  "hast-util-raw": ">=9.2.1",
+  "hast-util-from-html": ">=2.1.0",
 } as const;
 
 // bun.lock is JSONC (comments and trailing commas); this string-aware strip
@@ -85,7 +94,7 @@ describe("bun install policy", () => {
     );
   });
 
-  it("pins Bun, moves the 15 overrides verbatim to the top level, and trusts the build packages", async () => {
+  it("pins Bun, keeps the 20 overrides verbatim at the top level, and trusts the build packages", async () => {
     const manifest = JSON.parse(await readFile("package.json", "utf8")) as {
       packageManager: string;
       overrides: Record<string, string>;

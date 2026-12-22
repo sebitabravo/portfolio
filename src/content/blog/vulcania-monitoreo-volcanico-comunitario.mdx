@@ -43,7 +43,7 @@ El componente `emergency-modal.tsx` es lo más interesante de la app. Cuando el 
 
 No usamos archivos de audio. Usamos osciladores de onda triangular generados en tiempo real: 880 Hz con pulsos cortos para alerta naranja, 440 Hz con pulsos más largos e intervalos más cortos para alerta roja. El sonido se reproduce en loop hasta que el usuario interactúa. Hay un botón `forceEmergency()` en desarrollo para probar el modal sin esperar una alerta real.
 
-Los navegadores bloquean la reproducción automática de audio — necesitás interacción previa del usuario. La solución fue un handler de `click`/`touchstart` que inicializa el AudioContext y lo mantiene vivo con `setupAudioUnlock()`. Sin ese truco, el modal de emergencia sería mudo cuando más se necesita.
+Los navegadores bloquean la reproducción automática de audio — necesitas interacción previa del usuario. La solución fue un handler de `click`/`touchstart` que inicializa el AudioContext y lo mantiene vivo con `setupAudioUnlock()`. Sin ese truco, el modal de emergencia sería mudo cuando más se necesita.
 
 Las notificaciones de navegador usan `document.visibilityState`: solo disparan cuando la pestaña no está visible. Si el usuario está activamente mirando el mapa, no tiene sentido tirarle una notificación.
 

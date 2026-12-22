@@ -31,7 +31,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     stageOrder: 0,
     status: "demo",
     publishDate: new Date("2026-12-05"),
-    githubUrl: undefined,
+    githubUrl: "https://github.com/sebitabravo/kintumed",
     liveUrl: "https://kintumed.sbravo.app",
     order: 0,
     es: {

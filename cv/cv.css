@@ -1,0 +1,54 @@
+/* Formato Harvard (Mignone Center): una página, una columna, serif, negro, sin foto ni íconos.
+   Una sola columna y texto real para que un ATS o un modelo lo lea en el mismo orden que una persona. */
+@page {
+  size: letter;
+  margin: 12.7mm 16mm;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  color: #000;
+  font:
+    10.2pt/1.24 "Times New Roman",
+    "Liberation Serif",
+    Times,
+    serif;
+  /* Sin ligaduras: los lectores de CV (ATS) extraen mal "fi" y "fl". */
+  font-variant-ligatures: none;
+  /* Sin kerning: acercar letras hace que algunos lectores peguen palabras ("PWApara"). */
+  font-kerning: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+header {
+  border-bottom: 0.7pt solid #000;
+  padding-bottom: 4pt;
+  text-align: center;
+}
+h1 {
+  font-size: 18pt;
+  line-height: 1.15;
+}
+h2 {
+  font-size: 11.5pt;
+  margin: 7pt 0 2pt;
+  text-align: center;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+}
+.row > :last-child {
+  white-space: nowrap;
+}
+section + section {
+  margin-top: 4pt;
+}
+ul {
+  padding-left: 13pt;
+}

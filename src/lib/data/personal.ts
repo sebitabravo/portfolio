@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n"
+
 export const personalInfo = {
   name: "Sebastián Bravo",
   // Nombre display del hero (h1 y contacto): con tilde, como lo escribe el diseño (§2).
@@ -10,6 +12,12 @@ export const personalInfo = {
   email: "sebitabravocontacto@gmail.com",
   location: "Chile",
   available: true,
+}
+
+/** Un CV por idioma; el nombre en español se mantiene porque ya circula en LinkedIn y correos. */
+export const resumeHref: Record<Locale, string> = {
+  es: "/cv/Sebastian_Bravo_CV.pdf",
+  en: "/cv/Sebastian_Bravo_Resume.pdf",
 }
 
 export const social = {

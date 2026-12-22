@@ -3,7 +3,7 @@
 // Geist Pixel dentro de un <button> con aria-label completo; click copia y re-resuelve.
 // Clases del contrato: mail, mail-hint, contact-links; el status vive en .sr con role="status".
 import Icon from "@/components/Icon.astro"
-import { personalInfo, social } from "@/lib/data"
+import { personalInfo, resumeHref, social } from "@/lib/data"
 import { getTranslations, type Locale } from "@/lib/i18n"
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 
 const { locale = "es" } = Astro.props
 const t = getTranslations(locale)
-const cvHref = "/cv/Sebastian_Bravo_CV.pdf"
+const cvHref = resumeHref[locale]
 
 const [user, domain] = personalInfo.email.split("@")
 const mailtoHref = `mailto:${personalInfo.email}?subject=${encodeURIComponent(t.contact.mailSubject)}`

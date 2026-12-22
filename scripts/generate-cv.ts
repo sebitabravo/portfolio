@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url"
 import { chromium } from "@playwright/test"
 
 const RESUMES = [
-  { source: "cv/cv.html", output: "public/cv/Sebastian_Bravo_CV.pdf" },
+  { source: "cv/cv.html", output: "public/cv/Sebastian_Bravo_CV_ES.pdf" },
   { source: "cv/cv.en.html", output: "public/cv/Sebastian_Bravo_Resume.pdf" },
 ]
 

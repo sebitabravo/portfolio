@@ -1,5 +1,12 @@
 {
   "buildCommand": "bun run build:ci",
+  "redirects": [
+    {
+      "source": "/cv/Sebastian_Bravo_CV.pdf",
+      "destination": "/cv/Sebastian_Bravo_CV_ES.pdf",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",

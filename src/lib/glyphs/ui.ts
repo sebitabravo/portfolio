@@ -51,6 +51,33 @@ export const uiIcons = {
   },
   "arrow-right": { style: "stroke", paths: ["M5 12l14 0", "M13 18l6 -6", "M13 6l6 6"] },
   "arrow-down": { style: "stroke", paths: ["M12 5l0 14", "M18 13l-6 6", "M6 13l6 6"] },
+  "chevron-down": { style: "stroke", paths: ["M6 9l6 6l6 -6"] },
+  box: {
+    style: "stroke",
+    paths: ["M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5", "M12 12l8 -4.5", "M12 12l0 9", "M12 12l-8 -4.5"],
+  },
+  world: {
+    style: "stroke",
+    paths: [
+      "M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0",
+      "M3.6 9h16.8",
+      "M3.6 15h16.8",
+      "M11.5 3a17 17 0 0 0 0 18",
+      "M12.5 3a17 17 0 0 1 0 18",
+    ],
+  },
+  "terminal-2": {
+    style: "stroke",
+    paths: [
+      "M8 9l3 3l-3 3",
+      "M13 15l3 0",
+      "M3 4m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z",
+    ],
+  },
+  "brand-youtube": {
+    style: "stroke",
+    paths: ["M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z", "M10 9l5 3l-5 3z"],
+  },
   "brand-aws": {
     style: "stroke",
     paths: [

@@ -47,7 +47,10 @@ const absolute = (href: string): string => (href.startsWith("/") ? ORIGIN + href
   <ul class="index" role="tablist" aria-orientation="vertical" aria-label={t.projects.title}>
     {
       projects.map((project, i) => {
-        const { title, status, liveUrl, githubUrl, blogSlug, slug } = project
+        const { title, domain, status, liveUrl, githubUrl, blogSlug, slug } = project
+        const meta = domain
+          ? `${domain} · ${statusLabel(status, liveUrl, githubUrl)}`
+          : statusLabel(status, liveUrl, githubUrl)
         return (
           <li role="presentation">
             <button
@@ -62,7 +65,7 @@ const absolute = (href: string): string => (href.startsWith("/") ? ORIGIN + href
               <span class="t" transition:name={tabName(blogSlug ?? slug)}>
                 {title}
               </span>
-              <span class="st">{statusLabel(status, liveUrl, githubUrl)}</span>
+              <span class="st">{meta}</span>
             </button>
           </li>
         )
@@ -114,7 +117,11 @@ const absolute = (href: string): string => (href.startsWith("/") ? ORIGIN + href
               {decision && (
                 <div>
                   <h4>{t.stage.decision}</h4>
-                  <p>{decision}</p>
+                  <p>
+                    {codeSegments(decision).map((segment) =>
+                      segment.code ? <code>{segment.text}</code> : segment.text,
+                    )}
+                  </p>
                 </div>
               )}
               {tradeoff && (
@@ -148,16 +155,26 @@ const absolute = (href: string): string => (href.startsWith("/") ? ORIGIN + href
                 <span>{t.projects.readMore}</span>
               </a>
             )}
-            {githubUrl && (
-              <a class="btn sm" href={githubUrl} target="_blank" rel="noopener noreferrer">
-                <Icon name="brand-github" />
-                <span>{t.projects.viewCode}</span>
-              </a>
-            )}
             {liveUrl && (
-              <a class="btn sm" href={liveUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                class={blogSlug ? "btn ghost" : "btn primary"}
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Icon name="external-link" />
                 <span>{t.projects.viewProject}</span>
+              </a>
+            )}
+            {githubUrl && (
+              <a
+                class={!blogSlug && !liveUrl ? "btn primary" : "btn sm"}
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="brand-github" />
+                <span>{t.projects.viewCode}</span>
               </a>
             )}
           </div>

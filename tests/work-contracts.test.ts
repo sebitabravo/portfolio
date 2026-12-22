@@ -36,9 +36,8 @@ describe("work shared-locale contract (P5)", () => {
     expect(en[0].description).not.toBe(es[0].description)
     expect(en[0].location).toBe("Santiago, Chile (Remote)")
     expect(es[0].location).toBe("Santiago, Chile (Remoto)")
-    // employmentType divergence preserved, not normalized: ES long form vs EN short form.
-    expect(es[0].employmentType).toBe("Contrato por proyecto (3 meses)")
-    expect(en[0].employmentType).toBe("Contract")
+    expect(es[0].employmentType).toBe("Práctica profesional")
+    expect(en[0].employmentType).toBe("Internship")
     expect(es[1].employmentType).toBe("Contrato temporal")
     expect(en[1].employmentType).toBe("Temporary contract")
     // Locale-prefixed case-study url, mirroring projects.ts localized blogSlug.

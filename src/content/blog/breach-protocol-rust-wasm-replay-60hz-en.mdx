@@ -1,0 +1,48 @@
+---
+title: "Breach Protocol: 60 Hz deterministic Rust/WASM simulation and replay-verified leaderboards"
+description: "Browser 3D FPS built with Three.js 0.181, WebGL 2, and a Rust/WASM core without wasm-bindgen: zero-copy 620-float snapshots, pure-Rust libm determinism, and server-side BPL1 replay verification."
+publishDate: 2026-11-24
+tags: ["Rust", "WebAssembly", "Three.js", "TypeScript", "WebGL", "Playwright"]
+topic: "apps"
+image: "breach-protocol"
+locale: "en"
+translationKey: "breach-protocol"
+---
+
+import Diagram from "@/components/blog/Diagram.astro"
+
+A browser game leaderboard usually breaks in ten seconds: the client sends `{ score: 99999 }` via `fetch`, and integrity is gone. Obfuscation or client-side signing changes nothing because the client holds the key.
+
+In **Breach Protocol** I inverted the trust model: the simulation core is written in **Rust** at a fixed `1/60 s` timestep, compiles to **WebAssembly** for the browser, and compiles natively inside a **Vercel Rust Function**. The browser never submits a score—it submits the quantized input log (`BPL1`), and the server replays the run with the exact same crate to compute the official score.
+
+## Stack and frame pipeline
+
+| Layer | Technology |
+|------|------------|
+| Core | Rust `bp-core` crate (pure-Rust `libm`, seeded xorshift RNG) |
+| WASM bridge | Flat C ABI over linear memory (`16 f32` input · `620 f32` snapshot), no `wasm-bindgen` |
+| Renderer | Three.js 0.181 / WebGL 2, merged static batches, hysteresis adaptive resolution |
+| UI & audio | DOM/CSS HUD + synthesized Web Audio SFX (zero audio files) |
+| Leaderboard | Vercel Rust Function re-simulating RLE-encoded `BPL1` input logs |
+| Verification | `cargo test`, Vitest (native vs WASM hash pins), Playwright on production builds |
+
+<Diagram id="breach-protocol" locale="en" />
+
+## Three engineering decisions that mattered
+
+**No `wasm-bindgen`: flat C ABI and zero-copy snapshot views.** `src/wasm/bridge.ts` calls flat C exports (`bp_init`, `bp_tick_fixed`, `bp_snapshot_ptr`) and reads each frame through a `Float32Array` view of `620` floats directly over WASM linear memory (header `[0..64)`, 32 enemies `[64..320)`, terminals `[320..332)`, and an event ring `[332..620)`). Matching tests in Rust (`protocol.rs`) and TypeScript (`protocol.test.ts`) pin every offset and halt boot on mismatch.
+
+**Pure-Rust `libm` for bit-exact native vs WASM determinism.** Standard `f32::sin` delegates to platform libm and can differ by 1 ulp between native builds and `wasm32`, diverging a replay within seconds. Routing all transcendental math through `libm` and quantizing inputs (`i8` movement, `i16` look deltas at 4096 units/rad) *before* the simulation reads them yields identical 64-bit hashes across 4,000-tick runs on native and WASM. That cross-target check caught a real bug where `Game::reset` leaked stale event-ring state across restarts.
+
+**Shader warm-up and enforced render budgets.** Shaders pre-compile under the loading screen; `tests/e2e/boot.spec.ts` intercepts `linkProgram` in headless Chromium and requires **0 new program links** on the first arena frame. Adaptive quality adjusts render scale with hysteresis without touching the `1/60 s` simulation step, and `/?dev=1` opens the live engineering overlay.
+
+## Measured results and honest limits
+
+- **Desktop (Apple M3, Chromium, 1600×900 DPR 2, 20 s fixed-seed practice):** low and medium held **60.0 fps** (`rAF p95 17.7 ms`); high averaged **47.7 fps** (`rAF p95 33.8 ms`), so it is documented as below 60 fps rather than oversold.
+- **Automated draw-call ceilings (1280×720):** verified ceilings of **20 / 30 / 60 draw calls** across low / medium / high presets.
+- **Replay boundaries:** forged scores fail with `HTTP 422`, but replay verification cannot stop aimbots or offline retries on a public seed. Physical Android/iOS and low-end integrated GPU benchmarks are still pending.
+
+## Play and source
+
+- Play in browser: [sebitabravo.github.io/breach-protocol](https://sebitabravo.github.io/breach-protocol/)
+- Repository: [github.com/sebitabravo/breach-protocol](https://github.com/sebitabravo/breach-protocol)

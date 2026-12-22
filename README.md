@@ -29,6 +29,7 @@ mono body, 8px grid, monochrome palette, `steps()` motion.
 | `bun run format` / `format:check` | Prettier |
 | `bun run update:csp:write` | Rewrite the CSP script hashes from `dist/` (after changing an inline script) |
 | `bun run generate:og` | Regenerate `public/og/{es,en}.png` |
+| `bun run generate:cv` | Regenerate `public/cv/Sebastian_Bravo_CV.pdf` from `cv/cv.html` |
 | `bun run verify:bundle` / `verify:limits` / `verify:csp` | Individual build gates |
 
 ## Structure

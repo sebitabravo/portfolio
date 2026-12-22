@@ -18,8 +18,11 @@ describe("hub content", () => {
       content.metaDescription,
       content.role,
       content.lead,
+      content.linksHeading,
       content.emailTitle,
+      content.emailAction,
       content.emailAria,
+      content.toolsSummary,
       content.youtubeHeading,
       content.youtubeNote,
       content.previewHeading,
@@ -35,6 +38,9 @@ describe("hub content", () => {
   it.each(locales)("points every %s hub link at an absolute destination", (locale) => {
     for (const link of hubContent[locale].links) {
       expect(link.title.trim()).not.toBe("")
+      expect(link.description.trim()).not.toBe("")
+      expect(link.action.trim()).not.toBe("")
+      expect(link.icon.trim()).not.toBe("")
       expect(link.display.trim()).not.toBe("")
       // Rutas internas del sitio o destinos absolutos; nunca rutas relativas sueltas.
       expect(link.href, `${link.title} en ${locale}`).toMatch(/^(https:\/\/|mailto:|\/)/)

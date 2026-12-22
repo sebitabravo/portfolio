@@ -1,0 +1,47 @@
+---
+title: "Breach Protocol: simulación determinista a 60 Hz en Rust/WASM y ranking verificado por replay"
+description: "FPS 3D en el navegador con Three.js 0.181, WebGL 2 y núcleo Rust/WASM sin wasm-bindgen: snapshot de 620 floats sin copia, matemática libm y verificación server-side del log BPL1."
+publishDate: 2026-11-24
+tags: ["Rust", "WebAssembly", "Three.js", "TypeScript", "WebGL", "Playwright"]
+topic: "apps"
+image: "breach-protocol"
+translationKey: "breach-protocol"
+---
+
+import Diagram from "@/components/blog/Diagram.astro"
+
+Un leaderboard en un juego de navegador suele romperse en diez segundos: el cliente manda `{ score: 99999 }` por `fetch` y se acabó la competencia. Ofuscar o firmar en JavaScript tampoco resuelve nada porque la clave vive en el cliente.
+
+En **Breach Protocol** diseñé la arquitectura al revés: el núcleo completo de simulación corre en **Rust** con paso fijo de `1/60 s`, compila a **WebAssembly** para el navegador y al mismo tiempo compila nativo dentro de una **Vercel Rust Function**. El navegador nunca envía un puntaje: envía el registro de entradas (`BPL1`) y el servidor vuelve a jugar la partida completa para calcular el resultado.
+
+## Stack y flujo por frame
+
+| Capa | Tecnología |
+|------|------------|
+| Núcleo | Crate Rust `bp-core` (`libm` determinista, RNG xorshift con semilla) |
+| Puente WASM | ABI C plano en memoria lineal (`16 f32` input · `620 f32` snapshot), sin `wasm-bindgen` |
+| Render | Three.js 0.181 / WebGL 2, geometría fusionada, resolución adaptativa con histéresis |
+| Interfaz y audio | HUD DOM/CSS en sistema Resolución + SFX sintetizados con Web Audio (sin archivos) |
+| Ranking | Vercel Rust Function re-simulando el log `BPL1` cuantizado + RLE |
+| Verificación | `cargo test`, Vitest (cruce nativo/WASM) y Playwright sobre build de producción |
+
+<Diagram id="breach-protocol" locale="es" />
+
+## Tres decisiones de ingeniería que importaron
+
+**Sin `wasm-bindgen`: ABI C plano y snapshot sin copia.** El puente en `src/wasm/bridge.ts` expone funciones C planas (`bp_init`, `bp_tick_fixed`, `bp_snapshot_ptr`) y lee el estado de cada frame con una vista `Float32Array` de `620` floats directamente sobre la memoria lineal de WASM (header `[0..64)`, 32 enemigos `[64..320)`, terminales `[320..332)` y cola circular de eventos `[332..620)`). Tests en ambos lados (`protocol.rs` y `protocol.test.ts`) fijan todos los offsets y cortan el arranque si hay drift.
+
+**Matemática pura en `libm` para que nativo y WASM coincidan bit a bit.** `f32::sin` y `f32::cos` estándar delegan en la `libm` del sistema operativo y pueden diferir por 1 ulp entre x86/ARM nativo y `wasm32`. A 60 Hz, 1 ulp diverge una partida entera en segundos. Pasar toda la trigonometría por el crate `libm` puro y cuantizar las entradas (`i8` para movimiento, `i16` a 4096 u/rad para cámara) *antes* de que las vea la simulación permitió fijar hashes de 64 bits idénticos en 4.000 ticks entre Rust nativo y WASM. Ese cruce detectó un bug real: `Game::reset` conservaba estado viejo de la cola de eventos al reiniciar una partida.
+
+**Precalentamiento de shaders y presupuesto medido.** Los shaders se compilan bajo la pantalla de carga; `tests/e2e/boot.spec.ts` intercepta `linkProgram` en Chromium headless y exige **0 enlaces nuevos** en el primer frame de arena. Además, el controlador de calidad ajusta la resolución interna con histéresis sin alterar el paso de simulación de `1/60 s`, y `/?dev=1` abre el panel de ingeniería en vivo.
+
+## Qué se midió (y sus límites reales)
+
+- **Escritorio (Apple M3, Chromium, 1600×900 DPR 2, 20 s con semilla fija):** presets bajo y medio sostuvieron **60,0 fps** (`rAF p95 17,7 ms`); el preset alto cayó a **47,7 fps** (`rAF p95 33,8 ms`), por lo que no se promociona como 60 fps garantizados.
+- **Presupuesto de dibujo en prueba automatizada (1280×720):** techos verificados de **20 / 30 / 60 draw calls** en bajo / medio / alto.
+- **Límites del replay:** rechaza puntajes falsificados con `HTTP 422`, pero no puede impedir un aimbot ni reintentos offline sobre una semilla pública. Tampoco hay todavía mediciones en teléfonos Android/iOS físicos ni GPUs integradas de gama baja.
+
+## Código y demo
+
+- Jugar en el navegador: [sebitabravo.github.io/breach-protocol](https://sebitabravo.github.io/breach-protocol/)
+- Repositorio: [github.com/sebitabravo/breach-protocol](https://github.com/sebitabravo/breach-protocol)

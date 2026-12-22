@@ -8,6 +8,8 @@ image: "vulcania"
 translationKey: "vulcania"
 ---
 
+import Diagram from "@/components/blog/Diagram.astro"
+
 Chile tiene más de 90 volcanes activos. Es la segunda cadena volcánica más grande del mundo, después de Indonesia. Sernageomin hace el monitoreo oficial, pero cuando hay una emergencia, la información que llega a las comunidades es un desastre: grupos de WhatsApp, publicaciones de Facebook, llamadas. No hay una fuente única de verdad.
 
 Los que viven en zonas de riesgo — agricultores, pobladores rurales, equipos de emergencia municipales — no tienen cómo reportar lo que ven en terreno. Esa información de primera mano se pierde o circula sin verificación.
@@ -41,7 +43,7 @@ El componente `emergency-modal.tsx` es lo más interesante de la app. Cuando el 
 
 No usamos archivos de audio. Usamos osciladores de onda triangular generados en tiempo real: 880 Hz con pulsos cortos para alerta naranja, 440 Hz con pulsos más largos e intervalos más cortos para alerta roja. El sonido se reproduce en loop hasta que el usuario interactúa. Hay un botón `forceEmergency()` en desarrollo para probar el modal sin esperar una alerta real.
 
-Los navegadores bloquean la reproducción automática de audio — necesitás interacción previa del usuario. La solución fue un handler de `click`/`touchstart` que inicializa el AudioContext y lo mantiene vivo con `setupAudioUnlock()`. Sin ese truco, el modal de emergencia sería mudo cuando más se necesita.
+Los navegadores bloquean la reproducción automática de audio — necesitas interacción previa del usuario. La solución fue un handler de `click`/`touchstart` que inicializa el AudioContext y lo mantiene vivo con `setupAudioUnlock()`. Sin ese truco, el modal de emergencia sería mudo cuando más se necesita.
 
 Las notificaciones de navegador usan `document.visibilityState`: solo disparan cuando la pestaña no está visible. Si el usuario está activamente mirando el mapa, no tiene sentido tirarle una notificación.
 
@@ -68,11 +70,9 @@ Las notificaciones de navegador usan `document.visibilityState`: solo disparan c
 
 ## Arquitectura
 
-<div class="note">
-  <p><strong>Next.js 14 App Router</strong> → Supabase (PostgreSQL + PostGIS + Realtime) → Leaflet mapa interactivo → PWA Service Worker.</p>
-  <p>Autenticación con Supabase Auth (OAuth + email). Row Level Security para datos comunitarios.</p>
-  <p>Vercel para hosting con Edge Functions.</p>
-</div>
+<Diagram id="vulcania" locale="es" />
+
+**Next.js 15 App Router** decide en arranque mediante `lib/app-config.ts` si sirve datos locales (`lib/demo-data.ts`) o conecta **Supabase** (PostgreSQL + Auth + Row Level Security + Realtime) hacia el mapa **Leaflet** y el modal de emergencia con síntesis **Web Audio API**.
 
 ## Resultados
 

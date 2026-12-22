@@ -5,7 +5,7 @@
 // renderiza un panel por proyecto y alterna `hidden`).
 import { expect, test, type Page } from "@playwright/test"
 
-const PROJECTS = ["copiloto", "wenuke", "vulcania", "manttoai"] as const
+const PROJECTS = ["kintumed", "nodo", "breach-protocol", "copiloto", "wenuke", "vulcania", "manttoai"] as const
 type Slug = (typeof PROJECTS)[number]
 
 test.describe("Stage keyboard selection", () => {
@@ -38,13 +38,13 @@ test.describe("Stage keyboard selection", () => {
   async function focusFirstTab(page: Page): Promise<void> {
     await page.goto("/", { waitUntil: "networkidle" })
     await page.locator('[role="tab"]').first().focus()
-    await expectSelected(page, "copiloto")
+    await expectSelected(page, "kintumed")
   }
 
   test("ArrowDown mueve selección, panel e imagen al segundo proyecto", async ({ page }) => {
     await focusFirstTab(page)
     await page.keyboard.press("ArrowDown")
-    await expectSelected(page, "wenuke")
+    await expectSelected(page, "nodo")
   })
 
   test("ArrowUp desde la primera pestaña envuelve a la última", async ({ page }) => {
@@ -56,9 +56,9 @@ test.describe("Stage keyboard selection", () => {
   test("Home vuelve al primer proyecto tras avanzar", async ({ page }) => {
     await focusFirstTab(page)
     await page.keyboard.press("ArrowDown")
-    await expectSelected(page, "wenuke")
+    await expectSelected(page, "nodo")
     await page.keyboard.press("Home")
-    await expectSelected(page, "copiloto")
+    await expectSelected(page, "kintumed")
   })
 
   test("End salta al último proyecto", async ({ page }) => {

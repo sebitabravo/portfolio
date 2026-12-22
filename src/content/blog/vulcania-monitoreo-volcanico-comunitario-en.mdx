@@ -9,6 +9,8 @@ locale: "en"
 translationKey: "vulcania"
 ---
 
+import Diagram from "@/components/blog/Diagram.astro"
+
 Chile has more than 90 active volcanoes. Official monitoring exists, but when an emergency starts, information still spreads through WhatsApp groups, social media posts and phone calls. Communities need a single place where verified data and first-hand observations can meet.
 
 Vulcania is a community volcanic-monitoring platform centered on Villarrica Volcano. It combines citizen reports, verified information, an interactive map, community chat and configurable emergency alerts.
@@ -18,6 +20,8 @@ Vulcania is a community volcanic-monitoring platform centered on Villarrica Volc
 The app has a **Demo** mode with local simulated data and a **Complete** mode backed by Supabase Auth, PostgreSQL, Row Level Security and Realtime. `lib/app-config.ts` detects whether the required environment variables exist and selects the correct mode automatically.
 
 This design makes the repository useful immediately: anyone can clone it, run `pnpm dev` and explore the full experience without creating a database or configuring a Supabase project.
+
+<Diagram id="vulcania" locale="en" />
 
 ## Stack
 

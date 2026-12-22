@@ -11,9 +11,10 @@ import LanguageToggle from "./LanguageToggle.astro"
 
 interface Props {
   locale?: Locale
+  minimalNav?: boolean
 }
 
-const { locale = "es" } = Astro.props
+const { locale = "es", minimalNav = false } = Astro.props
 const t = getTranslations(locale)
 const prefix = locale === "es" ? "" : "/en"
 const homeUrl = prefix || "/"
@@ -32,18 +33,20 @@ const isCurrentRoute = (url: string): boolean => {
 }
 ---
 
-<header class="site-header">
+<header class:list={["site-header", { "is-minimal": minimalNav }]}>
   <div class="wrap">
-    <a class="brand" href={homeUrl} aria-label={t.nav.brandHome}>sebastián bravo</a>
-    <nav class="nav-main" aria-label={t.nav.mainNavigation}>
-      {
-        navItems.map((item) => (
-          <a href={item.url} aria-current={item.route && isCurrentRoute(item.url) ? "page" : undefined}>
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
+    <a class="brand" href={homeUrl} aria-label={t.nav.brandHome} translate="no">sebastián bravo</a>
+    {
+      !minimalNav && (
+        <nav class="nav-main" aria-label={t.nav.mainNavigation}>
+          {navItems.map((item) => (
+            <a href={item.url} aria-current={item.route && isCurrentRoute(item.url) ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
     <div class="controls">
       <button id="sound" type="button" role="switch" aria-checked="false">
         <span class="dot" aria-hidden="true"></span><span id="sound-label">{t.sound.off}</span>

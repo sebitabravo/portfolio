@@ -8,7 +8,10 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scroll-padding-top: calc(var(--header) + 24px);
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
 }
 body {
   margin: 0;
@@ -41,14 +44,24 @@ figure {
 ul {
   list-style: none;
 }
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
 a {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--fg-faint);
   text-underline-offset: 4px;
 }
-a:hover {
-  text-decoration-color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-color: var(--fg);
+  }
 }
 button {
   font: inherit;
@@ -57,6 +70,22 @@ button {
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+button,
+a,
+[role="button"],
+summary {
+  touch-action: manipulation;
+}
+button,
+[role="tab"],
+.btn,
+.chip,
+.lk,
+summary {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 :focus-visible {
   outline: 2px solid var(--fg);
@@ -93,6 +122,7 @@ button {
   max-width: var(--page);
   margin-inline: auto;
   padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 .small {
   font-size: var(--fs-small);

@@ -15,7 +15,7 @@
     "formation": "Education",
     "linkedin": "LinkedIn",
     "cta": "Let's talk",
-    "links": "links"
+    "links": "Links"
   },
   "boot": {
     "version": "Developer portfolio · Version 2.6",
@@ -28,15 +28,20 @@
     "role": "Full-Stack Developer",
     "greeting": "Hi, I'm",
     "roleLocation": "Chile / Remote",
-    "specialization": "Production web · Applied ML",
-    "language": "English C1",
+    "specialization": "Full-stack web · PWA · Applied AI",
     "metaLabel": "Availability and location",
-    "intro": "I turn ideas into production web platforms and apply Machine Learning to real-world problems, from concept to deployment.",
+    "intro": "I build complete web platforms, from data model to deployment: apps that work offline, applied AI systems and fast browser tools.",
     "contact": "Contact",
     "available": "Available for work",
     "downloadCv": "Download CV",
     "timezone": "Chile",
-    "viewProjects": "View projects"
+    "viewProjects": "View projects",
+    "proofLabel": "Verifiable highlights",
+    "proof": [
+      { "value": "7", "label": "case studies published" },
+      { "value": "6", "label": "projects with a live demo" },
+      { "value": "4,000+", "label": "tests in Kintumed" }
+    ]
   },
   "story": {
     "label": "From concept to deployment",
@@ -72,15 +77,15 @@
     "outcomesTitle": "Evidence over promises",
     "stats": [
       {
-        "value": "94.1%",
-        "label": "F1-Score detecting failures in ManttoAI"
+        "value": "93%",
+        "label": "ManttoAI F1-Score on synthetic data"
       },
       {
         "value": "4",
         "label": "Full-stack platforms shipped"
       },
       {
-        "value": "2",
+        "value": "6",
         "label": "Live public demos"
       }
     ],
@@ -107,15 +112,15 @@
   },
   "work": {
     "title": "Experience",
-    "currently": "Currently...",
+    "currently": "Currently…",
     "viewMore": "View more →",
     "viewCaseStudy": "Read case study",
     "period": "Period",
     "role": "Role",
     "company": "Company",
     "mode": "Type",
-    "timeline": "Between contracts: 2023–2026 · Computer Engineering at INACAP and production personal projects.",
-    "noExperience": "Work experience coming soon..."
+    "timeline": "2023–2026 · Computer Engineering at INACAP and published personal projects.",
+    "noExperience": "Work experience coming soon…"
   },
   "contact": {
     "headline": "Had enough reading?",
@@ -150,7 +155,7 @@
     "channel": "Channel",
     "channels": ["Portrait", "ASCII", "No signal"],
     "noSignal": "No signal",
-    "facts": ["Computer Engineering · INACAP", "English C1", "Chile / Remote"],
+    "facts": ["Computer Engineering · INACAP", "Chile / Remote"],
     "profileLabel": "profile",
     "stackLabel": "stack",
     "seekingLabel": "looking for",

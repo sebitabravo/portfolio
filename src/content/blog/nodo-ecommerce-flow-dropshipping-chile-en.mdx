@@ -1,0 +1,48 @@
+---
+title: "Nodo: Chilean checkout with Flow.cl, legal contract emails, and HMAC-signed dropshipping"
+description: "Mac desk-accessories store for Chile built with Next.js 16, Neon Postgres, mod-11 RUT validation, Flow.cl HMAC-SHA256 webhooks, Resend contract delivery, and SSRF-safe blindDropship dispatch."
+publishDate: 2026-11-29
+tags: ["Next.js", "TypeScript", "PostgreSQL", "Flow.cl", "Resend", "E-commerce"]
+topic: "web"
+image: "nodo"
+locale: "en"
+translationKey: "nodo"
+---
+
+import Diagram from "@/components/blog/Diagram.astro"
+
+Most portfolio e-commerce projects stop at a "Buy" button that flips local state. Running an online store in Chile requires real operational pieces: validating RUT tax IDs at checkout, computing regional shipping, signing requests for local gateways like Flow.cl, emailing the full consumer contract under Law 19.496, and forwarding supplier orders without leaking retail margins or opening an SSRF hole.
+
+I built **Nodo** as a Mac desk-accessories store with that full pipeline running end to end in dual mode: **Neon Postgres** in production and an automatic local fallback so anyone can run the store without provisioning credentials.
+
+## Stack and transaction flow
+
+| Layer | Technology |
+|------|------------|
+| Frontend & API | Next.js 16 (App Router), TypeScript, Route Handlers (`/api/*`) |
+| Database | Neon PostgreSQL (`db/schema.sql`) with automatic local fallback |
+| Payments | Flow.cl API v1 with official `HMAC-SHA256` signing and `/api/flow/*` webhooks |
+| Auth | `scrypt` + salt passwords, `HttpOnly` cookies signed with `HMAC-SHA256` |
+| Email & legal | Resend API sending full Law 19.496 contract, 10-day withdrawal, 6-month warranty |
+| Fulfillment | `blindDropship` dispatcher via email and/or HTTPS webhook with `X-NODO-Signature` |
+
+<Diagram id="nodo" locale="en" />
+
+## Key engineering decisions
+
+**Hardware compatibility check before the cart.** The main source of returns for Mac USB-C hubs and video cables is buying the wrong adapter for a given chip. `/compatibilidad` cross-checks 23 Mac models against verified Apple and TP-Link specifications before checkout.
+
+**Chilean checkout rules built into the domain.** Checkout validates RUT numbers with modulo-11 check digits, calculates shipping by region, and previews the full contract email prior to payment. When live Flow.cl credentials are absent, a deterministic sandbox exercises the exact same state transitions.
+
+**Signed `blindDropship` dispatch with SSRF filtering.** Once Flow.cl confirms `status === 2`, `lib/supplier-dispatch.ts` generates a blind purchase order (stripped of retail prices) and delivers it via Resend and/or an HTTPS webhook signed with `X-NODO-Signature` (`HMAC-SHA256`). Because the supplier webhook URL is admin-configurable, `isSafeWebhookUrl()` enforces `https:` and blocks `localhost`, `::1`, `.local`/`.internal` hosts, and private IPv4 ranges (`127/8`, `10/8`, `172.16/12`, `192.168/16`, `169.254/16`).
+
+**Unit economics inside `/admin/economia`.** Alongside catalog, order, and post-sale CRUD, the admin console tracks unit margins and cash-flow gates (`G1–G4`) after payment fees and shipping costs.
+
+## Known limits
+
+- The live demo at [nodo-rho-eosin.vercel.app](https://nodo-rho-eosin.vercel.app) runs Flow.cl in sandbox mode so visitors can complete checkout without real cards.
+- If no automated supplier channel is configured, the dispatcher marks the order `manual` and prepares a one-click copyable purchase order without blocking customer confirmation.
+
+## Open source
+
+[github.com/sebitabravo/nodo](https://github.com/sebitabravo/nodo)

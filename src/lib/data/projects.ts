@@ -13,7 +13,7 @@ const coreProjectEntries: ProjectEntry[] = [
     status: "development",
     publishDate: new Date("2026-10-28"),
     githubUrl: "https://github.com/sebitabravo/copiloto-recepcion",
-    liveUrl: undefined,
+    liveUrl: "https://copiloto-recepcion.vercel.app",
     order: 3,
     es: {
       title: "Copiloto de Recepción",
@@ -66,7 +66,7 @@ const coreProjectEntries: ProjectEntry[] = [
       description:
         "Asistente climático agrícola para pequeños agricultores de Chile vía WhatsApp: IA conversacional con Groq Llama 3.1 70B, alertas de helada/lluvia en tiempo real y recomendaciones personalizadas por cultivo.",
       metrics: [
-        { label: "Canal", value: "WhatsApp" },
+        { label: "Hackathon TICSUR 2026", value: "Primer lugar" },
         { label: "Modelo", value: "Llama 3.1 70B" },
       ],
       decision: "Turso + aiosqlite en vez de PostgreSQL para el despliegue serverless en el edge.",
@@ -81,7 +81,7 @@ const coreProjectEntries: ProjectEntry[] = [
       description:
         "Agricultural climate assistant for small farmers in Chile via WhatsApp: conversational AI with Groq Llama 3.1 70B, real-time frost/rain alerts and personalized crop recommendations.",
       metrics: [
-        { label: "Channel", value: "WhatsApp" },
+        { label: "TICSUR 2026 hackathon", value: "First place" },
         { label: "Model", value: "Llama 3.1 70B" },
       ],
       decision: "Turso + aiosqlite instead of PostgreSQL for the serverless deployment at the edge.",
@@ -147,9 +147,9 @@ const coreProjectEntries: ProjectEntry[] = [
       domain: "IoT · Machine Learning",
       tagline: "Mantenimiento predictivo con IoT y Machine Learning",
       description:
-        "Mantenimiento predictivo para industria con IoT y ML: telemetría en tiempo real y dashboard interactivo.",
+        "Mantenimiento predictivo con IoT y ML: telemetría en tiempo real, alertas y dashboard. Modelo entrenado con 12.000 registros sintéticos.",
       metrics: [
-        { label: "Resultado", value: "94.1% F1-Score" },
+        { label: "Datos sintéticos", value: "93% F1-Score" },
         { label: "Código", value: "Disponible" },
       ],
       decision: "Random Forest explicable con 5 features en vez de deep learning, sin GPU.",
@@ -160,9 +160,9 @@ const coreProjectEntries: ProjectEntry[] = [
       domain: "IoT · Machine Learning",
       tagline: "Predictive maintenance with IoT and Machine Learning",
       description:
-        "Predictive maintenance for industry with IoT and ML: real-time telemetry and interactive dashboard.",
+        "Predictive maintenance with IoT and ML: real-time telemetry, alerts and dashboard. Model trained on 12,000 synthetic records.",
       metrics: [
-        { label: "Outcome", value: "94.1% F1-Score" },
+        { label: "Synthetic data", value: "93% F1-Score" },
         { label: "Code", value: "Available" },
       ],
       decision: "Explainable Random Forest with 5 features instead of deep learning, no GPU.",

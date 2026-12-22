@@ -1,6 +1,6 @@
 export const skills = {
   frontend: ["React", "Next.js", "Astro", "TypeScript", "Tailwind CSS", "Three.js"],
-  backend: ["Python", "FastAPI", "Django", "NestJS", "Node.js", "Rust", "REST API"],
+  backend: ["Python", "FastAPI", "Django", "NestJS", "Node.js", "PHP", "Laravel", "Rust", "REST API"],
   databases: ["PostgreSQL", "Supabase", "SQLite", "Drizzle ORM", "MySQL", "MongoDB"],
   tools: ["Docker", "Git", "Linux", "AWS", "Vercel", "Playwright", "Vitest"],
   methodologies: ["Scrum", "Agile", "Git Flow"],

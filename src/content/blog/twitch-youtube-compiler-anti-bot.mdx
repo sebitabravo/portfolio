@@ -9,7 +9,7 @@ image: "twitch-youtube-compiler"
 
 Bajar un video de YouTube o un VOD de Twitch suena trivial — hasta que YouTube te bloquea por "actividad sospechosa" después de 3 descargas. Las plataformas de streaming invierten millones en detectar bots. Este proyecto es una app web Flask que descarga videos sorteando esas defensas: rotación de proxies, cookies falsas, user agents rotativos y rate limiting.
 
-La app expone una interfaz web donde pegás una URL y obtenés el video descargado. Simple para el usuario. Por detrás, una coreografía de contramedidas anti-detección.
+La app expone una interfaz web donde pegas una URL y obtienes el video descargado. Simple para el usuario. Por detrás, una coreografía de contramedidas anti-detección.
 
 ## Stack
 
@@ -39,17 +39,17 @@ La app expone una interfaz web donde pegás una URL y obtenés el video descarga
 
 **Proxy rotation casera en vez de un servicio pago.** Los proxies gratuitos son menos confiables, pero para un proyecto personal el costo de un servicio de proxies residenciales ($50-300/mes) no se justifica. La rotación automática y el testeo de conectividad mantienen la tasa de éxito razonable sin gastar un peso.
 
-**Traefik labels en vez de Nginx separado.** La app incluye labels de Traefik para integración directa con el reverse proxy. Si ya tenés Traefik corriendo en el host, la app se expone automáticamente con TLS y rate limiting a nivel del router.
+**Traefik labels en vez de Nginx separado.** La app incluye labels de Traefik para integración directa con el reverse proxy. Si ya tienes Traefik corriendo en el host, la app se expone automáticamente con TLS y rate limiting a nivel del router.
 
 **Cola de descargas en vez de procesamiento sincrónico.** `download_queue.py` encola las descargas y las procesa en background. El usuario no se queda mirando un spinner durante 5 minutos mientras yt-dlp negocia con YouTube.
 
 ## Lo que aprendí
 
-La detección anti-bot de YouTube no es binaria (bloqueado/no bloqueado) — es gradual. Primero recibís un 429 (rate limit) sin mensaje de error visible. Después un captcha. Después un shadow ban donde las descargas "funcionan" pero devuelven archivos vacíos. La rotación de proxies y cookies no es opcional — es necesaria desde la primera request.
+La detección anti-bot de YouTube no es binaria (bloqueado/no bloqueado) — es gradual. Primero recibes un 429 (rate limit) sin mensaje de error visible. Después un captcha. Después un shadow ban donde las descargas "funcionan" pero devuelven archivos vacíos. La rotación de proxies y cookies no es opcional — es necesaria desde la primera request.
 
 El healthcheck de Docker no puede usar `/health` si la app no expone ese endpoint. En este caso, el healthcheck usa `curl -f http://localhost:5000/health` — un endpoint Flask dedicado que verifica que la app esté respondiendo.
 
-El rate limiting por IP no funciona detrás de un proxy inverso sin `app.set('trust proxy', 1)`. Si no configurás esto, Flask ve la IP del proxy inverso (Traefik/Nginx) en vez de la IP real del cliente, y el rate limiting afecta a todos los usuarios por igual.
+El rate limiting por IP no funciona detrás de un proxy inverso sin `app.set('trust proxy', 1)`. Si no configuras esto, Flask ve la IP del proxy inverso (Traefik/Nginx) en vez de la IP real del cliente, y el rate limiting afecta a todos los usuarios por igual.
 
 ## Código abierto
 

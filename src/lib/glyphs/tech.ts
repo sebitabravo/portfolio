@@ -212,6 +212,7 @@ export const techIcons: Record<string, IconDef | null> = {
       "M14.12 3H5v18h3.75v-6.75h4.34L16.5 21h4.18l-3.85-7.43A5.43 5.43 0 0 0 19.5 8.63C19.5 5.38 17.24 3 14.12 3zm-.37 8H8.75V6.25h5c1.38 0 2.25.92 2.25 2.38S15.13 11 13.75 11z",
     ],
   },
+  PHP: null,
   PWA: null,
   "REST API": null,
   "TanStack Query": null,

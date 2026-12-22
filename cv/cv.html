@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>CV Sebastián Bravo Campos - Desarrollador Full-Stack</title>
+    <meta name="author" content="Sebastián Bravo Campos" />
+    <style>
+      @page {
+        size: letter;
+        margin: 10mm 14mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        color: #1a1a1a;
+        font:
+          9.3pt/1.32 Arial,
+          Helvetica,
+          sans-serif;
+        /* Sin ligaduras: los lectores de CV (ATS) extraen mal "fi" y "fl". */
+        font-variant-ligatures: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1 {
+        font-size: 21pt;
+        line-height: 1.15;
+      }
+      .role {
+        color: #1f4e8c;
+        font-size: 11.5pt;
+        font-weight: 700;
+      }
+      .contact {
+        margin-top: 3pt;
+      }
+      h2 {
+        border-bottom: 0.8pt solid #1f4e8c;
+        color: #1f4e8c;
+        font-size: 10.5pt;
+        margin: 7pt 0 3pt;
+        padding-bottom: 1.5pt;
+      }
+      .head {
+        display: flex;
+        gap: 12pt;
+        justify-content: space-between;
+      }
+      .head span:last-child {
+        white-space: nowrap;
+      }
+      .sub {
+        color: #444;
+      }
+      .item + .item {
+        margin-top: 4pt;
+      }
+      ul {
+        padding-left: 12pt;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sebastián Bravo Campos</h1>
+      <p class="role">Desarrollador Full-Stack</p>
+      <p class="contact">
+        Temuco, Chile | +56 9 3036 5990 |
+        <a href="mailto:sebitabravocontacto@gmail.com">sebitabravocontacto@gmail.com</a><br />
+        <a href="https://sebita.dev">sebita.dev</a> |
+        <a href="https://github.com/sebitabravo">github.com/sebitabravo</a> |
+        <a href="https://www.linkedin.com/in/sebitabravo">linkedin.com/in/sebitabravo</a>
+      </p>
+    </header>
+
+    <h2>Perfil</h2>
+    <p>
+      Desarrollador full-stack en el último año de Ingeniería en Informática, con el Proyecto de Título aprobado.
+      Construyo aplicaciones web completas con TypeScript, React, Python y PostgreSQL, desde el modelo de datos hasta el
+      despliegue. Primer lugar en el hackathon NTT DATA TICSUR 2026.
+    </p>
+
+    <h2>Experiencia</h2>
+    <section class="item">
+      <p class="head">
+        <span><strong>MIMASOFT</strong> | Desarrollador Full-Stack (práctica profesional)</span>
+        <span>feb. 2026 - abr. 2026</span>
+      </p>
+      <p class="sub">Santiago, Chile (remoto)</p>
+      <ul>
+        <li>
+          Migré módulos antiguos de una plataforma SaaS de huella de carbono a TanStack Query (React, TypeScript,
+          Laravel).
+        </li>
+        <li>Implementé permisos granulares, con control de acceso separado para cada empresa cliente.</li>
+        <li>
+          Migré la landing corporativa de HTML estático a WordPress con Docker y MariaDB, para que el equipo la
+          administrara sin tocar código.
+        </li>
+      </ul>
+    </section>
+    <section class="item">
+      <p class="head">
+        <span><strong>Temutel</strong> | Técnico en Redes y Telecomunicaciones</span>
+        <span>dic. 2022 - feb. 2023</span>
+      </p>
+      <p class="sub">Temuco, Chile</p>
+      <ul>
+        <li>Instalé fibra óptica para más de 50 clientes residenciales y comerciales.</li>
+        <li>Configuré routers y redes LAN/WAN, y resolví fallas en terreno.</li>
+      </ul>
+    </section>
+
+    <h2>Proyectos</h2>
+    <section class="item">
+      <p class="head">
+        <span
+          ><strong>Kintumed</strong> | Proyecto de Título, equipo de dos |
+          <a href="https://kintumed.sbravo.app">kintumed.sbravo.app</a></span
+        >
+        <span>2026</span>
+      </p>
+      <p class="sub">Astro, Preact, TypeScript, PostgreSQL, Supabase, Drizzle ORM, PWA</p>
+      <ul>
+        <li>
+          Aplicación para coordinar traslados de pacientes, en piloto con datos sintéticos. La tripulación registra sin
+          señal y todo se sincroniza al volver la red: en pruebas con un teléfono Android real, 0 registros perdidos y 0
+          duplicados.
+        </li>
+        <li>
+          Permisos por rol verificados en el servidor y en la base de datos, historial que no se puede editar y doble
+          factor para administradores.
+        </li>
+        <li>
+          Más de 4.000 pruebas automáticas. Con 50 usuarios simulados, el 95 % de las respuestas tardó menos de 1
+          segundo.
+        </li>
+      </ul>
+    </section>
+    <section class="item">
+      <p class="head">
+        <span
+          ><strong>NODO</strong> | Tienda online |
+          <a href="https://github.com/sebitabravo/nodo">github.com/sebitabravo/nodo</a></span
+        >
+        <span>2026</span>
+      </p>
+      <p class="sub">Next.js, TypeScript, PostgreSQL, Tailwind CSS</p>
+      <ul>
+        <li>
+          E-commerce con pagos por Flow.cl, validación de RUT, compatibilidad para 23 modelos de Mac y órdenes a
+          proveedores firmadas con HMAC-SHA256.
+        </li>
+      </ul>
+    </section>
+    <section class="item">
+      <p class="head">
+        <span
+          ><strong>Werken-mapu</strong> | Primer lugar, hackathon NTT DATA TICSUR |
+          <a href="https://github.com/sebitabravo/Wenuke">github.com/sebitabravo/Wenuke</a></span
+        >
+        <span>2026</span>
+      </p>
+      <p class="sub">Python, FastAPI, LLM, WhatsApp API</p>
+      <ul>
+        <li>
+          Asistente que entrega a pequeños agricultores alertas de helada y lluvia, y recomendaciones según el cultivo.
+        </li>
+      </ul>
+    </section>
+    <section class="item">
+      <p class="head">
+        <span
+          ><strong>ManttoAI</strong> | Mantenimiento predictivo con IoT |
+          <a href="https://github.com/sebitabravo/ManttoAI">github.com/sebitabravo/ManttoAI</a></span
+        >
+        <span>2026</span>
+      </p>
+      <p class="sub">Python, FastAPI, React, MySQL, MQTT, Docker, scikit-learn</p>
+      <ul>
+        <li>
+          Plataforma que recibe datos de sensores en tiempo real, emite alertas y estima el riesgo de falla (F1 de 93 %
+          con datos sintéticos).
+        </li>
+      </ul>
+    </section>
+
+    <h2>Habilidades técnicas</h2>
+    <p><strong>Lenguajes:</strong> TypeScript, JavaScript, Python, PHP, SQL</p>
+    <p><strong>Frontend:</strong> React, Next.js, Astro, Tailwind CSS, HTML, CSS</p>
+    <p><strong>Backend:</strong> FastAPI, Django, NestJS, Node.js, Laravel, APIs REST</p>
+    <p><strong>Bases de datos:</strong> PostgreSQL, Supabase, MySQL, MongoDB</p>
+    <p><strong>Herramientas:</strong> Docker, Git, Linux, Vercel, Vitest, Playwright, Scrum</p>
+
+    <h2>Educación</h2>
+    <p class="head">
+      <span><strong>INACAP Temuco</strong> | Ingeniería en Informática, último año</span
+      ><span>2023 - 2027 (en curso)</span>
+    </p>
+    <p class="head">
+      <span><strong>Liceo Politécnico Pueblo Nuevo</strong> | Técnico de Nivel Medio en Telecomunicaciones</span
+      ><span>2021 - 2022</span>
+    </p>
+
+    <h2>Certificaciones</h2>
+    <p>
+      AWS Academy Cloud Foundations (2025) | Desarrollador Full Stack, INACAP (2024) | Diseño y Gestión de Bases de
+      Datos, INACAP (2024) | Diseño Ágil de Sistemas, INACAP (2024)
+    </p>
+  </body>
+</html>

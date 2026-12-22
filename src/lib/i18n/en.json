@@ -28,10 +28,9 @@
     "role": "Full-Stack Developer",
     "greeting": "Hi, I'm",
     "roleLocation": "Chile / Remote",
-    "specialization": "Production web · Applied ML",
-    "language": "English C1",
+    "specialization": "Full-stack web · PWA · Applied AI",
     "metaLabel": "Availability and location",
-    "intro": "I build production web platforms, applied AI systems, and fast browser software.",
+    "intro": "I build complete web platforms, from data model to deployment: apps that work offline, applied AI systems and fast browser tools.",
     "contact": "Contact",
     "available": "Available for work",
     "downloadCv": "Download CV",
@@ -39,9 +38,9 @@
     "viewProjects": "View projects",
     "proofLabel": "Verifiable highlights",
     "proof": [
-      { "value": "7", "label": "platforms on stage" },
-      { "value": "94.1%", "label": "industrial ML F1-Score" },
-      { "value": "100/100", "label": "production Lighthouse" }
+      { "value": "7", "label": "case studies published" },
+      { "value": "6", "label": "projects with a live demo" },
+      { "value": "4,000+", "label": "tests in Kintumed" }
     ]
   },
   "story": {
@@ -78,15 +77,15 @@
     "outcomesTitle": "Evidence over promises",
     "stats": [
       {
-        "value": "94.1%",
-        "label": "F1-Score detecting failures in ManttoAI"
+        "value": "93%",
+        "label": "ManttoAI F1-Score on synthetic data"
       },
       {
         "value": "4",
         "label": "Full-stack platforms shipped"
       },
       {
-        "value": "2",
+        "value": "6",
         "label": "Live public demos"
       }
     ],
@@ -120,7 +119,7 @@
     "role": "Role",
     "company": "Company",
     "mode": "Type",
-    "timeline": "Between contracts: 2023–2026 · Computer Engineering at INACAP and production personal projects.",
+    "timeline": "2023–2026 · Computer Engineering at INACAP and published personal projects.",
     "noExperience": "Work experience coming soon…"
   },
   "contact": {
@@ -156,7 +155,7 @@
     "channel": "Channel",
     "channels": ["Portrait", "ASCII", "No signal"],
     "noSignal": "No signal",
-    "facts": ["Computer Engineering · INACAP", "English C1", "Chile / Remote"],
+    "facts": ["Computer Engineering · INACAP", "Chile / Remote"],
     "profileLabel": "profile",
     "stackLabel": "stack",
     "seekingLabel": "looking for",

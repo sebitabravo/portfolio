@@ -56,14 +56,14 @@ describe("OG social image fallback", () => {
 });
 
 describe("vercel static-asset cache parity", () => {
-  it("mirrors the certifications immutable rule for versioned CV pdfs", async () => {
+  it("keeps certification pdfs immutable (the CV revalidates, see cv-cache.test.ts)", async () => {
     const config = JSON.parse(await readFile("vercel.json", "utf8")) as {
       headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
     };
     const rule = (source: string) =>
       config.headers.find((entry) => entry.source === source);
 
-    for (const source of ["/certifications/(.*\\.pdf)", "/cv/(.*\\.pdf)"]) {
+    for (const source of ["/certifications/(.*\\.pdf)"]) {
       expect(rule(source)?.headers).toEqual([
         {
           key: "Cache-Control",

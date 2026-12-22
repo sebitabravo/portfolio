@@ -44,11 +44,11 @@ describe("Lighthouse checks the checked-out static build", () => {
     ]);
     expect(step("Checkout repository")).toContain("uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1");
     expect(step("Set up Bun")).toMatch(/uses: oven-sh\/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2\.2\.0\n        with:\n          bun-version: 1\.4\.4/);
-    expect(step("Cache Bun packages")).toMatch(/uses: actions\/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4\.3\.0\n        with:\n          path: ~\/\.bun\/install\/cache\n          key: \$\{\{ runner\.os \}\}-bun-\$\{\{ hashFiles\('\*\*\/bun\.lock'\) \}\}/);
-    expect(step("Set up Node")).toMatch(/uses: actions\/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7\.1\.0\n        with:\n          node-version: 24\.22\.3/);
+    expect(step("Cache Bun packages")).toMatch(/uses: actions\/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6\.1\.0\n        with:\n          path: ~\/\.bun\/install\/cache\n          key: \$\{\{ runner\.os \}\}-bun-\$\{\{ hashFiles\('\*\*\/bun\.lock'\) \}\}/);
+    expect(step("Set up Node")).toMatch(/uses: actions\/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7\.2\.0\n        with:\n          node-version: 24\.22\.3/);
     expect(step("Install dependencies")).toContain("run: bun ci");
     expect(step("Build site")).toContain("run: bun run build");
-    expect(step("Run Lighthouse CI")).toMatch(/continue-on-error: false\n        uses: treosh\/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12\.6\.2/);
+    expect(step("Run Lighthouse CI")).toMatch(/continue-on-error: false\n        uses: treosh\/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13\.8\.0/);
     expect(step("Run Lighthouse CI")).toContain("configPath: ./lighthouserc.json");
     expect(step("Run Lighthouse CI")).toContain("uploadArtifacts: true");
     expect(step("Run Lighthouse CI")).toContain("temporaryPublicStorage: true");

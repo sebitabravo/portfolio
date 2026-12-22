@@ -64,6 +64,9 @@
     "undici": ">=8.12.2",
     "zod": ">=4.6.6",
     "css-what": ">=8.1.0",
-    "semver": ">=7.8.6"
+    "semver": ">=7.8.6",
+    "parse5": ">=8.1.1",
+    "hast-util-raw": ">=9.2.1",
+    "hast-util-from-html": ">=2.1.0"
   }
 }

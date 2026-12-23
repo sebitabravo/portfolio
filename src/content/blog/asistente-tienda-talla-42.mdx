@@ -1,0 +1,34 @@
+---
+title: "El asistente recomendaba la talla 42 antes de preguntar"
+description: "Una prueba de diez consultas para una tienda deportiva de Temuco nos mostró cómo una recomendación válida podía dejar fuera el producto adecuado."
+publishDate: 2026-12-23
+tags: ["Evaluación de IA", "Búsqueda", "Catálogo"]
+topic: "ia-datos"
+academic: true
+---
+
+En el taller de Aplicaciones de Inteligencia Artificial en INACAP trabajamos en equipo con un caso de comercio deportivo de Temuco. Queríamos que una persona pudiera pedir zapatillas indicando el deporte, su talla, cuánto podía gastar y dónde prefería retirarlas.
+
+La conversación más útil para revisar el diseño fue una en que el cliente casi no daba detalles.
+
+## La séptima pregunta
+
+En la primera prueba, frente a una consulta abierta, el asistente ofreció solamente zapatillas número 42. Esos productos figuraban en el catálogo de ejemplo y tenían stock. También había una opción en talla 41 que la respuesta dejó fuera.
+
+El cliente todavía no había dicho cuánto calzaba. El asistente había tomado esa decisión por él.
+
+Esa diferencia fue importante al corregir la pauta. Verificar que cada producto exista permite detectar una invención. Para detectar una opción descartada demasiado pronto hay que mirar también qué información entregó la persona y qué alternativas quedaron fuera.
+
+## Cómo cambiamos la prueba
+
+Preparamos diez casos y escribimos de antemano qué debía pasar en cada uno. Había productos agotados, presupuestos que dejaban el catálogo vacío, preguntas sobre atributos ausentes y consultas que ya incluían todos los filtros necesarios.
+
+Al ajustar la instrucción le pedimos al asistente que aclarara la talla antes de reducir los resultados cuando faltara ese dato. También diferenciamos una alternativa disponible en la misma talla de una promesa de reserva.
+
+En la primera corrida preparatoria obtuvimos nueve respuestas completas y una parcial. Al repetir los mismos casos con la segunda versión obtuvimos diez completas. En ambas corridas tuvimos cero falsos positivos de stock.
+
+## El límite de ese diez de diez
+
+La segunda versión tenía una ambigüedad. Pedir más información en todos los casos podía agregar un turno innecesario a quien ya había especificado producto y talla. Dejamos propuesta una tercera versión que distingue una consulta abierta de una búsqueda exacta. El resultado anterior corresponde a la segunda.
+
+Si volviera a evaluar ese cambio, agregaría pares de preguntas casi iguales. En una diría «busco zapatillas para fútbol». En la otra agregaría «calzo 41». Me interesa que el asistente haga una pregunta menos cuando ya tiene la respuesta.

@@ -1,0 +1,144 @@
+---
+import { getTranslations, type Locale } from "@/lib/i18n"
+import { projectDemo } from "@/lib/project-demos"
+
+interface Props {
+  slug?: string
+  title: string
+  locale: Locale
+}
+
+const { slug, title, locale } = Astro.props
+const t = getTranslations(locale).projects
+const demo = projectDemo(slug)
+const label = t.playDemo.replace("{title}", title)
+---
+
+{
+  demo ? (
+    <div class="project-video" data-demo>
+      <a
+        href={demo.path + ".mp4"}
+        aria-label={`${label} (${demo.duration})`}
+        class="poster"
+        data-play
+        data-astro-reload
+      >
+        <slot />
+        <span class="play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32">
+            <path d="M6 3 21 12 6 21Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="duration" aria-hidden="true">
+          {demo.duration}
+        </span>
+      </a>
+      <template>
+        <video controls playsinline preload="none" aria-label={label} tabindex="0">
+          <track kind="captions" src={demo.path + ".es.vtt"} srclang="es" label="Español" />
+          <track kind="subtitles" src={demo.path + ".en.vtt"} srclang="en" label="English" default={locale === "en"} />
+        </video>
+      </template>
+      <span class="unavailable" role="status" hidden>
+        {t.playError}{" "}
+        <a href={demo.path + ".mp4"} data-astro-reload>
+          {t.openVideo}
+        </a>
+      </span>
+    </div>
+  ) : (
+    <slot />
+  )
+}
+
+<script>
+  import { setupProjectVideos, stopProjectVideo } from "@/scripts/project-video"
+  setupProjectVideos()
+  document.addEventListener("astro:page-load", setupProjectVideos)
+  document.addEventListener("astro:before-swap", () => stopProjectVideo(document))
+</script>
+
+<style>
+  .project-video,
+  .poster,
+  .project-video :global(video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .project-video :global(video) {
+    background: #000;
+    object-fit: contain;
+  }
+  .poster {
+    display: block;
+    isolation: isolate;
+    text-decoration: none;
+  }
+  .poster[hidden] {
+    display: none;
+  }
+  .poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(0 0 0 / 30%), transparent 24%), rgb(0 0 0 / 9%);
+    pointer-events: none;
+  }
+  .play,
+  .duration,
+  .unavailable {
+    z-index: 1;
+    background: rgb(0 0 0 / 92%);
+    color: #fff;
+  }
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: clamp(64px, 10vw, 86px);
+    aspect-ratio: 1.45;
+    border: 2px solid white;
+    border-radius: 24% / 32%;
+    box-shadow: 0 4px 20px rgb(0 0 0 / 25%);
+  }
+  .play svg {
+    width: 40%;
+    height: auto;
+  }
+  .duration {
+    position: absolute;
+    top: clamp(8px, 1.2vw, 16px);
+    right: clamp(8px, 1.2vw, 16px);
+    padding: 2px 7px;
+    font: 500 13px/18px var(--mono);
+    border-radius: 3px;
+  }
+  .poster:focus-visible,
+  .project-video :global(video:focus-visible) {
+    outline: 3px solid white;
+    outline-offset: -6px;
+    box-shadow: inset 0 0 0 8px black;
+  }
+  .poster:is(:focus-visible, :hover) .play {
+    background: white;
+    color: black;
+    border-color: black;
+  }
+  .unavailable {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 8px 12px;
+    font-size: var(--fs-small);
+    text-align: center;
+  }
+  .unavailable a {
+    color: white;
+    text-decoration: underline;
+  }
+</style>

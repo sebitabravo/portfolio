@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500 line:12%
+Sector 01 · Reach three terminals before the purge
+
+00:00:03.500 --> 00:00:07.458 line:12%
+The match runs in the browser
+
+00:00:07.458 --> 00:00:11.500 line:12%
+F3 reveals frame rate and simulation ticks
+
+00:00:11.500 --> 00:00:15.041 line:12%
+The Rust core advances at 60 ticks per second

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500 line:12%
+Sector 01 · Tres terminales antes de la purga
+
+00:00:03.500 --> 00:00:07.458 line:12%
+La partida corre directamente en el navegador
+
+00:00:07.458 --> 00:00:11.500 line:12%
+F3 muestra los cuadros por segundo y la simulación
+
+00:00:11.500 --> 00:00:15.042 line:12%
+El núcleo en Rust avanza a 60 pasos por segundo

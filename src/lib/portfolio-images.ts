@@ -31,6 +31,7 @@ const cardImages: Record<string, ImageMetadata> = {
 }
 
 const socialImages: Record<string, ImageMetadata> = {
+  agrovoz: agrovozCard,
   "breach-protocol": breachProtocolSocial,
   copiloto: copilotoSocial,
   kintumed: kintumedSocial,

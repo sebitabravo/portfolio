@@ -1,10 +1,11 @@
 ---
 // Resolución — momento 2 (§2): los productos enfocan. #trabajo es un escenario: índice pegajoso
 // de pestañas (roving tabindex) + panel del proyecto seleccionado con screenshot, tagline, stack,
-// decisión/trade-off, métricas y enlaces. Los cuatro paneles llegan renderizados del servidor;
+// decisión/trade-off, métricas y enlaces. Los paneles llegan renderizados del servidor;
 // stage.ts solo alterna, enfoca el screenshot y cuenta las métricas.
 // Lista para impresión (§6.1): misma data, URLs completas visibles.
 import { Picture } from "astro:assets"
+import ProjectVideo from "@/components/ProjectVideo.astro"
 import Icon from "@/components/Icon.astro"
 import TechList from "@/components/TechList.astro"
 import { getStageProjects } from "@/lib/data/projects"
@@ -87,23 +88,25 @@ const absolute = (href: string): string => (href.startsWith("/") ? ORIGIN + href
           hidden={i !== 0}
         >
           <div class="shot">
-            {screenshot && (
-              <Picture
-                src={screenshot}
-                formats={["avif"]}
-                fallbackFormat="webp"
-                widths={[400, 800, 1600]}
-                quality={90}
-                width={1600}
-                height={1000}
-                sizes="(min-width: 960px) calc(100vw - 33rem), calc(100vw - 32px)"
-                alt={t.projects.screenshotAlt.replace("{title}", title)}
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchpriority={i === 0 ? "high" : undefined}
-                decoding="async"
-              />
-            )}
-            <canvas hidden aria-hidden="true" />
+            <ProjectVideo slug={slug} title={title} locale={locale}>
+              {screenshot && (
+                <Picture
+                  src={screenshot}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
+                  widths={[400, 800, 1600]}
+                  quality={90}
+                  width={1600}
+                  height={1000}
+                  sizes="(min-width: 960px) calc(100vw - 33rem), calc(100vw - 32px)"
+                  alt={t.projects.screenshotAlt.replace("{title}", title)}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchpriority={i === 0 ? "high" : undefined}
+                  decoding="async"
+                />
+              )}
+              <canvas hidden aria-hidden="true" />
+            </ProjectVideo>
           </div>
           <div class="panel-head">
             <h3>{title}</h3>

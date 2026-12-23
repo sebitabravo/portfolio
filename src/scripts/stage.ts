@@ -5,6 +5,7 @@
 // design/resolucion/index.html. Los paneles y las métricas llegan renderizados del servidor:
 // sin JS, el escenario muestra el primer proyecto completo y estático.
 
+import { stopProjectVideo } from "./project-video"
 import { sound } from "./sound/engine"
 import { FRAME, motion } from "./resolve"
 
@@ -129,6 +130,7 @@ function select(slug: string, ctx: StageContext, user: boolean): void {
   })
   const panel = ctx.panels[index]
   ctx.panels.forEach((p, i) => {
+    if (i !== index && !p.hidden) stopProjectVideo(p)
     p.hidden = i !== index
   })
   if (user) {

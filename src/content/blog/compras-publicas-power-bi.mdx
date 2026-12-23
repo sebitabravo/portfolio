@@ -1,0 +1,33 @@
+---
+title: "Una orden de compra puede ocupar diez filas"
+description: "Cómo pasé de 24 archivos de Mercado Público a un tablero de Power BI y por qué tuve que distinguir el número de órdenes del monto adjudicado."
+publishDate: 2026-12-23
+tags: ["Power BI", "Modelado de datos", "ChileCompra"]
+topic: "ia-datos"
+academic: true
+---
+
+En primer año hice [EcoAnalyzer](/blog/ecoanalyzer-tkinter-flask-migracion) para registrar ventas y mostrar gráficos. En Visualización de Datos, en INACAP, volví a enfrentarme a una pregunta parecida. Esta vez tenía que explicar cómo compraban los organismos públicos chilenos entre enero de 2024 y diciembre de 2025.
+
+Lo primero que tuve que resolver fue qué estaba contando.
+
+## La misma orden aparecía varias veces
+
+Imagina una orden con diez productos. En el archivo hay diez líneas y en cada una se repiten la fecha, el organismo y el proveedor. Si cuento filas para mostrar cuántas compras recibió ese proveedor, ya le atribuí diez órdenes a una sola venta.
+
+Trabajé con 24 archivos mensuales de Mercado Público. En Power BI separé las medidas de los atributos que usaba para filtrar. El modelo en estrella me permitió recorrer los datos por fecha, organismo y mecanismo de compra, conservando una definición común de cada indicador.
+
+La pregunta que usé para revisar el diseño fue muy simple. Si cambio el filtro de región, ¿la tarjeta, la curva mensual y la tabla siguen contando lo mismo?
+
+## Dos porcentajes para dos decisiones
+
+El informe cubrió 3.867.748 órdenes. Para entender el peso del trato directo calculé su participación de dos maneras.
+
+- En el **monto** del período bajó de 20,3 % en 2024 a 13,6 % en 2025.
+- En la **cantidad de órdenes** pasó de 12,6 % a 7,2 %.
+
+Si quiero dimensionar el trabajo de preparar ofertas, me interesa la cantidad de oportunidades. Si quiero estudiar dónde se concentra el presupuesto, miro los montos. Un gráfico titulado solo «Trato directo (%)» deja abierta precisamente esa distinción.
+
+## Lo que revisaría antes de entregar otro tablero
+
+En la última revisión quedaron rotulados los ejes de los doce gráficos cartesianos. Las cuatro capturas del informe todavía correspondían a una versión anterior. Ese desfase me dejó una tarea concreta para una próxima entrega. Después de validar el modelo, volvería a exportar el informe y comprobaría las unidades en el documento que finalmente recibe la persona que va a leerlo.

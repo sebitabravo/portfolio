@@ -1,0 +1,28 @@
+---
+title: "Cómo dejé AgroVoz funcionando después del piloto"
+description: "Qué ocurre entre una pregunta por el precio de la papa y la respuesta en el chat, y por qué separé la consulta de texto del servicio de voz."
+publishDate: 2026-12-23
+tags: ["FastAPI", "Astro", "ODEPA"]
+topic: "ia-datos"
+academic: true
+image: "agrovoz"
+translationKey: "agrovoz"
+---
+
+**¿A cuánto está la papa?** Es la pregunta con la que abriría una demostración de AgroVoz. Para que un precio le sirva a alguien que está por vender su cosecha, tiene que poder identificar el mercado, la unidad y la fecha del dato.
+
+El video usa respuestas simuladas para mostrar la interacción. Puedes consultar los valores disponibles en la [demo por texto](https://landing-three-orpin-53.vercel.app/demo).
+
+## El camino corto de una consulta
+
+En el proyecto de Crea INACAP trabajé con preguntas sobre precios agrícolas y clima. Para estos dos casos hay fuentes estructuradas. Una consulta de mercado se puede contrastar con registros de ODEPA. Para el tiempo uso Open-Meteo.
+
+En la demo, el navegador envía la pregunta a una ruta del mismo sitio. Vercel la redirige a la API de FastAPI. Cuando se reconoce una consulta de precio o pronóstico, el servicio toma el camino directo a los datos. Eso deja el modelo de lenguaje disponible para preguntas abiertas.
+
+## Qué pasó con la voz
+
+Al terminar el piloto dejé de contar con la infraestructura que ejecutaba los modelos de voz. Mantener la demostración accesible implicaba separar las funciones que podía servir en la web de las que necesitaban ese entorno.
+
+La página de Astro y la API reducida se despliegan por separado. El servicio completo conserva la transcripción y la síntesis de voz para ejecutarlas con los modelos locales. Dejé el cambio documentado en la [decisión 34 de arquitectura](https://github.com/sebitabravo/AgroVoz/blob/main/docs/ARCHITECTURE.md).
+
+Con esa separación puedo compartir una dirección y pedirle a alguien que pruebe dos cosas desde su teléfono. Primero, que revise de dónde sale el precio. Después, que cambie de tema y pregunte por el clima en Traiguén.

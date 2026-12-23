@@ -1,0 +1,37 @@
+---
+title: "Mi modelo acertó casi el 88 % y dejó pasar 48 fallas"
+description: "En Big Data comparé tres modelos con PySpark. Contar cuántas máquinas iba a dejar fuera de una inspección cambió mi lectura del resultado."
+publishDate: 2026-12-23
+tags: ["PySpark", "MLlib", "Mantenimiento"]
+topic: "ia-datos"
+academic: true
+---
+
+Si me hubieran entregado la lista de equipos que mi modelo marcó para inspección, habría revisado 24 máquinas. En 16 habría encontrado el problema que buscaba. Las otras ocho habrían significado una visita innecesaria.
+
+La parte incómoda de la entrega de Big Data en INACAP estaba en la lista que faltaba. **Otras 48 máquinas terminaron fallando sin que el modelo las marcara.**
+
+## Qué quería anticipar
+
+El ejercicio de TecnoMaq consistía en predecir si un equipo iba a fallar durante los siguientes 30 días. Partí con 2.600 registros. Antes de entrenar revisé los identificadores repetidos y los datos faltantes. Dejé el identificador del equipo fuera de las variables predictoras.
+
+Con PySpark MLlib comparé regresión logística, un bosque aleatorio y árboles potenciados por gradiente. Para ordenar los equipos por riesgo, la regresión logística obtuvo el mejor resultado de los tres en esta partición. Su área bajo la curva ROC fue 0,8098. Los otros dos modelos llegaron a 0,7969 y 0,7998.
+
+## El corte que escondía el problema
+
+En el conjunto de prueba había 466 equipos. Fallaron 64. Para convertir cada probabilidad en una orden de revisión usé inicialmente el umbral de 0,50.
+
+- El modelo detectó 16 fallas y dejó pasar 48.
+- Marcó por error ocho equipos sanos y clasificó correctamente otros 394.
+
+Los 410 aciertos daban un 87,98 % de exactitud. Si hubiera marcado todos los equipos como sanos, habría acertado 402 veces. Apenas ocho aciertos menos, con una estrategia que jamás detectaría una falla.
+
+Al mirar la sensibilidad, el resultado se entiende de inmediato. Con ese corte solo encontré **una de cada cuatro fallas**.
+
+## Qué llevaría al taller
+
+Antes de elegir otro umbral preguntaría cuántas máquinas puede revisar la cuadrilla durante una semana. Con ese dato compararía la lista de mayor riesgo con la capacidad real de inspección. También mediría cuántas fallas quedan fuera al variar el corte, usando una partición de validación.
+
+Esa es la prueba que me gustaría hacer después. Los números de esta entrada corresponden al ejercicio académico.
+
+En [ManttoAI](/blog/manttoai-ml-iot-random-forest) trabajé la otra mitad del problema. Una vez que existe una alerta, alguien necesita ver la lectura del sensor, revisar el historial de la máquina y decidir si corresponde intervenir.

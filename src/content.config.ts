@@ -15,6 +15,7 @@ const blog = defineCollection({
     locale: z.enum([LOCALES.ES, LOCALES.EN]).default(LOCALES.ES),
     translationKey: z.string().optional(),
     topic: z.enum(BLOG_TOPICS),
+    academic: z.boolean().default(false),
   }),
 })
 

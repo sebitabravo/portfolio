@@ -60,6 +60,7 @@ const coreProjectEntries: ProjectEntry[] = [
     liveUrl: "https://landing-three-orpin-53.vercel.app/demo",
     order: 4,
     es: {
+      blogSlug: "agrovoz-demo-consultas",
       title: "AgroVoz",
       domain: "Agricultura · Voz y texto",
       tagline: "¿A cuánto está la papa en Santiago? Precios agrícolas y clima por WhatsApp",
@@ -75,6 +76,7 @@ const coreProjectEntries: ProjectEntry[] = [
         "La demo pública usa una API liviana. Para transcribir y responder por voz hay que ejecutar el servicio completo con los modelos locales.",
     },
     en: {
+      blogSlug: "agrovoz-demo-consultas-en",
       title: "AgroVoz",
       domain: "Agriculture · Voice and text",
       tagline: "What do potatoes cost in Santiago today? Market prices and weather on WhatsApp",

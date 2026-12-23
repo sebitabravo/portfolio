@@ -1,0 +1,29 @@
+---
+title: "Keeping AgroVoz online after the pilot"
+description: "How a potato price query reaches the right market data, and why I separated the web demo from the local voice service."
+publishDate: 2026-12-23
+tags: ["FastAPI", "Astro", "ODEPA"]
+topic: "ia-datos"
+academic: true
+image: "agrovoz"
+locale: "en"
+translationKey: "agrovoz"
+---
+
+**How much do potatoes cost?** That is where I would start an AgroVoz demo. A grower deciding when to sell needs to know which market the price comes from, the unit of sale and the date of the observation.
+
+The recording uses simulated responses. You can look up the available data in the [text demo](https://landing-three-orpin-53.vercel.app/demo).
+
+## A short path to the data
+
+During the Crea INACAP project, I worked with two kinds of questions that have structured sources. ODEPA publishes agricultural market data in Chile. Open-Meteo provides forecasts.
+
+The Astro frontend sends a question to a path on the same site. Vercel forwards it to the FastAPI service. When the service recognizes a price or weather request, it looks up the data directly. The language model handles open-ended questions.
+
+## What happened to voice support
+
+After the pilot ended, I lost access to the infrastructure that ran the voice models. I separated the capabilities I could keep online from those that required the original environment.
+
+The site and the smaller API now deploy separately. The full service still supports transcription and speech synthesis when run with local models. I documented the change in [architecture decision 34](https://github.com/sebitabravo/AgroVoz/blob/main/docs/ARCHITECTURE.md).
+
+With that split, I can send someone a single link and ask them to try two things on their phone. First, check the source of a price. Then switch topics and ask about the weather in Traiguén.

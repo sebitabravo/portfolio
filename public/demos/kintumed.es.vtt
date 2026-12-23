@@ -1,0 +1,205 @@
+WEBVTT
+
+00:00.100 --> 00:01.340
+¿Qué pasa si se cae el
+
+00:01.500 --> 00:03.340
+internet dentro de una ambulancia?
+
+00:03.460 --> 00:05.580
+Para nuestro proyecto de título construimos
+
+00:05.620 --> 00:06.390
+Kintumed:
+
+00:06.420 --> 00:08.430
+bloquea al instante cualquier dato real
+
+00:08.460 --> 00:09.350
+de pacientes,
+
+00:09.380 --> 00:11.190
+reemplaza el papel entre seis roles
+
+00:11.220 --> 00:13.180
+y sigue funcionando sin señal.
+
+00:13.645 --> 00:15.765
+Ordenamos todo en tres procesos:
+
+00:15.765 --> 00:16.735
+recepción y cama,
+
+00:16.765 --> 00:19.005
+despacho en ruta y cierre auditable.
+
+00:19.005 --> 00:20.055
+Corre en Astro,
+
+00:20.085 --> 00:22.495
+una aplicación móvil instalable y Supabase,
+
+00:22.525 --> 00:24.175
+con doble barrera de seguridad en
+
+00:24.205 --> 00:25.925
+servidor y base de datos.
+
+00:26.195 --> 00:27.515
+Arranquemos en la consola.
+
+00:27.555 --> 00:29.525
+La operadora ingresa la solicitud solo
+
+00:29.555 --> 00:30.915
+con un código sintético.
+
+00:30.915 --> 00:32.125
+Si el caso exige cupo,
+
+00:32.155 --> 00:33.595
+el gestor de cama confirma el
+
+00:33.595 --> 00:35.795
+destino y el traslado queda programado.
+
+00:36.605 --> 00:37.695
+En la bandeja en vivo se
+
+00:37.725 --> 00:40.095
+asignan móvil compatible y tripulación en
+
+00:40.125 --> 00:41.455
+una sola transacción.
+
+00:41.485 --> 00:43.175
+Así evitamos la doble reserva y
+
+00:43.205 --> 00:44.645
+la ficha llega al celular al
+
+00:44.765 --> 00:45.615
+instante.
+
+00:46.270 --> 00:46.880
+Ya en ruta,
+
+00:46.910 --> 00:48.560
+la tripulación abre la ficha lista
+
+00:48.590 --> 00:49.550
+en su teléfono.
+
+00:49.550 --> 00:50.670
+Valida el checklist,
+
+00:50.670 --> 00:52.200
+marca los nueve hitos horarios y
+
+00:52.230 --> 00:54.280
+registra signos vitales o incidentes con
+
+00:54.310 --> 00:55.470
+botones amplios.
+
+00:56.065 --> 00:57.595
+Aquí viene la prueba difícil:
+
+00:57.625 --> 01:00.075
+cortamos el internet en pleno traslado.
+
+01:00.105 --> 01:00.995
+No te preocupes,
+
+01:01.025 --> 01:02.115
+nada se detiene.
+
+01:02.145 --> 01:02.955
+Cada hito,
+
+01:02.985 --> 01:04.302
+signo y entrega se guarda en
+
+01:04.332 --> 01:06.025
+la memoria local del teléfono.
+
+01:06.220 --> 01:07.500
+Apenas vuelve la señal,
+
+01:07.500 --> 01:09.630
+todo se sincroniza con identificador único.
+
+01:09.660 --> 01:11.180
+Aunque se reenvíe un paquete,
+
+01:11.180 --> 01:12.460
+hay cero duplicados,
+
+01:12.460 --> 01:14.860
+entrega confirmada y móvil disponible.
+
+01:14.920 --> 01:16.450
+Lo bueno es que ningún evento
+
+01:16.480 --> 01:17.090
+se borra:
+
+01:17.120 --> 01:18.610
+cualquier intento fuera de rol o
+
+01:18.640 --> 01:20.370
+de estado se rechaza con reversión
+
+01:20.400 --> 01:21.063
+segura.
+
+01:21.093 --> 01:23.370
+Jefatura revisa doce indicadores que ocultan
+
+01:23.400 --> 01:24.370
+grupos pequeños,
+
+01:24.400 --> 01:26.760
+descarga planillas verificadas y audita cada
+
+01:26.760 --> 01:28.360
+acceso con doble factor.
+
+01:29.170 --> 01:31.180
+Evaluamos las cinco factibilidades,
+
+01:31.210 --> 01:33.180
+con infraestructura piloto a cero pesos,
+
+01:33.210 --> 01:35.140
+marco legal vigente y cero papel
+
+01:35.170 --> 01:35.980
+en el flujo.
+
+01:36.010 --> 01:38.020
+Las pruebas confirman cien en Lighthouse,
+
+01:38.050 --> 01:40.260
+novecientos veinte milisegundos bajo carga y
+
+01:40.290 --> 01:42.610
+veintisiete pruebas de seguridad superadas.
+
+01:43.250 --> 01:44.260
+Coordinación real,
+
+01:44.290 --> 01:46.740
+trazabilidad completa y cero datos reales
+
+01:46.770 --> 01:47.620
+expuestos.
+
+01:47.650 --> 01:49.100
+El siguiente paso es validar el
+
+01:49.130 --> 01:50.380
+piloto con el hospital;
+
+01:50.410 --> 01:52.410
+hoy ya puedes probar Kintumed.

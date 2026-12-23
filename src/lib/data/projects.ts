@@ -6,45 +6,90 @@ const coreProjectEntries: ProjectEntry[] = [
   {
     slug: "copiloto",
     stage: PROJECT_STAGES.ORANGE,
-    tags: ["FastAPI", "Python", "Docker", "Chatwoot", "LLM local", "SQLite"],
+    tags: ["FastAPI", "Python", "Docker", "JavaScript", "SQLite"],
     featured: false,
     homeStage: true,
     stageOrder: 3,
-    status: "development",
+    status: "demo",
     publishDate: new Date("2026-10-28"),
     githubUrl: "https://github.com/sebitabravo/copiloto-recepcion",
     liveUrl: "https://copiloto-recepcion.vercel.app",
     order: 3,
     es: {
       title: "Copiloto de Recepción",
-      domain: "IA local · Hotelería",
-      tagline: "Recepción hotelera con IA que no inventa y no confirma sola",
+      domain: "Hotelería · Chat y voz",
+      tagline: "Un asistente de hotel que consulta disponibilidad y deriva la reserva a recepción",
       description:
-        "Asistente de WhatsApp para pymes de alojamiento: responde con datos verificados del hotel, consulta la disponibilidad en el PMS y deja la reserva lista para que la confirme una persona. Modelo local, métricas y panel con cronómetro de tres minutos.",
+        "Prototipo con chat, voz y una bandeja para recepción. Usa datos ficticios de huéspedes y habitaciones.",
       metrics: [
-        { label: "Pruebas", value: "194 en verde" },
-        { label: "Lighthouse", value: "100 / 100 / 100 / 100" },
+        { label: "Habitaciones", value: "20 simuladas" },
+        { label: "Preguntas frecuentes", value: "14" },
       ],
       decision:
-        "LLM local (llama.cpp + Qwen 2.5) con los datos del hotel servidos por una herramienta en vez de la memoria del modelo.",
+        "El guion responde las preguntas frecuentes y consulta el sistema de reservas simulado antes de informar los cupos.",
       tradeoff:
-        "La inferencia cuesta unos 18 s, así que un camino de reglas que responde en 0,3 s se hace cargo del fallback cuando el modelo no está disponible.",
+        "Si el servicio de IA se interrumpe, la demo conserva las respuestas guiadas y limita las consultas abiertas.",
       blogSlug: "copiloto-recepcion-hotel-ia-local",
     },
     en: {
       title: "Reception Copilot",
-      domain: "Local AI · Hospitality",
-      tagline: "Hotel reception AI that does not invent and does not confirm alone",
-      description:
-        "WhatsApp assistant for small lodging businesses: answers with verified hotel data, checks PMS availability and leaves the booking ready for a person to confirm. Local model, metrics and a panel with a three-minute timer.",
+      domain: "Hospitality · Chat and voice",
+      tagline: "A hotel assistant that checks availability and hands bookings over to reception",
+      description: "A prototype with chat, voice and a front desk inbox. It uses simulated guest and room data.",
       metrics: [
-        { label: "Tests", value: "194 green" },
-        { label: "Lighthouse", value: "100 / 100 / 100 / 100" },
+        { label: "Rooms", value: "20 simulated" },
+        { label: "FAQs", value: "14" },
       ],
-      decision: "Local LLM (llama.cpp + Qwen 2.5) serving hotel data through a tool instead of the model's memory.",
+      decision:
+        "A scripted flow answers common questions and checks the simulated booking system before quoting availability.",
       tradeoff:
-        "Inference takes about 18 s, so a rules path answering in 0.3 s takes over the fallback whenever the model is unavailable.",
+        "If the AI service is unavailable, the demo keeps guided responses working but limits open-ended queries.",
       blogSlug: "copiloto-recepcion-hotel-ia-local-en",
+    },
+  },
+  {
+    slug: "agrovoz",
+    stage: PROJECT_STAGES.GREEN,
+    tags: ["Python", "FastAPI", "SQLite", "Astro", "WhatsApp API"],
+    featured: false,
+    homeStage: true,
+    stageOrder: 4,
+    status: "demo",
+    publishDate: new Date("2026-12-22"),
+    githubUrl: "https://github.com/sebitabravo/AgroVoz",
+    liveUrl: "https://landing-three-orpin-53.vercel.app/demo",
+    order: 4,
+    es: {
+      blogSlug: "agrovoz-demo-consultas",
+      title: "AgroVoz",
+      domain: "Agricultura · Voz y texto",
+      tagline: "¿A cuánto está la papa en Santiago? Precios agrícolas y clima por WhatsApp",
+      description:
+        "Asistente para agricultores chilenos. La demo web permite consultar precios de ODEPA y pronósticos de Open-Meteo por texto.",
+      metrics: [
+        { label: "Precios", value: "ODEPA" },
+        { label: "Pronóstico", value: "Open-Meteo" },
+      ],
+      decision:
+        "Las consultas de precios y clima van directamente a los datos. Cada respuesta muestra la fuente y la fecha para que el agricultor pueda comprobarla.",
+      tradeoff:
+        "La demo pública usa una API liviana. Para transcribir y responder por voz hay que ejecutar el servicio completo con los modelos locales.",
+    },
+    en: {
+      blogSlug: "agrovoz-demo-consultas-en",
+      title: "AgroVoz",
+      domain: "Agriculture · Voice and text",
+      tagline: "What do potatoes cost in Santiago today? Market prices and weather on WhatsApp",
+      description:
+        "An assistant for farmers in Chile. The web demo takes text queries for ODEPA market prices and Open-Meteo forecasts.",
+      metrics: [
+        { label: "Prices", value: "ODEPA" },
+        { label: "Forecast", value: "Open-Meteo" },
+      ],
+      decision:
+        "Price and weather queries go straight to the data. Each answer includes a source and a date so farmers can verify it.",
+      tradeoff:
+        "The public demo uses a lightweight API. Voice transcription and spoken replies require the full service with local models.",
     },
   },
   {
@@ -53,12 +98,12 @@ const coreProjectEntries: ProjectEntry[] = [
     tags: ["FastAPI", "Python", "Groq LLM", "WhatsApp API", "Turso"],
     featured: false,
     homeStage: true,
-    stageOrder: 4,
+    stageOrder: 5,
     status: "production",
     publishDate: new Date("2026-05-03"),
     githubUrl: "https://github.com/sebitabravo/Wenuke",
     liveUrl: "https://frontend-lac-eight-97.vercel.app",
-    order: 4,
+    order: 5,
     es: {
       title: "Werken-mapu",
       domain: "AgriTech · WhatsApp AI",
@@ -95,12 +140,12 @@ const coreProjectEntries: ProjectEntry[] = [
     tags: ["Next.js", "TypeScript", "Supabase", "shadcn/ui"],
     featured: true,
     homeStage: true,
-    stageOrder: 5,
+    stageOrder: 6,
     status: "production",
     publishDate: new Date("2026-03-02"),
     githubUrl: "https://github.com/sebitabravo/vulcania-web",
     liveUrl: "https://vulcania-web.vercel.app",
-    order: 5,
+    order: 6,
     es: {
       title: "Vulcania",
       domain: "Tiempo real · Mapa cívico",
@@ -136,12 +181,12 @@ const coreProjectEntries: ProjectEntry[] = [
     tags: ["FastAPI", "React", "Machine Learning", "Docker", "IoT"],
     featured: false,
     homeStage: true,
-    stageOrder: 6,
-    status: "production",
+    stageOrder: 7,
+    status: "demo",
     publishDate: new Date("2026-04-29"),
     githubUrl: "https://github.com/sebitabravo/ManttoAI",
-    liveUrl: undefined,
-    order: 6,
+    liveUrl: "https://manttoai.vercel.app/",
+    order: 7,
     es: {
       title: "ManttoAI",
       domain: "IoT · Machine Learning",
@@ -177,12 +222,12 @@ const coreProjectEntries: ProjectEntry[] = [
     // §10 (decisión del owner): fuera del escenario del home hasta que exista una captura real
     // de su interfaz. El post asociado se filtra en su propia unidad.
     homeStage: false,
-    stageOrder: 7,
+    stageOrder: 8,
     status: "production",
     publishDate: new Date("2026-03-02"),
     githubUrl: "https://github.com/sebitabravo/rapido-sur",
     liveUrl: undefined,
-    order: 7,
+    order: 8,
     es: {
       title: "Rápido Sur",
       domain: "ERP · Flotas",

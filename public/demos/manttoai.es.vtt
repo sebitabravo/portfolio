@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.292 line:12%
+[Datos simulados] Dos equipos, una lectura fuera de rango
+
+00:00:03.292 --> 00:00:08.833 line:12%
+El compresor marca un 68 % de riesgo de falla
+
+00:00:08.833 --> 00:00:15.083 line:12%
+Reviso la alerta de temperatura y la marco como leída
+
+00:00:15.083 --> 00:00:19.333 line:12%
+El historial reúne las lecturas y las mantenciones

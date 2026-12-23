@@ -83,10 +83,21 @@ disabled; every modern API guarded and documented in `src/styles/resolucion.css`
 - Motion and `Save-Data` skip the animation work; shape fonts download on idle only when motion is on
 - Build target: `chrome87`, `edge88`, `firefox78`, `safari13.1`
 
-Measured on mobile (CPU 4×, Slow 4G): LCP ~0.8 s, CLS 0, total transfer ~180 KiB.
+For current mobile performance results, see the Lighthouse report on the relevant pull request.
 Pinned by `tests/compat-contract.test.ts`, `tests/responsive.spec.ts`,
 `tests/no-js.spec.ts`, `tests/prose-overflow.spec.ts`, `tests/footer.spec.ts`
 and `tests/fonts.spec.ts`.
+
+## Project videos and collections
+
+Project posters link to same-origin MP4 files. The player and WebVTT tracks load on demand.
+To add a recording, export an H.264 MP4 with fast start and its Spanish and English tracks to
+`public/demos/<slug>.{mp4,es.vtt,en.vtt}`. Set the duration in `src/lib/project-demos.ts`.
+Use the same slug for the project and its article’s `image` field. Test playback, switching
+projects, the fallback link and the absence of media requests before activation.
+
+The blog groups posts with a recording under `?tema=video`. Set `academic: true` in the
+frontmatter of each relevant language edition to include coursework in `?tema=universidad`.
 
 ## Content
 

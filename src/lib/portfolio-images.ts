@@ -1,4 +1,5 @@
 import type { ImageMetadata } from "astro"
+import agrovozCard from "../assets/screenshots/agrovoz-1600.webp"
 import breachProtocolCard from "../assets/screenshots/breach-protocol-1600.webp"
 import breachProtocolSocial from "../assets/screenshots/breach-protocol.webp"
 import copilotoCard from "../assets/screenshots/copiloto-1600.webp"
@@ -18,6 +19,7 @@ import wenukeSocial from "../assets/screenshots/wenuke.webp"
 
 // Explicit imports keep the project key lookup safe and visible to Astro's image pipeline.
 const cardImages: Record<string, ImageMetadata> = {
+  agrovoz: agrovozCard,
   "breach-protocol": breachProtocolCard,
   copiloto: copilotoCard,
   kintumed: kintumedCard,
@@ -29,6 +31,7 @@ const cardImages: Record<string, ImageMetadata> = {
 }
 
 const socialImages: Record<string, ImageMetadata> = {
+  agrovoz: agrovozCard,
   "breach-protocol": breachProtocolSocial,
   copiloto: copilotoSocial,
   kintumed: kintumedSocial,

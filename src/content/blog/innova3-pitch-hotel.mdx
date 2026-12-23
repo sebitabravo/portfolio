@@ -1,0 +1,30 @@
+---
+title: "Qué mostraría en dos minutos de una recepción de hotel"
+description: "En Innovación III trabajamos un pitch para alojamientos de Villarrica. El momento clave de la demo ocurre cuando la consulta cambia de manos."
+publishDate: 2026-12-23
+tags: ["INNOVA3", "Diseño de producto", "Hotelería"]
+topic: "web"
+academic: true
+---
+
+Para Innovación y Emprendimiento III en INACAP Temuco preparamos en equipo una presentación de dos minutos sobre un problema de los alojamientos pequeños de Villarrica. Mientras alguien atiende a un huésped en el mesón, otro está preguntando por WhatsApp si queda una pieza para el fin de semana.
+
+En la [entrada técnica sobre el copiloto](/blog/copiloto-recepcion-hotel-ia-local) conté cómo armamos el asistente. Aquí me interesa otra decisión del proyecto. Con tan poco tiempo para explicarlo, ¿qué tenía que ver la persona que escuchaba el pitch?
+
+## Dos entrevistas y una pregunta abierta
+
+Teníamos dos entrevistas. Servían para describir cómo se perdía el hilo de una consulta y para decidir qué prototipar. Con esa muestra habría sido difícil estimar cuántas reservas perdían los hoteles de toda la zona.
+
+Por eso me parece más útil mostrar una consulta completa. Las fechas, las personas que viajan y la hora a la que se revisaron los cupos son datos que se pueden comprobar en pantalla.
+
+## La mitad derecha de la demo
+
+Abre [la vista partida de Bordeluz](https://copiloto-recepcion.vercel.app/demo). A la izquierda está el huésped. A la derecha, recepción. Prueba con una estadía de dos noches para dos adultos y envía la solicitud a recepción.
+
+El momento que elegiría para detener la presentación es cuando aparece la ficha al otro lado. La persona que atiende puede recuperar las fechas y la disponibilidad consultada sin volver a preguntar todo. El huésped ve que su solicitud está pendiente. La confirmación le corresponde a recepción.
+
+## Qué faltaba demostrar
+
+En el pitch propusimos un piloto de tres semanas. Una de las preguntas era qué parte de las consultas frecuentes podía resolver el asistente. Otra era cuánto demoraba una persona en responder después del primer mensaje comercial.
+
+Hay una diferencia importante al medir ese tiempo. Un acuse automático puede llegar de inmediato aunque la persona siga esperando. En el prototipo, tomar la solicitud conserva el tiempo acumulado. Así puedo distinguir el momento en que el sistema acusa recibo del momento en que alguien responde de verdad.

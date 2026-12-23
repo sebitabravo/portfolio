@@ -6,10 +6,12 @@
 // El cuerpo MDX pasa por el pipeline existente sin reestructurar el contenido.
 import { getCollection, render, type CollectionEntry } from "astro:content"
 import { Picture } from "astro:assets"
+import ProjectVideo from "@/components/ProjectVideo.astro"
+import { visibleBlogPosts } from "@/lib/blog-index"
 import Layout from "@/layouts/Layout.astro"
 import { personalInfo } from "@/lib/data"
 import { getBlogImageUrl } from "@/lib/blog-image"
-import { getProjectSocialImage } from "@/lib/portfolio-images"
+import { getProjectScreenshot, getProjectSocialImage } from "@/lib/portfolio-images"
 import { createBlogAlternates } from "@/lib/blog-alternates"
 import { getTranslations, type Locale } from "@/lib/i18n"
 import { formatDate, formatMonthYear } from "@/lib/utils"
@@ -22,7 +24,6 @@ interface Props {
   translationId?: string
 }
 
-const HIDDEN_POST_SLUG = "rapido-sur-erp-mantenimiento-flotas"
 const READING_WORDS_PER_MINUTE = 220
 
 const { locale, post, isFallback = false, translationId } = Astro.props
@@ -34,7 +35,7 @@ const englishUrl = `https://sebita.dev/en/blog/${post.id}`
 const canonicalUrl = isEnglish && !isFallback ? englishUrl : spanishUrl
 const alternates = createBlogAlternates({ locale, postId: post.id, translationId, isFallback })
 const optimizedImageUrl = await getBlogImageUrl(post.data.image)
-const heroImage = getProjectSocialImage(post.data.image)
+const heroImage = getProjectScreenshot(post.data.image ?? "") ?? getProjectSocialImage(post.data.image)
 const heroImageWidth = heroImage && Math.min(heroImage.width, 1200)
 const heroImageHeight = heroImage && heroImageWidth && Math.round((heroImage.height * heroImageWidth) / heroImage.width)
 const imageUrl = optimizedImageUrl && new URL(optimizedImageUrl, "https://sebita.dev").toString()
@@ -63,10 +64,7 @@ const readingMinutes = Math.max(
   1,
   Math.round((post.body ?? "").split(/\s+/).filter(Boolean).length / READING_WORDS_PER_MINUTE),
 )
-const visiblePosts = (await getCollection("blog"))
-  .filter((p) => (isEnglish ? ["en", "es"].includes(p.data.locale ?? "es") : (p.data.locale ?? "es") === "es"))
-  .filter((p) => p.id !== HIDDEN_POST_SLUG)
-  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+const visiblePosts = visibleBlogPosts(await getCollection("blog"), locale)
 const currentIndex = visiblePosts.findIndex((p) => p.id === post.id)
 const newer = currentIndex > 0 ? visiblePosts[currentIndex - 1] : undefined
 const older = currentIndex >= 0 && currentIndex < visiblePosts.length - 1 ? visiblePosts[currentIndex + 1] : undefined
@@ -113,20 +111,22 @@ const older = currentIndex >= 0 && currentIndex < visiblePosts.length - 1 ? visi
           {
             optimizedImageUrl && heroImage && (
               <div class="post-shot">
-                <Picture
-                  src={heroImage}
-                  formats={["avif"]}
-                  fallbackFormat="webp"
-                  widths={[400, 800, 1200]}
-                  quality={90}
-                  width={heroImageWidth}
-                  height={heroImageHeight}
-                  sizes="(min-width: 720px) min(calc(100vw - 64px), 72rem), calc(100vw - 32px)"
-                  alt={post.data.title}
-                  loading="eager"
-                  fetchpriority="high"
-                  decoding="async"
-                />
+                <ProjectVideo slug={post.data.image} title={post.data.title} locale={locale}>
+                  <Picture
+                    src={heroImage}
+                    formats={["avif"]}
+                    fallbackFormat="webp"
+                    widths={[400, 800, 1200]}
+                    quality={90}
+                    width={heroImageWidth}
+                    height={heroImageHeight}
+                    sizes="(min-width: 720px) min(calc(100vw - 64px), 72rem), calc(100vw - 32px)"
+                    alt={post.data.title}
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </ProjectVideo>
               </div>
             )
           }

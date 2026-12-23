@@ -5,6 +5,7 @@
 // design/resolucion/index.html. Los paneles y las métricas llegan renderizados del servidor:
 // sin JS, el escenario muestra el primer proyecto completo y estático.
 
+import { stopProjectVideo } from "./project-video"
 import { sound } from "./sound/engine"
 import { FRAME, motion } from "./resolve"
 
@@ -83,7 +84,6 @@ function focusShot(panel: HTMLElement, ctx: StageContext): void {
   im.src = src
   void im
     .decode()
-    .catch(() => undefined)
     .then(() => {
       // El usuario pudo cambiar de pestaña mientras decodificaba: solo enfoca si sigue visible.
       if (panel.hidden) return
@@ -104,15 +104,17 @@ function focusShot(panel: HTMLElement, ctx: StageContext): void {
       draw()
       ctx.focusTimers.set(panel, setInterval(draw, FRAME))
     })
+    .catch(stop)
 }
 
 function syncStageUrl(slug: string, isFirst: boolean): void {
   try {
     const url = new URL(window.location.href)
     const param = document.documentElement.lang === "en" ? "project" : "proyecto"
+    url.searchParams.delete(param === "project" ? "proyecto" : "project")
     if (isFirst) url.searchParams.delete(param)
     else url.searchParams.set(param, slug)
-    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`)
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`)
   } catch {
     /* entorno sin History API mutable */
   }
@@ -128,6 +130,7 @@ function select(slug: string, ctx: StageContext, user: boolean): void {
   })
   const panel = ctx.panels[index]
   ctx.panels.forEach((p, i) => {
+    if (i !== index && !p.hidden) stopProjectVideo(p)
     p.hidden = i !== index
   })
   if (user) {
@@ -170,6 +173,7 @@ export function setupStage(): void {
       e.preventDefault()
       const next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + delta + tabs.length) % tabs.length
       tabs[next].focus()
+      syncStageUrl(tabs[next].dataset.slug ?? "", next === 0)
       tabs[next].scrollIntoView({ behavior: "auto", block: "nearest", inline: "center" })
     })
   })

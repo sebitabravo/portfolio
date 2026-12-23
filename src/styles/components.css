@@ -113,6 +113,34 @@
   height: 16px;
 }
 
+@media (max-width: 389px) {
+  .site-header .wrap {
+    column-gap: 8px;
+  }
+  .brand {
+    white-space: normal;
+    line-height: 16px;
+    padding-block: 12px;
+  }
+  .controls {
+    gap: 0;
+  }
+  .nav-main {
+    justify-content: space-between;
+    margin-inline: -5px;
+  }
+  .nav-main a {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .nav-main a::before {
+    display: none;
+  }
+  .nav-main a[aria-current] {
+    text-decoration: underline;
+  }
+}
+
 @media (min-width: 720px) {
   .site-header {
     position: sticky;

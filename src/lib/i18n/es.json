@@ -30,18 +30,16 @@
     "roleLocation": "Chile / Remoto",
     "specialization": "Web full-stack · PWA · IA aplicada",
     "metaLabel": "Disponibilidad y ubicación",
-    "intro": "Construyo plataformas web completas, del modelo de datos al despliegue: apps que funcionan sin conexión, sistemas con IA y herramientas rápidas en el navegador.",
+    "intro": "Desarrollo aplicaciones web que funcionan sin señal, asistentes de IA y herramientas para el navegador.",
     "contact": "Contactar",
     "available": "Disponible para trabajar",
     "downloadCv": "Descargar CV",
     "timezone": "Chile",
     "viewProjects": "Ver proyectos",
     "proofLabel": "Indicadores verificables",
-    "proof": [
-      { "value": "7", "label": "proyectos publicados" },
-      { "value": "6", "label": "proyectos con demo en vivo" },
-      { "value": "4.000+", "label": "pruebas en Kintumed" }
-    ]
+    "caseStudies": "casos documentados",
+    "liveDemos": "proyectos con demo",
+    "kintumedTests": "pruebas en Kintumed"
   },
   "story": {
     "label": "Del concepto al despliegue",

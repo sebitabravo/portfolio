@@ -51,13 +51,74 @@ h1 {
   letter-spacing: 0;
   /* Se ajusta al ancho (9 celdas de 0,5776em) y a la altura útil del viewport.
      Fallback 100vh idéntico antes del 100svh para motores sin unidades de viewport pequeño. */
-  font-size: min(11.5rem, calc((100vw - 2 * var(--gutter)) / 5.3), calc((100vh - 30rem) / 1.8));
-  font-size: min(11.5rem, calc((100vw - 2 * var(--gutter)) / 5.3), calc((100svh - 30rem) / 1.8));
+  font-size: min(11.5rem, calc((100vw - 2 * var(--gutter)) / 5.3), max(3rem, calc((100vh - 30rem) / 1.8)));
+  font-size: min(11.5rem, calc((100vw - 2 * var(--gutter)) / 5.3), max(3rem, calc((100svh - 30rem) / 1.8)));
   margin-bottom: 28px;
 }
 h1 .line {
   display: block;
   white-space: pre;
+}
+.hero-art {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 35vw, 16rem);
+  object-fit: cover;
+  object-position: 50% 47%;
+  margin-bottom: 24px;
+  pointer-events: none;
+}
+@media (max-width: 719px) {
+  .hero {
+    padding-block: 24px 40px;
+  }
+  .hero h1,
+  .hero-role,
+  .hero-art,
+  .hero-intro,
+  .hero-meta,
+  .hero-links {
+    margin-bottom: 16px;
+  }
+  .hero-proof {
+    gap: 12px;
+  }
+  .hero .cta {
+    gap: 8px;
+  }
+  .hero .cta .btn {
+    padding-inline: 10px;
+  }
+}
+@media screen and (min-width: 960px) {
+  .hero h1 {
+    font-size: clamp(5rem, 9.25vw, 8.35rem);
+  }
+  .hero-art {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 48%;
+    height: calc(100% + 40px);
+    object-position: 46% center;
+    margin: 0;
+    z-index: -1;
+    -webkit-mask-image: linear-gradient(to top, transparent, black 22%);
+    mask-image: linear-gradient(to top, transparent, black 22%);
+  }
+  .hero-intro,
+  .hero-proof,
+  .hero-links {
+    width: 49%;
+  }
+  :root[data-theme="light"] .hero-art {
+    top: 0;
+    right: var(--gutter);
+    height: 100%;
+    width: 44%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 .hero-intro {
   max-width: 52ch;

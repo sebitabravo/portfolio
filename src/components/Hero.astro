@@ -4,6 +4,7 @@
 // Clases exactas del contrato: hero, hero-role, hero-intro, hero-meta, hero-links, cta.
 import Icon from "@/components/Icon.astro"
 import { personalInfo, resumeHref, social } from "@/lib/data"
+import { getStageProjects } from "@/lib/data/projects"
 import { homeSectionFragment } from "@/lib/home-sections"
 import { getTranslations, type Locale } from "@/lib/i18n"
 
@@ -20,6 +21,12 @@ const [mailUser, mailDomain] = personalInfo.email.split("@")
 // El h1 es texto real y visible sin JS; la animación de resolución es aditiva (hero.ts).
 const [firstName, lastName] = personalInfo.displayName.split(" ")
 const cvHref = resumeHref[locale]
+const projects = getStageProjects(locale)
+const proof = [
+  { label: t.hero.caseStudies, value: projects.filter((project) => project.blogSlug).length },
+  { label: t.hero.liveDemos, value: projects.filter((project) => project.liveUrl).length },
+  { label: t.hero.kintumedTests, value: locale === "es" ? "4.000+" : "4,000+" },
+]
 ---
 
 <section class="hero" aria-labelledby="name">
@@ -27,6 +34,16 @@ const cvHref = resumeHref[locale]
   <div class="wrap">
     <p class="hero-role small">{t.hero.role.toLowerCase()}</p>
     <h1 id="name" translate="no"><span class="line">{firstName}</span><span class="line">{lastName}</span></h1>
+    <img
+      class="hero-art"
+      src="/temuco.webp"
+      srcset="/temuco-small.webp 640w, /temuco.webp 1120w"
+      sizes="(min-width: 960px) min(48vw, 692px), 100vw"
+      width="1120"
+      height="747"
+      alt=""
+      decoding="async"
+    />
     <p class="hero-intro">{t.hero.intro}</p>
     <div class="hero-meta small">
       {
@@ -68,7 +85,7 @@ const cvHref = resumeHref[locale]
     </div>
     <dl class="hero-proof small" aria-label={t.hero.proofLabel}>
       {
-        t.hero.proof.map((item) => (
+        proof.map((item) => (
           <div>
             <dt>{item.label}</dt>
             <dd>{item.value}</dd>

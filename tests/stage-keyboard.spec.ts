@@ -5,7 +5,7 @@
 // renderiza un panel por proyecto y alterna `hidden`).
 import { expect, test, type Page } from "@playwright/test"
 
-const PROJECTS = ["kintumed", "nodo", "breach-protocol", "copiloto", "wenuke", "vulcania", "manttoai"] as const
+const PROJECTS = ["kintumed", "nodo", "breach-protocol", "copiloto", "agrovoz", "wenuke", "vulcania", "manttoai"] as const
 type Slug = (typeof PROJECTS)[number]
 
 test.describe("Stage keyboard selection", () => {

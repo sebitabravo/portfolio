@@ -30,18 +30,16 @@
     "roleLocation": "Chile / Remote",
     "specialization": "Full-stack web · PWA · Applied AI",
     "metaLabel": "Availability and location",
-    "intro": "I build complete web platforms, from data model to deployment: apps that work offline, applied AI systems and fast browser tools.",
+    "intro": "I build web apps that work offline, AI assistants and browser tools.",
     "contact": "Contact",
     "available": "Available for work",
     "downloadCv": "Download CV",
     "timezone": "Chile",
     "viewProjects": "View projects",
     "proofLabel": "Verifiable highlights",
-    "proof": [
-      { "value": "7", "label": "case studies published" },
-      { "value": "6", "label": "projects with a live demo" },
-      { "value": "4,000+", "label": "tests in Kintumed" }
-    ]
+    "caseStudies": "case studies",
+    "liveDemos": "live demos",
+    "kintumedTests": "tests in Kintumed"
   },
   "story": {
     "label": "From concept to deployment",

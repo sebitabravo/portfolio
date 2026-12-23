@@ -17,6 +17,7 @@ import { describe, expect, it } from "vitest";
 const EXCLUDED = ["http-cache-semantics@4.3.0", "undici@8.12.2", "fast-uri@4.2.3"];
 
 const OVERRIDES = {
+  domutils: "4.1.2",
   "fast-uri": ">=4.2.3",
   ajv: ">=8.18.0",
   yaml: ">=2.8.3",
@@ -94,7 +95,7 @@ describe("bun install policy", () => {
     );
   });
 
-  it("pins Bun, keeps the 20 overrides verbatim at the top level, and trusts the build packages", async () => {
+  it("pins Bun, keeps the 21 overrides verbatim at the top level, and trusts the build packages", async () => {
     const manifest = JSON.parse(await readFile("package.json", "utf8")) as {
       packageManager: string;
       overrides: Record<string, string>;

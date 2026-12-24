@@ -1,13 +1,13 @@
 ---
-title: "VisualAnime: plataforma de anime con Next.js 14, Express y MongoDB"
-description: "Proyecto educacional de INACAP. Plataforma completa de streaming de anime con Next.js 14, Express.js, MongoDB y sincronización desde MyAnimeList. Socket.IO, Puppeteer y extracción de enlaces M3U8."
+title: "VisualAnime: plataforma de anime con Next.js 15, Express y MongoDB"
+description: "Proyecto educacional de INACAP. Plataforma completa de streaming de anime con Next.js 15, Express.js, MongoDB y sincronización desde MyAnimeList. Socket.IO, Puppeteer y extracción de enlaces M3U8."
 publishDate: 2025-08-04
 tags: ["Next.js", "Express", "MongoDB", "Socket.IO", "Tailwind CSS", "Puppeteer", "Educacional"]
 academic: true
 topic: "web"
 ---
 
-Plataforma completa de streaming de anime desarrollada como proyecto educacional en INACAP. Monorepo pnpm con frontend Next.js 14, backend Express.js + MongoDB, sincronización automática desde MyAnimeList API y extracción de enlaces con Puppeteer.
+Plataforma completa de streaming de anime desarrollada como proyecto educacional en INACAP. Monorepo pnpm con frontend Next.js 15, backend Express.js + MongoDB, sincronización automática desde MyAnimeList API y extracción de enlaces con Puppeteer.
 
 ## Qué hace
 
@@ -27,7 +27,7 @@ Frontend moderno con TailwindCSS y sistema de caché para optimización. Backend
 
 | Capa | Tecnología |
 |------|------------|
-| Frontend | Next.js 14 + TailwindCSS |
+| Frontend | Next.js 15 + TailwindCSS |
 | Backend | Express.js + Node.js |
 | Base de datos | MongoDB + Mongoose |
 | Tiempo real | Socket.IO |
@@ -39,6 +39,6 @@ Frontend moderno con TailwindCSS y sistema de caché para optimización. Backend
 
 Extraer datos de sitios de terceros con Puppeteer es frágil — los selectores cambian sin aviso y el rate limiting es impredecible. MongoDB con Mongoose para catálogos de contenido es flexible pero requiere índices bien pensados para búsquedas por género, año y texto simultáneo. Socket.IO para notificaciones en tiempo real agrega complejidad de estado que solo se justifica si la UX lo demanda.
 
-## Código abierto
+## Revisión de diciembre de 2026
 
-[github.com/sebitabravo/visualanime](https://github.com/sebitabravo/visualanime)
+Al migrar de Next.js 14 a 15 revisé el recorrido desde una serie hasta sus episodios. La ficha ya incluía los episodios y el componente guardaba otra copia de la lista. Ahora lee directamente la respuesta. También probé qué pasa al cambiar el título de una serie y al intentar guardar dos veces el mismo episodio.

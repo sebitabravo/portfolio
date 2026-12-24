@@ -1,6 +1,6 @@
 ---
 title: "Sistema de Monitoreo Río Claro: landing page institucional con Next.js y shadcn/ui"
-description: "Proyecto educacional de INACAP. Landing page en Next.js 14 para presentar el sistema de monitoreo del Río Claro. Componentes shadcn/ui, TypeScript y Tailwind CSS."
+description: "Cómo presenté el proyecto de monitoreo del Río Claro en INACAP y qué revisé en el panel de estaciones, los gráficos y el cierre de sesión."
 publishDate: 2025-08-13
 tags: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Landing Page", "Educacional"]
 academic: true
@@ -8,28 +8,14 @@ topic: "web"
 image: "rioclaro"
 ---
 
-Como complemento al sistema técnico de monitoreo del Río Claro, esta landing page institucional presenta el proyecto al público general: el problema de las crecidas del río, la solución tecnológica implementada y cómo la comunidad puede contribuir. Desarrollada como proyecto educacional en INACAP.
+En INACAP trabajé en la presentación de un sistema para observar las crecidas del Río Claro en Pucón. La primera pantalla explica para qué servirían las estaciones y cómo se podrían consultar los niveles del río. Es un proyecto académico.
 
-## Stack
+## De la portada al panel
 
-| Capa | Tecnología |
-|------|------------|
-| Framework | Next.js 14 |
-| UI | shadcn/ui + Tailwind CSS |
-| Lenguaje | TypeScript |
-| Estilos | CSS Modules + Tailwind |
-| Deploy | Vercel |
+La portada lleva a las vistas de estaciones y reportes. Para construir el panel usé Next.js, TypeScript y componentes de shadcn/ui. El mayor desafío fue mantener los datos de cada estación separados de los controles que requieren iniciar sesión.
 
-## Qué hace
+Al revisar la implementación en diciembre de 2026 encontré que la compilación permitía errores de tipos. Corregí las propiedades de los gráficos y los controles del panel, y volví a activar la comprobación de TypeScript. También añadí pruebas para verificar que, al cerrar sesión, la siguiente solicitud salga sin la credencial del usuario.
 
-La landing page explica el problema de las crecidas del Río Claro en Pucón, el sistema de monitoreo con sensores Arduino/ESP8266 y las alertas tempranas. Componentes accesibles con shadcn/ui, diseño responsive y optimizado para SEO con Next.js.
+## El prototipo de Pucón
 
-## Lo que aprendí
-
-Una landing page institucional es tan importante como el sistema técnico — si la comunidad no entiende qué hace el proyecto, no lo va a usar. Next.js 14 con App Router y Server Components es ideal para este tipo de contenido estático con SEO.
-
-shadcn/ui te da componentes accesibles sin dependencia externa — el código es tuyo, lo modificas como quieras.
-
-## Código abierto
-
-[github.com/sebitabravo/Sistema-Monitoreo-Rio-Claro](https://github.com/sebitabravo/Sistema-Monitoreo-Rio-Claro)
+En [el tablero de prueba](/blog/mock-pucon-dashboard-hidrologico-react) usé series simuladas para comparar dos estaciones. Así pude revisar las escalas y la lectura de los gráficos sin depender de una conexión a los sensores.

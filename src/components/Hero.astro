@@ -34,16 +34,20 @@ const proof = [
   <div class="wrap">
     <p class="hero-role small">{t.hero.role.toLowerCase()}</p>
     <h1 id="name" translate="no"><span class="line">{firstName}</span><span class="line">{lastName}</span></h1>
-    <img
-      class="hero-art"
-      src="/temuco.webp"
-      srcset="/temuco-small.webp 640w, /temuco.webp 1120w"
-      sizes="(min-width: 960px) min(48vw, 692px), 100vw"
-      width="1120"
-      height="747"
-      alt=""
-      decoding="async"
-    />
+    <picture>
+      <source media="(max-width: 480px)" srcset="/temuco-small.webp" />
+      <img
+        class="hero-art"
+        src="/temuco.webp"
+        srcset="/temuco-small.webp 640w, /temuco.webp 1120w"
+        sizes="(min-width: 960px) min(48vw, 692px), (min-width: 720px) calc(100vw - 64px), calc(100vw - 32px)"
+        width="1120"
+        height="747"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
     <p class="hero-intro">{t.hero.intro}</p>
     <div class="hero-meta small">
       {

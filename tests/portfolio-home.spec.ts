@@ -40,3 +40,25 @@ for (const [route, param] of [["/", "proyecto"], ["/en/", "project"]] as const) 
     await expect(stage.getByRole("tab", { selected: true })).toHaveAttribute("data-slug", next!)
   })
 }
+
+for (const { width, image } of [
+  { width: 412, image: "/temuco-small.webp" },
+  { width: 1440, image: "/temuco.webp" },
+]) {
+  test.describe(`hero image at ${width}px`, () => {
+    test.use({ viewport: { width, height: 823 }, deviceScaleFactor: 2 })
+
+    test("requests only the matching cover at high priority", async ({ page }) => {
+      const covers: string[] = []
+      page.on("request", (request) => {
+        const path = new URL(request.url()).pathname
+        if (path === "/temuco.webp" || path === "/temuco-small.webp") covers.push(path)
+      })
+      await page.goto("/")
+      const hero = page.locator("img.hero-art")
+      await hero.evaluate((img: HTMLImageElement) => img.decode())
+      expect(covers).toEqual([image])
+      await expect(hero).toHaveAttribute("fetchpriority", "high")
+    })
+  })
+}

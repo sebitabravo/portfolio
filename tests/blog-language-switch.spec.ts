@@ -104,9 +104,11 @@ test("non-home prefix routes preserve query/hash and same-locale selection avoid
 })
 
 test("English translated article switches to the paired Spanish slug", async ({ page }) => {
-  await page.goto("/en/blog/vulcania-monitoreo-volcanico-comunitario-en")
+  const englishPath = "/en/blog/vulcania-monitoreo-volcanico-comunitario-en"
+  await page.goto(englishPath)
+  await expectArticle(page, englishPath, "Why Vulcania shows two dates for Villarrica Volcano", "I keep the original date")
   await switchLanguage(page, "es")
-  await expectArticle(page, "/blog/vulcania-monitoreo-volcanico-comunitario", "Vulcania: monitoreo volcánico comunitario con Next.js, Supabase y síntesis de audio", "Chile tiene más de 90 volcanes activos")
+  await expectArticle(page, "/blog/vulcania-monitoreo-volcanico-comunitario", "Por qué Vulcania muestra dos fechas para el Villarrica", "Conservo la fecha original")
 })
 
 test("English fallback article returns to its original Spanish article", async ({ page }) => {

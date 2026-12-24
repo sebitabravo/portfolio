@@ -50,9 +50,3 @@ La detección anti-bot de YouTube no es binaria (bloqueado/no bloqueado) — es 
 El healthcheck de Docker no puede usar `/health` si la app no expone ese endpoint. En este caso, el healthcheck usa `curl -f http://localhost:5000/health` — un endpoint Flask dedicado que verifica que la app esté respondiendo.
 
 El rate limiting por IP no funciona detrás de un proxy inverso sin `app.set('trust proxy', 1)`. Si no configuras esto, Flask ve la IP del proxy inverso (Traefik/Nginx) en vez de la IP real del cliente, y el rate limiting afecta a todos los usuarios por igual.
-
-## Código abierto
-
-El repo incluye la app Flask completa, Dockerfile, docker-compose.yml con healthcheck y resource limits, sistema de rotación de proxies, generador de cookies falsas, rate limiting y cola de descargas.
-
-[github.com/sebitabravo/twitch-youtube-compiler](https://github.com/sebitabravo/twitch-youtube-compiler)

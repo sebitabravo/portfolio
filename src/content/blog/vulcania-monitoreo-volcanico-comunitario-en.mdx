@@ -1,6 +1,6 @@
 ---
-title: "Vulcania: community volcanic monitoring with Next.js, Supabase and real-time alerts"
-description: "A Chile-focused volcanic-monitoring platform with Next.js 15, React 19, Supabase Realtime, Leaflet and Web Audio API emergency alerts. It includes a no-backend demo mode and a complete Row Level Security setup."
+title: "Why Vulcania shows two dates for Villarrica Volcano"
+description: "I found a months-old alert in Vulcania. Here's how I separated the activity level published by Chile's geological service from the map and community reports."
 publishDate: 2025-06-10
 tags: ["Next.js", "Supabase", "Leaflet", "Open Source", "TypeScript", "Civic Tech"]
 topic: "web"
@@ -11,51 +11,28 @@ translationKey: "vulcania"
 
 import Diagram from "@/components/blog/Diagram.astro"
 
-Chile has more than 90 active volcanoes. Official monitoring exists, but when an emergency starts, information still spreads through WhatsApp groups, social media posts and phone calls. Communities need a single place where verified data and first-hand observations can meet.
+*Updated in December 2026.*
 
-Vulcania is a community volcanic-monitoring platform centered on Villarrica Volcano. It combines citizen reports, verified information, an interactive map, community chat and configurable emergency alerts.
+When I reconnected Vulcania's database, the latest alert I could find was over four months old. The query worked. If I put a green indicator next to the volcano's name, how would someone in Pucón know they were looking at an August record?
 
-## Two modes, one app
+That question changed the first screen of [Vulcania](https://vulcania-web.vercel.app/). It now shows the source, the date on its record and the time my server checked it. When I recorded this walkthrough in December, the record read "26 Oct." Showing only the time of my request would have made it look as though Chile's geological service had just published an update.
 
-The app has a **Demo** mode with local simulated data and a **Complete** mode backed by Supabase Auth, PostgreSQL, Row Level Security and Realtime. `lib/app-config.ts` detects whether the required environment variables exist and selects the correct mode automatically.
+## What the number means
 
-This design makes the repository useful immediately: anyone can clone it, run `pnpm dev` and explore the full experience without creating a database or configuring a Supabase project.
+In October 2026, [SERNAGEOMIN changed its technical scale](https://www.sernageomin.cl/chile-estrena-nueva-escala-numerica-de-0-a-5-para-informar-la-actividad-volcanica/). The volcanic activity level, known as EAV in Chile, ranges from 0 to 5. SENAPRED handles local alerts and evacuation instructions. I kept the number as published and included a link so visitors can check it themselves.
+
+I brought back the original black background and red accents for the title and controls. The red button marks the selected location. Anyone can switch between the summit, Pucón, Villarrica and Lican-Ray without signing in. A separate link opens the [Villarrica cameras and seismogram](https://rnvv.sernageomin.cl/datos?volcan=villarrica).
+
+## Reading the public record
+
+The Next.js server opens the [national volcano monitoring network's public page](https://rnvv.sernageomin.cl/eav) in Chromium. I wait for the link to Villarrica and read its text. I accept exactly one matching record with the correct name, an EAV from 0 to 5 and a recognizable date. I keep the original date because the network lists the day and month without the year.
 
 <Diagram id="vulcania" locale="en" />
 
-## Stack
+Visitors share the same cached response. The server revalidates it every five minutes. Once the last successful check is fifteen minutes old, I remove the number. If validation fails, the page says the technical status is unconfirmed and keeps the source link visible. The time limit applies to my check. The network's own publication date can be earlier.
 
-| Layer | Technology |
-|------|------------|
-| Frontend | Next.js 15 App Router, React 19, TypeScript |
-| UI | Tailwind CSS v4, shadcn/ui |
-| Backend | Supabase PostgreSQL, Auth, RLS and Realtime |
-| Maps | Leaflet and OpenStreetMap |
-| Audio | Web Audio API oscillator synthesis |
-| Notifications | Browser Notification API |
-| Infrastructure | Vercel |
-| Testing | Vitest and jsdom |
+## What stays in Supabase
 
-## The emergency modal
+Phone sign-in, chat and local reports stay in Supabase. Someone who lives nearby can add valuable context. I keep their observations separate from the technical reading even when the database is available.
 
-When the alert level reaches orange or red, `emergency-modal.tsx` blocks the interface and plays a generated audio pattern. It uses triangle-wave oscillators instead of audio files: 880 Hz for orange alerts and 440 Hz for red alerts.
-
-Browsers require a user gesture before audio can play. `setupAudioUnlock()` initializes the AudioContext from click and touch events, so an emergency alert is not silently muted by autoplay policy. Browser notifications also respect `document.visibilityState`: they are sent when the user is not actively looking at the map.
-
-## Results
-
-- **Production-ready PWA** with an online demo, installability and offline-first behavior.
-- **Real-time interactive map** with volcanic and seismic data layers.
-- **Community chat** synchronized through Supabase Realtime.
-- **Configurable push notifications** by urgency level.
-- **Generated emergency audio** without shipping audio files.
-
-## What I learned
-
-Supabase Realtime removes the need for a dedicated WebSocket service for this scale, but database policies must be tested like application code. The dual demo/complete architecture was equally important: it removed setup friction while keeping the full production path explicit. Leaflet provided the map capability without a proprietary API key, and a PWA gave field users installability and offline behavior without an app-store release.
-
-## Open source
-
-The repository includes the demo mode, Vitest tests, environment diagnostics and the Vercel deployment configuration.
-
-[View Vulcania on GitHub](https://github.com/sebitabravo/vulcania-web)
+I tested the case that worried me in the first place. If a reading is missing, the Leaflet and OpenStreetMap view still works and the interface makes the gap visible. The repository includes both [the reader](https://github.com/sebitabravo/vulcania-web/blob/main/lib/read-rnvv.ts) and [the validation rules](https://github.com/sebitabravo/vulcania-web/blob/main/lib/rnvv.ts).

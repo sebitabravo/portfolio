@@ -1,7 +1,8 @@
 import { copilotoDiagram, manttoaiDiagram } from "./spec-copiloto-mantto"
 import { breachProtocolDiagram } from "./spec-breach"
 import { kintumedDiagram, nodoDiagram } from "./spec-flagship"
-import { vulcaniaDiagram, webaudioDspDiagram, wenukeDiagram } from "./spec-wenuke-vulcania-dsp"
+import { vulcaniaDiagram } from "./spec-vulcania"
+import { webaudioDspDiagram, wenukeDiagram } from "./spec-wenuke-dsp"
 import type { DiagramId, DiagramLocale, DiagramSpec } from "./types"
 
 const builders: Record<DiagramId, (locale: DiagramLocale) => DiagramSpec> = {

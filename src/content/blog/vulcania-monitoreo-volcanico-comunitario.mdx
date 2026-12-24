@@ -1,6 +1,6 @@
 ---
-title: "Vulcania: monitoreo volcánico comunitario con Next.js, Supabase y síntesis de audio"
-description: "Plataforma de monitoreo volcánico para Chile. Next.js 15, React 19, Supabase real-time, Leaflet y alertas de emergencia con Web Audio API. Modo demo sin backend, modo completo con Row Level Security."
+title: "Por qué Vulcania muestra dos fechas para el Villarrica"
+description: "Al revisar Vulcania encontré una alerta de hace meses. Así separé el estado técnico que publica SERNAGEOMIN del mapa y los reportes de la comunidad."
 publishDate: 2025-06-10
 tags: ["Next.js", "Supabase", "Leaflet", "Open Source", "TypeScript", "Civic Tech"]
 topic: "web"
@@ -10,88 +10,28 @@ translationKey: "vulcania"
 
 import Diagram from "@/components/blog/Diagram.astro"
 
-Chile tiene más de 90 volcanes activos. Es la segunda cadena volcánica más grande del mundo, después de Indonesia. Sernageomin hace el monitoreo oficial, pero cuando hay una emergencia, la información que llega a las comunidades es un desastre: grupos de WhatsApp, publicaciones de Facebook, llamadas. No hay una fuente única de verdad.
+*Actualizado en diciembre de 2026.*
 
-Los que viven en zonas de riesgo — agricultores, pobladores rurales, equipos de emergencia municipales — no tienen cómo reportar lo que ven en terreno. Esa información de primera mano se pierde o circula sin verificación.
+Al volver a conectar la base de datos de Vulcania, el último registro de alerta que encontré tenía más de cuatro meses. La consulta funcionaba. Si le ponía un indicador verde al lado del nombre del volcán, ¿cómo iba a saber alguien en Pucón que estaba viendo un dato de agosto?
 
-Vulcania intenta resolver ese vacío. Es una plataforma de monitoreo volcánico comunitario que junta observaciones ciudadanas con datos verificados, centrada en el Volcán Villarrica.
+Esa pregunta cambió lo primero que se ve al abrir [Vulcania](https://vulcania-web.vercel.app/). Dejé a la vista la fuente, la fecha que aparece en su ficha y la hora en que mi servidor la consultó. Al grabar el recorrido en diciembre, la ficha decía «26 oct». Mostrar solo la hora de mi consulta habría dado la impresión de que SERNAGEOMIN acababa de publicar el dato.
 
-## Dos modos, una app
+## Qué significa el número
 
-La aplicación funciona en dos modos. El modo **Demo** usa datos simulados locales y no necesita nada más que el frontend corriendo. El modo **Completo** se conecta a Supabase para auth, base de datos y tiempo real. La transición es automática: `lib/app-config.ts` chequea si existen las variables de entorno de Supabase y, si no, activa demo.
+En octubre de 2026, [SERNAGEOMIN cambió su escala técnica](https://www.sernageomin.cl/chile-estrena-nueva-escala-numerica-de-0-a-5-para-informar-la-actividad-volcanica/). El Estado de Actividad Volcánica (EAV) va de 0 a 5. SENAPRED se encarga de las alertas territoriales y de las instrucciones de evacuación. Por eso mantuve el número tal como lo publica la red y dejé un enlace para comprobarlo.
 
-Esto no fue un lujo. Fue la decisión que permitió que cualquiera pudiera clonar el repo y ver la aplicación completa sin configurar una base de datos, sin crear un proyecto en Supabase, sin tocar variables de entorno. `pnpm dev` y ya está.
+El mapa también cambió. Recuperé el fondo negro y el rojo de la primera versión para el título y los controles. El botón rojo indica qué lugar seleccionaste. Puedes pasar de la cumbre a Pucón, Villarrica o Lican-Ray sin registrarte. Para ver los instrumentos, hay un enlace a las [cámaras y al sismograma del Villarrica](https://rnvv.sernageomin.cl/datos?volcan=villarrica).
 
-En modo demo, los datos vienen de `lib/demo-data.ts`: un usuario predefinido con teléfono +56 9 8765 4321, alerta naranja para el Villarrica, tres puntos de encuentro precargados (Estadio Pucón, Escuela Quelhue, Club de Huasos), zonas de evacuación. Suficiente para mostrar la experiencia completa.
+## Cómo leo la ficha pública
 
-## Stack
-
-| Capa | Tecnología |
-|------|------------|
-| Frontend | Next.js 15 (App Router) + React 19 + TypeScript |
-| Estilos | Tailwind CSS v4 + shadcn/ui |
-| Backend | Supabase (PostgreSQL + Auth + RLS + Realtime) |
-| Mapas | Leaflet + OpenStreetMap (gratis, sin API key) |
-| Audio | Web Audio API (síntesis de osciladores) |
-| Notificaciones | Browser Notification API |
-| Infra | Vercel |
-| Testing | Vitest + jsdom |
-
-## El modal de emergencia
-
-El componente `emergency-modal.tsx` es lo más interesante de la app. Cuando el nivel de alerta sube a naranja o rojo, un modal a pantalla completa bloquea todo y emite un patrón de sonido con la Web Audio API.
-
-No usamos archivos de audio. Usamos osciladores de onda triangular generados en tiempo real: 880 Hz con pulsos cortos para alerta naranja, 440 Hz con pulsos más largos e intervalos más cortos para alerta roja. El sonido se reproduce en loop hasta que el usuario interactúa. Hay un botón `forceEmergency()` en desarrollo para probar el modal sin esperar una alerta real.
-
-Los navegadores bloquean la reproducción automática de audio — necesitas interacción previa del usuario. La solución fue un handler de `click`/`touchstart` que inicializa el AudioContext y lo mantiene vivo con `setupAudioUnlock()`. Sin ese truco, el modal de emergencia sería mudo cuando más se necesita.
-
-Las notificaciones de navegador usan `document.visibilityState`: solo disparan cuando la pestaña no está visible. Si el usuario está activamente mirando el mapa, no tiene sentido tirarle una notificación.
-
-## Desafíos
-
-<div class="cards">
-
-<div>
-  <h3>Sincronización en tiempo real multi-usuario</h3>
-  <p>El chat y las alertas debían reflejarse instantáneamente para todos los usuarios. Supabase Realtime resolvió el canal de broadcast, pero tuvimos que manejar race conditions en mensajes concurrentes con ordenamiento por timestamp del servidor.</p>
-</div>
-
-<div>
-  <h3>Diseño mobile-first para uso en campo</h3>
-  <p>Los usuarios acceden principalmente desde smartphones en zonas con señal irregular. La PWA debía funcionar offline con datos cacheados y sincronizar al reconectar. La arquitectura dual demo/completo fue la clave: cualquiera clona el repo, hace <code>pnpm dev</code> y ve la experiencia completa en 30 segundos.</p>
-</div>
-
-<div>
-  <h3>Notificaciones push confiables</h3>
-  <p>Las alertas de actividad volcánica son críticas. Implementamos reintentos exponenciales, suscripción a tópicos por nivel de urgencia, y notificaciones de navegador que solo disparan cuando la pestaña no está visible — usando <code>document.visibilityState</code>.</p>
-</div>
-
-</div>
-
-## Arquitectura
+El servidor de Next.js abre la [página de la Red Nacional de Vigilancia Volcánica](https://rnvv.sernageomin.cl/eav) con Chromium. Espero a que aparezca el enlace a la ficha del Villarrica y leo su texto. Acepto una sola coincidencia con el nombre correcto, un EAV entre 0 y 5 y una fecha reconocible. Conservo la fecha original porque la red muestra el día y el mes sin indicar el año.
 
 <Diagram id="vulcania" locale="es" />
 
-**Next.js 15 App Router** decide en arranque mediante `lib/app-config.ts` si sirve datos locales (`lib/demo-data.ts`) o conecta **Supabase** (PostgreSQL + Auth + Row Level Security + Realtime) hacia el mapa **Leaflet** y el modal de emergencia con síntesis **Web Audio API**.
+Comparto la consulta entre visitas y revalido la caché cada cinco minutos. Si la última lectura tiene quince minutos o más, retiro el número. Cuando falla la validación, el visitante ve **Estado técnico sin confirmar** y conserva el enlace a la fuente. Es un límite para la antigüedad de mi consulta. La fecha publicada por la red puede ser anterior.
 
-## Resultados
+## Qué queda en Supabase
 
-- **Plataforma PWA funcional** con demo online en producción, instalable y offline-first
-- **Mapa interactivo en tiempo real** con datos sismológicos y capas de datos volcánicos
-- **Chat comunitario** con sincronización instantánea vía Supabase Realtime
-- **Sistema de alertas** con notificaciones push configurables por nivel de urgencia
-- **Síntesis de audio** con Web Audio API para el modal de emergencia — osciladores generados en tiempo real, sin archivos de audio
+Dejé el acceso por teléfono, el chat y los reportes de vecinos en Supabase. Una observación de alguien que vive en la zona puede aportar contexto. La mantengo separada del estado técnico, incluso cuando la base de datos está disponible.
 
-## Lecciones aprendidas
-
-- **Supabase Realtime simplifica drásticamente WebSockets.** Lo que antes requería un servicio dedicado ahora son suscripciones declarativas. Broadcast, presence y postgres changes en un solo producto.
-- **Las PWA son infravaloradas.** Instalabilidad, offline-first y notificaciones nativas sin pasar por app stores. Para herramientas de emergencia, que el usuario no tenga que instalar nada es una ventaja decisiva.
-- **Row Level Security es traicionero.** La configuración inicial permitía que un usuario viera reportes de otro. Las políticas `USING` y `WITH CHECK` correctamente definidas por `user_id` delegaron la autorización a la capa de datos sin middleware complejo. Pero hay que testearlas como código.
-- **Leaflet sobre Mapbox/Google Maps.** Más liviano, open source, y suficiente para datos geoespaciales de complejidad media. La importación dinámica con `next/dynamic` y `ssr: false` requiere baile inicial, pero vale la pena.
-- **La normalización de teléfonos chilenos es un infierno necesario.** +569XXXXXXXX, +56XXXXXXXX, 9XXXXXXXX, 0XXXXXXXX — todas válidas. La función `normalizarTelefono()` maneja todas las combinaciones para que el login funcione sin importar cómo el usuario escriba su número.
-
-## Código abierto
-
-El repo incluye la app completa con modo demo funcional sin configuración, tests con Vitest + jsdom, scripts de diagnóstico (`pnpm doctor`, `pnpm validate-env`) y deploy a Vercel.
-
-[github.com/sebitabravo/vulcania-web](https://github.com/sebitabravo/vulcania-web)
+Probé el caso que me preocupaba desde el principio. Si falta el dato, el mapa de Leaflet y OpenStreetMap sigue disponible y la interfaz deja claro qué falta. En el repositorio están [el lector de la ficha](https://github.com/sebitabravo/vulcania-web/blob/main/lib/read-rnvv.ts) y [las reglas de validación](https://github.com/sebitabravo/vulcania-web/blob/main/lib/rnvv.ts).

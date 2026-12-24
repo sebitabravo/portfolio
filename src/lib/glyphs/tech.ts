@@ -214,6 +214,7 @@ export const techIcons: Record<string, IconDef | null> = {
   },
   PHP: null,
   PWA: null,
+  Leaflet: null,
   "REST API": null,
   "TanStack Query": null,
   "LLM local": null,

@@ -6,6 +6,7 @@
 // El cuerpo MDX pasa por el pipeline existente sin reestructurar el contenido.
 import { getCollection, render, type CollectionEntry } from "astro:content"
 import { Picture } from "astro:assets"
+import { projectDemo } from "@/lib/project-demos"
 import ProjectVideo from "@/components/ProjectVideo.astro"
 import { visibleBlogPosts } from "@/lib/blog-index"
 import Layout from "@/layouts/Layout.astro"
@@ -121,7 +122,7 @@ const older = currentIndex >= 0 && currentIndex < visiblePosts.length - 1 ? visi
                     width={heroImageWidth}
                     height={heroImageHeight}
                     sizes="(min-width: 720px) min(calc(100vw - 64px), 72rem), calc(100vw - 32px)"
-                    alt={post.data.title}
+                    alt={projectDemo(post.data.image) ? "" : post.data.title}
                     loading="eager"
                     fetchpriority="high"
                     decoding="async"

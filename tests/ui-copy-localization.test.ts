@@ -21,12 +21,12 @@ const blogPost = readFileSync("src/components/blog/LocalizedBlogPost.astro", "ut
 const copy = [
   {
     locale: "Spanish", dictionary: es,
-    mainNavigation: "Navegación principal", brandHome: "Inicio — Sebastian Bravo",
+    mainNavigation: "Navegación principal", brandHome: "Inicio — Sebastián Bravo",
     professionalProfiles: "Perfiles profesionales", footerLinks: "Enlaces del pie",
   },
   {
     locale: "English", dictionary: en,
-    mainNavigation: "Main navigation", brandHome: "Home — Sebastian Bravo",
+    mainNavigation: "Main navigation", brandHome: "Home — Sebastián Bravo",
     professionalProfiles: "Professional profiles", footerLinks: "Footer links",
   },
 ] as const

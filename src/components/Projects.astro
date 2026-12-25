@@ -5,6 +5,7 @@
 // stage.ts solo alterna, enfoca el screenshot y cuenta las métricas.
 // Lista para impresión (§6.1): misma data, URLs completas visibles.
 import { Picture } from "astro:assets"
+import { projectDemo } from "@/lib/project-demos"
 import ProjectVideo from "@/components/ProjectVideo.astro"
 import Icon from "@/components/Icon.astro"
 import TechList from "@/components/TechList.astro"
@@ -99,7 +100,7 @@ const absolute = (href: string): string => (href.startsWith("/") ? ORIGIN + href
                   width={1600}
                   height={1000}
                   sizes="(min-width: 960px) calc(100vw - 33rem), calc(100vw - 32px)"
-                  alt={t.projects.screenshotAlt.replace("{title}", title)}
+                  alt={projectDemo(slug) ? "" : t.projects.screenshotAlt.replace("{title}", title)}
                   loading={i === 0 ? "eager" : "lazy"}
                   fetchpriority={i === 0 ? "high" : undefined}
                   decoding="async"

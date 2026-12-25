@@ -87,9 +87,16 @@
 .nav-main a[aria-current]::before {
   opacity: 1;
 }
-.lang {
-  display: inline-flex;
+.controls .lang {
+  padding: 0;
   gap: 0;
+}
+.lang a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 36px;
 }
 .lang [aria-current="true"] {
   color: var(--fg);

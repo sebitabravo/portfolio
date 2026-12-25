@@ -5,21 +5,25 @@ for (const [route, param] of [["/", "proyecto"], ["/en/", "project"]] as const) 
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.goto(route)
     await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator(".brand")).toHaveAccessibleName(/Sebastián Bravo/i)
+    await expect(page.locator(".lang a")).toHaveCount(2)
     for (const viewport of [{ width: 320, height: 640 }, { width: 667, height: 375 }, { width: 1024, height: 480 }]) {
       await page.setViewportSize(viewport)
       const fits = await page.evaluate(() => {
         const brand = document.querySelector(".brand")!
+        const controlsLinks = document.querySelectorAll<HTMLElement>(".lang a")
         const controls = document.querySelector(".controls")!.getBoundingClientRect()
         const label = document.createRange()
         label.selectNodeContents(brand)
         const text = label.getBoundingClientRect()
         const name = document.querySelector("#name")!
         return {
+          usable: [...controlsLinks].every((link) => link.offsetWidth >= 24 && link.offsetHeight >= 24),
           separate: text.right <= controls.left || text.bottom <= controls.top,
           readable: parseFloat(getComputedStyle(name).fontSize) >= 40,
         }
       })
-      expect.soft(fits, JSON.stringify(viewport)).toEqual({ separate: true, readable: true })
+      expect.soft(fits, JSON.stringify(viewport)).toEqual({ usable: true, separate: true, readable: true })
     }
   })
 

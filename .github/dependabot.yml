@@ -4,10 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # Use the same package manager as CI to update bun.lock.
+  # Match the CI lockfile and minimumReleaseAge in bunfig.toml.
   - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
     cooldown:
-      default-days: 7
+      default-days: 14

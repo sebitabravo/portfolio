@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 //   postinstall (only sharp after the Vite 8/Rolldown move) must stay listed.
 // - blockExoticSubdeps has no Bun equivalent: the registry-only resolution
 //   check on bun.lock below is the executable replacement.
-// - trustPolicy no-downgrade also has no Bun equivalent; dependabot's 7-day
+// - trustPolicy no-downgrade also has no Bun equivalent; dependabot's 14-day
 //   Bun cooldown plus the CI production audit are the remaining mitigations
 //   (asserted in tests/supply-chain.test.ts).
 

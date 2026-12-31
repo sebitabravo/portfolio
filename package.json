@@ -37,7 +37,7 @@
     "sharp": "^0.35.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.11.0",
     "@playwright/test": "^1.65.0",
     "@vitest/coverage-v8": "4.1.12",

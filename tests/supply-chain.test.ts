@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 // - blockExoticSubdeps has no Bun equivalent: the registry-only resolution
 //   contract on bun.lock (tests/bun-config.test.ts) is the replacement.
 // - trustPolicy no-downgrade has no Bun equivalent either: dependabot's
-//   7-day Bun cooldown below plus the CI `bun audit --prod` step are the
+//   14-day Bun cooldown below plus the CI `bun audit --prod` step are the
 //   remaining mitigations for a provenance/publishing downgrade signal.
 // - No lockfile-lint dependency: the integrity contract below is the
 //   zero-dependency equivalent (registry-only https resolutions, every pin
@@ -41,7 +41,7 @@ describe("exact Node pin alignment", () => {
 });
 
 describe("dependabot supply-chain coverage", () => {
-  it("keeps weekly github-actions updates and checks Bun with a 7-day cooldown", async () => {
+  it("keeps weekly github-actions updates and checks Bun with a 14-day cooldown", async () => {
     const config = await readFile(".github/dependabot.yml", "utf8");
 
     expect(config).toMatch(/^version:\s*2\s*$/m);
@@ -49,7 +49,11 @@ describe("dependabot supply-chain coverage", () => {
     expect(config).toMatch(/package-ecosystem:\s*["']?bun["']?/);
     const bun = config.split("package-ecosystem: bun")[1];
     expect(bun).toMatch(/interval:\s*weekly/);
-    expect(bun).toMatch(/cooldown:\s+default-days:\s*7\s*$/m);
+    const days = Number(bun.match(/cooldown:\s+default-days:\s*(\d+)\s*$/m)?.[1]);
+    const bunfig = await readFile("bunfig.toml", "utf8");
+    const seconds = Number(bunfig.match(/^minimumReleaseAge\s*=\s*(\d+)\s*$/m)?.[1]);
+    expect(days).toBe(14);
+    expect(days * 86400).toBe(seconds);
     expect(bun).not.toMatch(/semver-(?:major|minor|patch)-days:/);
   });
 });

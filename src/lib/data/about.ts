@@ -2,10 +2,10 @@ import type { Locale } from "@/lib/i18n"
 
 const aboutMeData = {
   es: {
-    intro: `Me gusta convertir problemas concretos en productos web que se puedan usar, mantener y explicar sin humo. Trabajo entre producto, interfaz y backend, con especial cuidado por los detalles que sostienen una buena experiencia.`,
-    experience: `Construí Kintumed (PWA offline-first para coordinar traslados de pacientes), NODO (e-commerce con Flow.cl y dropshipping firmado con HMAC), Breach Protocol (FPS 3D con núcleo en Rust/WASM), ManttoAI y Vulcania. No hago tutoriales de Todo List.`,
-    personal: `Curso el último año de Ingeniería en Informática en INACAP, con el Proyecto de Título ya aprobado, y sigo aprendiendo desde la práctica: desde cómo un ESP32 transmite telemetría hasta cómo una plataforma llega a producción. Si tu equipo valora curiosidad, criterio y gente que se ensucia las manos, hablemos.`,
-    signature: `No hago tutoriales de Todo List.`,
+    intro: `Soy de Temuco y curso el último año de Ingeniería en Informática en INACAP. En mi práctica trabajé con React y Laravel en una plataforma que mide la huella de carbono de distintas empresas.`,
+    experience: `Mi práctica en MIMASOFT combinó React, TypeScript y Laravel. En mis proyectos también trabajo con Python y Rust.`,
+    personal: `También me gusta programar fuera de la web tradicional. Para Breach Protocol llevé una simulación en Rust al navegador. En ManttoAI conecté un panel de React con lecturas de sensores.`,
+    signature: `Desde Temuco, Chile.`,
     interests: [
       "Arquitectura de software a escala real",
       "Machine Learning aplicado a problemas concretos",
@@ -15,13 +15,13 @@ const aboutMeData = {
     ],
     interestsTitle: "Intereses",
     // DESIGN.md §9: corrección de copy — sin "primer rol" ni autoetiqueta "Junior"; hechos intactos.
-    lookingFor: `Rol full-time como desarrollador full-stack, en equipos que resuelven problemas concretos con tecnología bien aplicada.`,
+    lookingFor: `Busco un puesto de desarrollo full-stack a tiempo completo. Me interesa trabajar con React, TypeScript y APIs en Python.`,
   },
   en: {
-    intro: `I like turning concrete problems into web products that people can use, maintain and understand without the hype. I work across product, interface and backend, with care for the details that make an experience hold together.`,
-    experience: `I built Kintumed (offline-first patient transport PWA), NODO (Chilean e-commerce with Flow.cl and HMAC-signed dropshipping), Breach Protocol (3D browser FPS powered by a Rust/WASM core), ManttoAI, and Vulcania. Every project I take on solves a real problem.`,
-    personal: `I'm in my final year of Computer Engineering at INACAP, with my capstone project already approved, and keep learning through practice: from how an ESP32 transmits telemetry to how a platform reaches production. If your team values curiosity, judgment and technical depth, let's talk.`,
-    signature: `I don't build Todo List tutorials.`,
+    intro: `I'm a final-year Computer Engineering student at INACAP in Temuco, Chile. During my internship I used React and Laravel on a platform that measures corporate carbon footprints.`,
+    experience: `I worked with React, TypeScript and Laravel at MIMASOFT. I also use Python and Rust in my own projects.`,
+    personal: `I also enjoy working beyond traditional web applications. For Breach Protocol I brought a Rust simulation to the browser. For ManttoAI I connected sensor readings to a React dashboard.`,
+    signature: `Based in Temuco, Chile.`,
     interests: [
       "Real-world software architecture",
       "Applied Machine Learning",
@@ -31,7 +31,7 @@ const aboutMeData = {
     ],
     interestsTitle: "Interests",
     // DESIGN.md §9: copy fix — no "first" / "Junior" self-label; facts unchanged.
-    lookingFor: `Full-time role as a full-stack developer, on teams that solve concrete problems with well-applied technology.`,
+    lookingFor: `I'm looking for a full-time full-stack role working with React, TypeScript and Python APIs.`,
   },
 }
 

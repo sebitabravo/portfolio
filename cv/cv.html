@@ -30,10 +30,6 @@
         <li>Proyecto de Título aprobado en diciembre de 2026: Kintumed, coordinación de traslados de pacientes.</li>
       </ul>
     </section>
-    <section>
-      <p class="row"><strong>Liceo Politécnico Pueblo Nuevo</strong> <span>2021 - 2022</span></p>
-      <p>Técnico de Nivel Medio en Telecomunicaciones | Temuco, Chile</p>
-    </section>
 
     <h2>Experiencia</h2>
     <section>
@@ -44,10 +40,10 @@
           Migré módulos antiguos de una plataforma SaaS de huella de carbono a TanStack Query, con React, TypeScript y
           Laravel.
         </li>
-        <li>Implementé permisos granulares, con control de acceso separado para cada empresa cliente.</li>
+        <li>Implementé permisos por empresa para separar el acceso de los clientes a sus datos.</li>
         <li>
-          Migré la landing corporativa de HTML estático a WordPress con Docker y MariaDB, para que el equipo la
-          administrara sin tocar código.
+          Pasé el sitio corporativo de HTML estático a WordPress con Docker y MariaDB para que el equipo pudiera
+          actualizarlo sin editar código.
         </li>
       </ul>
     </section>
@@ -66,38 +62,37 @@
         <span
           ><strong>Kintumed</strong>, Proyecto de Título en equipo de dos |
           <a href="https://kintumed.sbravo.app">kintumed.sbravo.app</a></span
-        >
-        <span>2026</span>
+        ><span>2026</span>
       </p>
-      <p><em>TypeScript, Astro, Preact, PostgreSQL, Supabase, Drizzle ORM, PWA, Playwright</em></p>
+      <p><em>TypeScript, Astro, Preact, PostgreSQL, Supabase, Playwright</em></p>
       <ul>
         <li>
-          Construí una PWA para coordinar traslados de pacientes que registra sin señal y sincroniza al volver la red: 0
-          registros perdidos y 0 duplicados en la prueba con un teléfono Android. Piloto con datos sintéticos.
+          Desarrollé una aplicación web para registrar traslados de pacientes sin señal. En la prueba con un teléfono
+          Android, los dos hitos guardados sin conexión sobrevivieron a una recarga y se sincronizaron al volver la red.
+          Piloto con datos sintéticos.
         </li>
         <li>
-          Implementé permisos por rol verificados en el servidor y en la base de datos, historial que no se puede editar
-          y doble factor para administradores.
+          Implementé permisos por rol en el servidor y la base de datos, un historial inmutable y doble factor para
+          administradores.
         </li>
         <li>
-          Automaticé más de 4.400 pruebas en integración continua y medí un p95 bajo 1 segundo con 50 usuarios
-          simulados.
+          Medí la consulta de solicitudes con 50 usuarios simulados. En dos pruebas de 10 minutos, el 95 % de las
+          respuestas tardó menos de un segundo. El proyecto cuenta con más de 4.400 pruebas automatizadas.
         </li>
       </ul>
     </section>
     <section>
       <p class="row">
         <span
-          ><strong>NODO</strong>, tienda online |
-          <a href="https://github.com/sebitabravo/nodo">github.com/sebitabravo/nodo</a></span
-        >
-        <span>2026</span>
+          ><strong>AgroVoz</strong>, consultas agrícolas por WhatsApp |
+          <a href="https://github.com/sebitabravo/AgroVoz">github.com/sebitabravo/AgroVoz</a></span
+        ><span>2026</span>
       </p>
-      <p><em>TypeScript, Next.js, React, PostgreSQL, Tailwind CSS</em></p>
+      <p><em>Python, FastAPI, SQLite, Astro</em></p>
       <ul>
         <li>
-          Desarrollé un e-commerce con pagos por Flow.cl, validación de RUT, verificador para 23 modelos de Mac y
-          órdenes a proveedores firmadas con HMAC-SHA256.
+          Desarrollé un asistente que permite consultar precios agrícolas y pronósticos por voz. La demo web acepta
+          texto y muestra el mercado, la unidad y la fecha de cada precio de ODEPA.
         </li>
       </ul>
     </section>
@@ -106,47 +101,31 @@
         <span
           ><strong>Breach Protocol</strong>, juego 3D en el navegador |
           <a href="https://github.com/sebitabravo/breach-protocol">github.com/sebitabravo/breach-protocol</a></span
-        >
-        <span>2026</span>
+        ><span>2026</span>
       </p>
       <p><em>Rust, WebAssembly, TypeScript, Three.js</em></p>
       <ul>
         <li>
-          Programé una simulación determinista a 60 Hz en Rust; el servidor vuelve a ejecutar cada partida para
-          verificar el puntaje.
+          Separé la simulación del renderizado para reproducir partidas a partir de las entradas del jugador. El núcleo
+          en Rust avanza a 60 pasos por segundo, independientemente de la frecuencia de la pantalla.
         </li>
       </ul>
     </section>
     <section>
       <p class="row">
         <span
-          ><strong>Werken-mapu</strong>, primer lugar en el hackathon NTT DATA TICSUR |
-          <a href="https://github.com/sebitabravo/Wenuke">github.com/sebitabravo/Wenuke</a></span
-        >
-        <span>2026</span>
-      </p>
-      <p><em>Python, FastAPI, LLM, WhatsApp API</em></p>
-      <ul>
-        <li>Creé un asistente que envía a pequeños agricultores alertas de helada y lluvia según su cultivo.</li>
-      </ul>
-    </section>
-    <section>
-      <p class="row">
-        <span
-          ><strong>ManttoAI</strong>, mantenimiento predictivo con IoT |
+          ><strong>ManttoAI</strong>, mantenimiento predictivo |
           <a href="https://github.com/sebitabravo/ManttoAI">github.com/sebitabravo/ManttoAI</a></span
-        >
-        <span>2026</span>
+        ><span>2026</span>
       </p>
-      <p><em>Python, FastAPI, React, MySQL, MQTT, Docker, scikit-learn</em></p>
+      <p><em>Python, FastAPI, React, MQTT, ESP32, scikit-learn</em></p>
       <ul>
         <li>
-          Integré telemetría de sensores en tiempo real con un modelo que estima el riesgo de falla (F1 de 93 % con
-          datos sintéticos).
+          Integré lecturas de temperatura, humedad y vibración en un panel de alertas. El modelo de riesgo de falla
+          obtuvo un F1 del 93 % en la evaluación con 12.000 registros sintéticos.
         </li>
       </ul>
     </section>
-
     <h2>Habilidades y certificaciones</h2>
     <p><strong>Lenguajes:</strong> TypeScript, JavaScript, Python, SQL, PHP, Rust</p>
     <p>
@@ -160,5 +139,6 @@
       <strong>Certificaciones:</strong> AWS Academy Cloud Foundations (2025); Desarrollador Full Stack, Diseño y Gestión
       de Bases de Datos, y Diseño Ágil de Sistemas (INACAP, 2024)
     </p>
+    <p><strong>Reconocimiento</strong> · Primer lugar en equipo en el hackathon NTT DATA de TIC Sur (2026).</p>
   </body>
 </html>

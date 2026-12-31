@@ -89,10 +89,10 @@ describe("projects data", () => {
     }
 
     expect(spanish.find((project) => project.slug === "manttoai")?.metrics).toContainEqual({
-      label: "Código", value: "Disponible",
+      label: "Lecturas sintéticas", value: "12.000",
     })
     expect(englishBySlug.get("manttoai")?.metrics).toContainEqual({
-      label: "Code", value: "Available",
+      label: "Synthetic readings", value: "12,000",
     })
   })
 

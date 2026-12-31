@@ -48,7 +48,7 @@ describe("portfolio data modules", () => {
       expect(about.lookingFor).toBeTruthy()
     }
     expect(getAboutMe("es").intro).not.toEqual(getAboutMe("en").intro)
-    expect(getAboutMe("es").signature).toContain("Todo List")
+    expect(getAboutMe("es").signature).toContain("Temuco")
   })
 
   it("keeps work and education records structurally complete in both locales", () => {

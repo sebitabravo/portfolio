@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
 import { describe, expect, it } from "vitest"
+import { getStageProjects } from "../src/lib/data/projects"
 import { getWorkExperience, personalInfo, resumeHref } from "../src/lib/data"
 
 // El CV y el sitio se publican juntos: si uno cambia, el otro no puede contradecirlo.
@@ -25,6 +26,12 @@ describe.each(["es", "en"] as const)("CV source (%s)", (locale) => {
 
   it("describes MIMASOFT with the same employment type as the site", () => {
     expect(html.toLowerCase()).toContain(getWorkExperience(locale)[0].employmentType!.toLowerCase())
+  })
+
+  it("presents exactly the same selection as the home page, in the same order", () => {
+    const projects = html.split(`<h2>${headings[2]}</h2>`)[1].split("<h2>")[0]
+    const titles = [...projects.matchAll(/<strong>(.*?)<\/strong>/g)].map((m) => m[1])
+    expect(titles).toEqual(getStageProjects(locale).map((project) => project.title))
   })
 
   it("keeps the standard section names, in the Harvard order", () => {

@@ -30,7 +30,7 @@
     "roleLocation": "Chile / Remoto",
     "specialization": "Web full-stack · PWA · IA aplicada",
     "metaLabel": "Disponibilidad y ubicación",
-    "intro": "Desarrollo aplicaciones web que funcionan sin señal, asistentes de IA y herramientas para el navegador.",
+    "intro": "Empecé instalando fibra óptica en Temuco. Hoy desarrollo aplicaciones web que siguen funcionando cuando se corta la conexión.",
     "contact": "Contactar",
     "available": "Disponible para trabajar",
     "downloadCv": "Descargar CV",
@@ -38,15 +38,14 @@
     "viewProjects": "Ver proyectos",
     "proofLabel": "Indicadores verificables",
     "caseStudies": "casos documentados",
-    "liveDemos": "proyectos con demo",
     "kintumedTests": "pruebas en Kintumed"
   },
   "story": {
-    "label": "Del concepto al despliegue",
+    "label": "Mi recorrido",
     "acts": [
-      "Empieza con un problema real.",
-      "Se vuelve código que se puede mantener.",
-      "Y termina funcionando en producción."
+      "En mi primer CRM organicé pantallas.",
+      "En MIMASOFT separé permisos por empresa.",
+      "En Kintumed aprendí a sincronizar sin duplicar."
     ]
   },
   "os": {

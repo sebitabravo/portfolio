@@ -15,6 +15,8 @@ A browser game leaderboard usually breaks in ten seconds: the client sends `{ sc
 
 In **Breach Protocol** I inverted the trust model: the simulation core is written in **Rust** at a fixed `1/60 s` timestep, compiles to **WebAssembly** for the browser, and compiles natively inside a **Vercel Rust Function**. The browser never submits a score—it submits the quantized input log (`BPL1`), and the server replays the run with the exact same crate to compute the official score.
 
+**Trying the game.** Play the GitHub Pages demo in landscape. The online leaderboard requires running the separate Rust server included in the repository.
+
 ## Stack and frame pipeline
 
 | Layer | Technology |

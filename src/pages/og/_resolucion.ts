@@ -21,7 +21,7 @@ const COPY: Record<OgDesignLocale, Record<OgDesignCard, CardCopy>> = {
     home: {
       kicker: "desarrollador full-stack",
       name: "Sebastián\nBravo",
-      description: "plataformas web completas, con IA donde resuelve un problema real",
+      description: "React · TypeScript · Python · PostgreSQL",
       domain: "sebita.dev",
     },
     links: {
@@ -41,7 +41,7 @@ const COPY: Record<OgDesignLocale, Record<OgDesignCard, CardCopy>> = {
     home: {
       kicker: "full-stack developer",
       name: "Sebastián\nBravo",
-      description: "complete web platforms, with AI where it solves a real problem",
+      description: "React · TypeScript · Python · PostgreSQL",
       domain: "sebita.dev/en",
     },
     links: {

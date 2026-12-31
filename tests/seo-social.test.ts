@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { buildResolucionOgSvg } from "../src/pages/og/_resolucion";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -25,7 +26,7 @@ describe("OG social image fallback", () => {
   it("defaults og:image and twitter:image to a static crawler-safe PNG per locale", async () => {
     const layout = await readFile("src/layouts/Layout.astro", "utf8");
 
-    expect(layout).toContain("`/og/${locale}.png`");
+    expect(layout).toContain("`/og/${locale}.png?v=2`");
     expect(layout).not.toMatch(/\.svg\?title=/);
     const seoTags = await readFile("src/components/SeoTags.astro", "utf8");
     expect(seoTags).toContain('"1200"');
@@ -98,6 +99,16 @@ describe("og-image template unit contract", () => {
     expect(svg).toContain("A&amp;B &lt;test&gt; &quot;q&quot;");
     expect(svg).not.toContain("A&B <test>");
     expect(svg).toContain('width="1200" height="630"');
-    expect(buildOgSvg("en")).toContain("Frontend Developer");
+    expect(svg).toContain("Desarrollador Full-Stack");
+    expect(buildOgSvg("en", "Demo")).toContain("Full-Stack Developer");
+  });
+
+  it.each(OG_LOCALES)("keeps the %s sharing card in sync with the full-stack profile", (locale) => {
+    const svg = buildOgSvg(locale);
+    expect(svg).toBe(buildResolucionOgSvg(locale, "home"));
+    expect(svg).toContain(locale === "es" ? "desarrollador full-stack" : "full-stack developer");
+    expect(svg).toContain("Sebastián");
+    expect(svg).toContain("React · TypeScript · Python · PostgreSQL");
+    expect(buildOgSvg(locale, "x".repeat(101))).toBe(svg);
   });
 });

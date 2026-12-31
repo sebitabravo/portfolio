@@ -1,3 +1,5 @@
+import { buildResolucionOgSvg } from "../pages/og/_resolucion"
+
 export const OG_WIDTH = 1200
 export const OG_HEIGHT = 630
 export const OG_TITLE_MAX_LENGTH = 100
@@ -11,8 +13,8 @@ const localeLabels = {
 } as const
 
 const localeSubtitles = {
-  es: "Desarrollador Frontend",
-  en: "Frontend Developer",
+  es: "Desarrollador Full-Stack",
+  en: "Full-Stack Developer",
 } as const
 
 export function resolveOgLocale(locale: string | undefined): OgLocale {
@@ -36,7 +38,12 @@ function escapeOgText(value: string): string {
 }
 
 export function buildOgSvg(locale: OgLocale, requestedTitle?: string | null): string {
-  const title = resolveOgTitle(requestedTitle ?? null, locale)
+  // Keep the crawler PNG and the canonical home SVG on the same template.
+  if (!requestedTitle || requestedTitle.length > OG_TITLE_MAX_LENGTH) {
+    return buildResolucionOgSvg(locale, "home")
+  }
+
+  const title = requestedTitle
   const subtitle = localeSubtitles[locale]
   const safeTitle = escapeOgText(title)
 

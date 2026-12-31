@@ -42,7 +42,7 @@
     "@playwright/test": "^1.65.0",
     "@vitest/coverage-v8": "4.1.12",
     "happy-dom": "21.0.4",
-    "prettier": "3.9.6",
+    "prettier": "3.10.3",
     "prettier-plugin-astro": "0.14.1",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"

@@ -27,11 +27,31 @@ for (const [route, param] of [["/", "proyecto"], ["/en/", "project"]] as const) 
     }
   })
 
-  test(`all pinned projects have demos and shareable URLs on ${route}`, async ({ page }) => {
+  test(`old project links open their article and video on ${route}`, async ({ page }) => {
+    const archived = {
+      nodo: "nodo-ecommerce-flow-dropshipping-chile",
+      copiloto: "copiloto-recepcion-hotel-ia-local",
+      wenuke: "wenuke-asistente-climatico-whatsapp",
+      vulcania: "vulcania-monitoreo-volcanico-comunitario",
+    }
+    for (const [slug, id] of Object.entries(archived)) {
+      const suffix = route === "/en/" && slug !== "wenuke" ? "-en" : ""
+      await page.goto(`${route}?${param}=${slug}`, { waitUntil: "commit" })
+      await expect(page).toHaveURL(new RegExp(`${route}blog/${id}${suffix}/?$`))
+      await expect(page.locator("article [data-play]")).toHaveAttribute("href", `/demos/${slug}.mp4`)
+    }
+    await page.goto(`${route}?${param}=constructor`)
+    await expect(page.getByRole("tab", { selected: true })).toHaveId("tab-kintumed")
+  })
+
+  test(`all selected projects have demos and shareable URLs on ${route}`, async ({ page }) => {
     await page.goto(`${route}?${param}=agrovoz`)
     const stage = page.locator(".stage")
     await expect(stage.getByRole("tab", { selected: true })).toHaveId("tab-agrovoz")
-    for (const slug of ["kintumed", "nodo", "breach-protocol", "copiloto", "agrovoz", "manttoai"]) {
+    const selected = ["kintumed", "agrovoz", "breach-protocol", "manttoai"]
+    await expect(stage.getByRole("tab")).toHaveCount(selected.length)
+    expect(await stage.getByRole("tab").evaluateAll((tabs) => tabs.map((tab) => tab.getAttribute("data-slug")))).toEqual(selected)
+    for (const slug of selected) {
       const panel = stage.locator(`#panel-${slug}`)
       await expect(panel.locator('.panel-links a[href^="https://github.com/sebitabravo/"]')).toHaveCount(1)
       await expect(panel.locator('.panel-links a[href^="https://"]:not([href^="https://github.com/"])')).toHaveCount(1)

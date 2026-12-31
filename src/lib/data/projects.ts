@@ -8,8 +8,8 @@ const coreProjectEntries: ProjectEntry[] = [
     stage: PROJECT_STAGES.ORANGE,
     tags: ["FastAPI", "Python", "Docker", "JavaScript", "SQLite"],
     featured: false,
-    homeStage: true,
-    stageOrder: 3,
+    homeStage: false,
+    stageOrder: 5,
     status: "demo",
     publishDate: new Date("2026-10-28"),
     githubUrl: "https://github.com/sebitabravo/copiloto-recepcion",
@@ -53,7 +53,7 @@ const coreProjectEntries: ProjectEntry[] = [
     tags: ["Python", "FastAPI", "SQLite", "Astro", "WhatsApp API"],
     featured: false,
     homeStage: true,
-    stageOrder: 4,
+    stageOrder: 1,
     status: "demo",
     publishDate: new Date("2026-12-22"),
     githubUrl: "https://github.com/sebitabravo/AgroVoz",
@@ -63,7 +63,7 @@ const coreProjectEntries: ProjectEntry[] = [
       blogSlug: "agrovoz-demo-consultas",
       title: "AgroVoz",
       domain: "Agricultura · Voz y texto",
-      tagline: "¿A cuánto está la papa en Santiago? Precios agrícolas y clima por WhatsApp",
+      tagline: "¿A cuánto está la papa en Santiago? Consulta el precio, el mercado y la fecha del dato.",
       description:
         "Asistente para agricultores chilenos. La demo web permite consultar precios de ODEPA y pronósticos de Open-Meteo por texto.",
       metrics: [
@@ -79,7 +79,7 @@ const coreProjectEntries: ProjectEntry[] = [
       blogSlug: "agrovoz-demo-consultas-en",
       title: "AgroVoz",
       domain: "Agriculture · Voice and text",
-      tagline: "What do potatoes cost in Santiago today? Market prices and weather on WhatsApp",
+      tagline: "What do potatoes cost in Santiago? Check the price, market and date of the quote.",
       description:
         "An assistant for farmers in Chile. The web demo takes text queries for ODEPA market prices and Open-Meteo forecasts.",
       metrics: [
@@ -97,8 +97,8 @@ const coreProjectEntries: ProjectEntry[] = [
     stage: PROJECT_STAGES.GREEN,
     tags: ["FastAPI", "Python", "Groq LLM", "WhatsApp API", "Turso"],
     featured: false,
-    homeStage: true,
-    stageOrder: 5,
+    homeStage: false,
+    stageOrder: 6,
     status: "production",
     publishDate: new Date("2026-05-03"),
     githubUrl: "https://github.com/sebitabravo/Wenuke",
@@ -138,9 +138,9 @@ const coreProjectEntries: ProjectEntry[] = [
     slug: "vulcania",
     stage: PROJECT_STAGES.RED,
     tags: ["Next.js", "TypeScript", "Supabase", "Leaflet"],
-    featured: true,
-    homeStage: true,
-    stageOrder: 6,
+    featured: false,
+    homeStage: false,
+    stageOrder: 7,
     status: "production",
     publishDate: new Date("2026-03-02"),
     githubUrl: "https://github.com/sebitabravo/vulcania-web",
@@ -181,7 +181,7 @@ const coreProjectEntries: ProjectEntry[] = [
     tags: ["FastAPI", "React", "Machine Learning", "Docker", "IoT"],
     featured: false,
     homeStage: true,
-    stageOrder: 7,
+    stageOrder: 3,
     status: "demo",
     publishDate: new Date("2026-04-29"),
     githubUrl: "https://github.com/sebitabravo/ManttoAI",
@@ -190,27 +190,33 @@ const coreProjectEntries: ProjectEntry[] = [
     es: {
       title: "ManttoAI",
       domain: "IoT · Machine Learning",
-      tagline: "Mantenimiento predictivo con IoT y Machine Learning",
+      tagline: "Un panel para detectar qué equipos necesitan revisión a partir de su temperatura, humedad y vibración.",
       description:
         "Mantenimiento predictivo con IoT y ML: telemetría en tiempo real, alertas y dashboard. Modelo entrenado con 12.000 registros sintéticos.",
       metrics: [
-        { label: "Datos sintéticos", value: "93% F1-Score" },
-        { label: "Código", value: "Disponible" },
+        { label: "Lecturas sintéticas", value: "12.000" },
+        { label: "Modelo", value: "F1 del 93 %" },
       ],
-      decision: "Random Forest explicable con 5 features en vez de deep learning, sin GPU.",
+      decision:
+        "El ESP32 envía lecturas por MQTT. El panel de React separa las alertas por umbral de la estimación de riesgo del modelo.",
+      tradeoff:
+        "El modelo se evaluó con datos sintéticos. Su rendimiento en maquinaria real queda por medir. El primer acceso a la demo puede tardar hasta un minuto.",
       blogSlug: "manttoai-ml-iot-random-forest",
     },
     en: {
       title: "ManttoAI",
       domain: "IoT · Machine Learning",
-      tagline: "Predictive maintenance with IoT and Machine Learning",
+      tagline: "A dashboard that uses temperature, humidity and vibration to identify equipment that needs attention.",
       description:
         "Predictive maintenance with IoT and ML: real-time telemetry, alerts and dashboard. Model trained on 12,000 synthetic records.",
       metrics: [
-        { label: "Synthetic data", value: "93% F1-Score" },
-        { label: "Code", value: "Available" },
+        { label: "Synthetic readings", value: "12,000" },
+        { label: "Model", value: "93% F1" },
       ],
-      decision: "Explainable Random Forest with 5 features instead of deep learning, no GPU.",
+      decision:
+        "The ESP32 sends readings over MQTT. The React dashboard separates threshold alerts from the risk estimate produced by the model.",
+      tradeoff:
+        "The model was evaluated on synthetic data. Performance on real machinery remains untested. The demo may take up to a minute to start.",
       blogSlug: "manttoai-ml-iot-random-forest-en",
     },
   },

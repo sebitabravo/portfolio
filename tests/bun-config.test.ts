@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 // - blockExoticSubdeps has no Bun equivalent: the registry-only resolution
 //   check on bun.lock below is the executable replacement.
 // - trustPolicy no-downgrade also has no Bun equivalent; dependabot's 7-day
-//   npm cooldown plus the CI production audit are the remaining mitigations
+//   Bun cooldown plus the CI production audit are the remaining mitigations
 //   (asserted in tests/supply-chain.test.ts).
 
 const EXCLUDED = ["http-cache-semantics@4.3.0", "undici@8.12.2", "fast-uri@4.2.3"];
@@ -24,7 +24,7 @@ const OVERRIDES = {
   devalue: "5.9.3",
   vite: ">=8.3.7",
   picomatch: ">=4.0.4",
-  "js-yaml": "4.3.2",
+  "js-yaml": "4.3.3",
   nanoid: ">=3.3.18",
   postcss: ">=8.5.23",
   svgo: ">=4.1.0",

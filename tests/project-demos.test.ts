@@ -1,12 +1,15 @@
 import { readFileSync, statSync } from "node:fs"
 import { describe, expect, it } from "vitest"
-import { getStageProjects } from "../src/lib/data/projects"
+import { getProjects, getStageProjects } from "../src/lib/data/projects"
 import { projectDemo } from "../src/lib/project-demos"
 
 describe("project demos", () => {
   it("keeps the same complete set of playable files in both languages", () => {
-    const slugs = getStageProjects("es").map((project) => project.slug)
-    expect(slugs).toEqual(getStageProjects("en").map((project) => project.slug))
+    const selected = ["kintumed", "agrovoz", "breach-protocol", "manttoai"]
+    for (const locale of ["es", "en"] as const) {
+      expect(getStageProjects(locale).map((p) => p.slug)).toEqual(selected)
+    }
+    const slugs = getProjects("es").map((project) => project.slug).filter((slug) => projectDemo(slug))
     expect(slugs).toHaveLength(8)
     for (const slug of slugs) {
       const demo = projectDemo(slug)!

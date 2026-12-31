@@ -5,7 +5,7 @@
 // renderiza un panel por proyecto y alterna `hidden`).
 import { expect, test, type Page } from "@playwright/test"
 
-const PROJECTS = ["kintumed", "nodo", "breach-protocol", "copiloto", "agrovoz", "wenuke", "vulcania", "manttoai"] as const
+const PROJECTS = ["kintumed", "agrovoz", "breach-protocol", "manttoai"] as const
 type Slug = (typeof PROJECTS)[number]
 
 test.describe("Stage keyboard selection", () => {
@@ -44,7 +44,7 @@ test.describe("Stage keyboard selection", () => {
   test("ArrowDown mueve selección, panel e imagen al segundo proyecto", async ({ page }) => {
     await focusFirstTab(page)
     await page.keyboard.press("ArrowDown")
-    await expectSelected(page, "nodo")
+    await expectSelected(page, "agrovoz")
   })
 
   test("ArrowUp desde la primera pestaña envuelve a la última", async ({ page }) => {
@@ -56,7 +56,7 @@ test.describe("Stage keyboard selection", () => {
   test("Home vuelve al primer proyecto tras avanzar", async ({ page }) => {
     await focusFirstTab(page)
     await page.keyboard.press("ArrowDown")
-    await expectSelected(page, "nodo")
+    await expectSelected(page, "agrovoz")
     await page.keyboard.press("Home")
     await expectSelected(page, "kintumed")
   })

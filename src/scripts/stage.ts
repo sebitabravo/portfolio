@@ -181,6 +181,14 @@ export function setupStage(): void {
   // Estado inicial: si viene ?proyecto=<slug> o ?project=<slug>, abre ese proyecto directo.
   const params = new URLSearchParams(window.location.search)
   const requested = params.get("proyecto") ?? params.get("project")
+  if (requested) {
+    const routes = firstTab.closest<HTMLElement>("[data-archived-demos]")?.dataset.archivedDemos
+    const archived: Record<string, string> = JSON.parse(routes ?? "{}")
+    if (Object.hasOwn(archived, requested)) {
+      window.location.replace(archived[requested])
+      return
+    }
+  }
   if (requested && tabs.some((tab) => tab.dataset.slug === requested)) {
     select(requested, ctx, false)
   } else {

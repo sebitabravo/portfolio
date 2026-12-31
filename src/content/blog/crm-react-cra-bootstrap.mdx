@@ -1,7 +1,7 @@
 ---
 title: "CRM React: migración de vanilla JS a componentes con Create React App y Bootstrap"
 description: "Proyecto educacional de INACAP. Segunda versión del CRM migrada a React con CRA, React Router, Axios y Bootstrap. El salto de manipular el DOM a pensar en componentes."
-publishDate: 2023-06-15
+publishDate: 2024-07-05
 tags: ["React", "CRA", "Bootstrap", "React Router", "Axios", "Educacional"]
 academic: true
 topic: "web"
@@ -9,6 +9,8 @@ image: "crm-evolucion"
 ---
 
 Después de construir un CRM en JavaScript vanilla, el siguiente paso lógico era migrarlo a React. Este proyecto fue parte de mi formación en INACAP y representó el salto conceptual más importante: dejar de pensar en "qué div muestro ahora" y empezar a pensar en "qué componente renderiza esta ruta".
+
+*Esta retrospectiva usa como referencia el primer commit que se conserva en Git. El trabajo de clases pudo empezar antes.*
 
 ## Qué cambió
 
@@ -31,7 +33,7 @@ La tabla interactiva de clientes pasó de 200 líneas de manipulación manual de
 
 El cambio más grande no fue técnico — fue mental. Componentes, props, estado, ciclo de vida. React te fuerza a pensar en unidades reutilizables y flujo de datos unidireccional. Bootstrap aceleró el desarrollo de la UI pero el resultado se veía genérico — todas las apps CRA + Bootstrap se parecen.
 
-CRA era el estándar en 2023. Un año después ya era obsoleto frente a Vite. Así de rápido se mueve el ecosistema frontend.
+Con Create React App pude concentrarme en separar la interfaz en componentes. En CRM Workers pasé a Vite y mantuve esa forma de organizar las pantallas.
 
 ## Código abierto
 

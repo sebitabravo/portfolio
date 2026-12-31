@@ -30,10 +30,6 @@
         <li>Capstone project approved in December 2026: Kintumed, patient transport coordination.</li>
       </ul>
     </section>
-    <section>
-      <p class="row"><strong>Liceo Politécnico Pueblo Nuevo</strong> <span>2021 - 2022</span></p>
-      <p>Technical high school degree in Telecommunications | Temuco, Chile</p>
-    </section>
 
     <h2>Experience</h2>
     <section>
@@ -64,40 +60,38 @@
     <section>
       <p class="row">
         <span
-          ><strong>Kintumed</strong>, capstone project, team of two |
+          ><strong>Kintumed</strong>, two-person capstone project |
           <a href="https://kintumed.sbravo.app">kintumed.sbravo.app</a></span
-        >
-        <span>2026</span>
+        ><span>2026</span>
       </p>
-      <p><em>TypeScript, Astro, Preact, PostgreSQL, Supabase, Drizzle ORM, PWA, Playwright</em></p>
+      <p><em>TypeScript, Astro, Preact, PostgreSQL, Supabase, Playwright</em></p>
       <ul>
         <li>
-          Built a PWA to coordinate patient transport that records offline and syncs when the network returns: 0 records
-          lost and 0 duplicates in the test with an Android phone. Pilot with synthetic data.
+          Built a web app for logging patient transfers offline. In a test on one Android phone, both offline events
+          survived a page reload and synced after reconnection. The pilot used synthetic data.
         </li>
         <li>
-          Implemented role permissions checked on the server and in the database, a history that cannot be edited, and
-          two-factor authentication for administrators.
+          Implemented role-based access in the server and database, an append-only history and two-factor authentication
+          for administrators.
         </li>
         <li>
-          Automated more than 4,400 tests in continuous integration and measured a p95 under 1 second with 50 simulated
-          users.
+          Measured request list and detail reads with 50 simulated users. In two 10-minute runs, 95% of responses took
+          less than one second. The project has over 4,400 automated tests.
         </li>
       </ul>
     </section>
     <section>
       <p class="row">
         <span
-          ><strong>NODO</strong>, online store |
-          <a href="https://github.com/sebitabravo/nodo">github.com/sebitabravo/nodo</a></span
-        >
-        <span>2026</span>
+          ><strong>AgroVoz</strong>, agricultural queries on WhatsApp |
+          <a href="https://github.com/sebitabravo/AgroVoz">github.com/sebitabravo/AgroVoz</a></span
+        ><span>2026</span>
       </p>
-      <p><em>TypeScript, Next.js, React, PostgreSQL, Tailwind CSS</em></p>
+      <p><em>Python, FastAPI, SQLite, Astro</em></p>
       <ul>
         <li>
-          Developed an e-commerce site with Flow.cl payments, Chilean tax ID validation, a checker for 23 Mac models and
-          supplier orders signed with HMAC-SHA256.
+          Built a voice assistant for farmers to look up produce prices and weather forecasts. The text-based web demo
+          shows the market, unit and date for each price reported by Chile’s agricultural statistics office, ODEPA.
         </li>
       </ul>
     </section>
@@ -106,43 +100,31 @@
         <span
           ><strong>Breach Protocol</strong>, 3D browser game |
           <a href="https://github.com/sebitabravo/breach-protocol">github.com/sebitabravo/breach-protocol</a></span
-        >
-        <span>2026</span>
+        ><span>2026</span>
       </p>
       <p><em>Rust, WebAssembly, TypeScript, Three.js</em></p>
       <ul>
-        <li>Programmed a deterministic 60 Hz simulation in Rust; the server replays each match to verify the score.</li>
-      </ul>
-    </section>
-    <section>
-      <p class="row">
-        <span
-          ><strong>Werken-mapu</strong>, first place at the NTT DATA TICSUR hackathon |
-          <a href="https://github.com/sebitabravo/Wenuke">github.com/sebitabravo/Wenuke</a></span
-        >
-        <span>2026</span>
-      </p>
-      <p><em>Python, FastAPI, LLM, WhatsApp API</em></p>
-      <ul>
-        <li>Created an assistant that sends small farmers frost and rain alerts based on their crop.</li>
-      </ul>
-    </section>
-    <section>
-      <p class="row">
-        <span
-          ><strong>ManttoAI</strong>, predictive maintenance with IoT |
-          <a href="https://github.com/sebitabravo/ManttoAI">github.com/sebitabravo/ManttoAI</a></span
-        >
-        <span>2026</span>
-      </p>
-      <p><em>Python, FastAPI, React, MySQL, MQTT, Docker, scikit-learn</em></p>
-      <ul>
         <li>
-          Integrated real-time sensor telemetry with a model that estimates failure risk (93% F1 on synthetic data).
+          Separated simulation from rendering to replay matches from player inputs. The Rust core runs at a fixed 60
+          steps per second independent of the display frame rate.
         </li>
       </ul>
     </section>
-
+    <section>
+      <p class="row">
+        <span
+          ><strong>ManttoAI</strong>, predictive maintenance |
+          <a href="https://github.com/sebitabravo/ManttoAI">github.com/sebitabravo/ManttoAI</a></span
+        ><span>2026</span>
+      </p>
+      <p><em>Python, FastAPI, React, MQTT, ESP32, scikit-learn</em></p>
+      <ul>
+        <li>
+          Integrated temperature, humidity and vibration readings into an alert dashboard. The failure risk model
+          achieved a 93% F1 score on an evaluation using 12,000 synthetic records.
+        </li>
+      </ul>
+    </section>
     <h2>Skills and Certifications</h2>
     <p><strong>Programming languages:</strong> TypeScript, JavaScript, Python, SQL, PHP, Rust</p>
     <p>
@@ -156,5 +138,6 @@
       <strong>Certifications:</strong> AWS Academy Cloud Foundations (2025); Full Stack Developer, Database Design and
       Management, and Agile Systems Design (INACAP, 2024)
     </p>
+    <p><strong>Award</strong> · First place as a team in the NTT DATA hackathon at TIC Sur (2026).</p>
   </body>
 </html>

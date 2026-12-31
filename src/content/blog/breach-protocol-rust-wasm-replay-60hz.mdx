@@ -14,6 +14,8 @@ Un leaderboard en un juego de navegador suele romperse en diez segundos: el clie
 
 En **Breach Protocol** diseñé la arquitectura al revés: el núcleo completo de simulación corre en **Rust** con paso fijo de `1/60 s`, compila a **WebAssembly** para el navegador y al mismo tiempo compila nativo dentro de una **Vercel Rust Function**. El navegador nunca envía un puntaje: envía el registro de entradas (`BPL1`) y el servidor vuelve a jugar la partida completa para calcular el resultado.
 
+**Para probarlo.** La demo de GitHub Pages permite jugar en horizontal. La clasificación en línea requiere ejecutar el servidor de Rust incluido en el repositorio.
+
 ## Stack y flujo por frame
 
 | Capa | Tecnología |

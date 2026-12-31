@@ -30,7 +30,7 @@
     "roleLocation": "Chile / Remote",
     "specialization": "Full-stack web · PWA · Applied AI",
     "metaLabel": "Availability and location",
-    "intro": "I build web apps that work offline, AI assistants and browser tools.",
+    "intro": "I started out installing fiber in Temuco, Chile. Today I build web apps that keep working when the connection drops.",
     "contact": "Contact",
     "available": "Available for work",
     "downloadCv": "Download CV",
@@ -38,12 +38,15 @@
     "viewProjects": "View projects",
     "proofLabel": "Verifiable highlights",
     "caseStudies": "case studies",
-    "liveDemos": "live demos",
     "kintumedTests": "tests in Kintumed"
   },
   "story": {
-    "label": "From concept to deployment",
-    "acts": ["It starts with a real problem.", "It becomes code built to last.", "And ends up running in production."]
+    "label": "My path",
+    "acts": [
+      "My first CRM taught me how to organize screens.",
+      "At MIMASOFT I separated access by company.",
+      "On Kintumed I learned to sync without duplicates."
+    ]
   },
   "os": {
     "shortcuts": "Desktop shortcuts",

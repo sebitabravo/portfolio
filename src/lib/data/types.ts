@@ -52,7 +52,7 @@ export interface Project {
   featured: boolean
   /** Bandera del escenario del home: false excluye el proyecto del índice y el escenario (§10). */
   homeStage: boolean
-  /** Orden del índice del escenario (§3: copiloto, wenuke, vulcania, manttoai). */
+  /** Orden de presentación en portada, independiente del catálogo completo. */
   stageOrder: number
   status: ProjectStatus
   metrics?: { label: string; value: string }[]

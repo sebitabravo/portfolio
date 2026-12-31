@@ -9,7 +9,7 @@ import { projectDemo } from "@/lib/project-demos"
 import ProjectVideo from "@/components/ProjectVideo.astro"
 import Icon from "@/components/Icon.astro"
 import TechList from "@/components/TechList.astro"
-import { getStageProjects } from "@/lib/data/projects"
+import { getProjects, getStageProjects } from "@/lib/data/projects"
 import { getProjectScreenshot } from "@/lib/portfolio-images"
 import { getTranslations, type Locale } from "@/lib/i18n"
 import { articleTitleTransitionName } from "@/scripts/transitions"
@@ -26,6 +26,13 @@ const projects = getStageProjects(locale)
 const tabName = (blogSlug: string): string => articleTitleTransitionName(blogSlug)
 
 const blogUrl = (blogSlug: string): string => (locale === "en" ? `/en/blog/${blogSlug}` : `/blog/${blogSlug}`)
+
+// Los enlaces compartidos antes de reducir la portada siguen abriendo el caso y su video.
+const archivedDemos = Object.fromEntries(
+  getProjects(locale).flatMap(({ slug, blogSlug, homeStage }) =>
+    !homeStage && blogSlug && projectDemo(slug) ? [[slug, blogUrl(blogSlug)]] : [],
+  ),
+)
 
 const statusLabel = (status: string, liveUrl?: string, githubUrl?: string): string => {
   if (status === "development") return t.projects.statusDevelopment
@@ -45,7 +52,7 @@ const ORIGIN = "https://sebita.dev"
 const absolute = (href: string): string => (href.startsWith("/") ? ORIGIN + href : href)
 ---
 
-<div class="stage">
+<div class="stage" data-archived-demos={JSON.stringify(archivedDemos)}>
   <ul class="index" role="tablist" aria-orientation="vertical" aria-label={t.projects.title}>
     {
       projects.map((project, i) => {

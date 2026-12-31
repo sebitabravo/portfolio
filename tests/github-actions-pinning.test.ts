@@ -42,17 +42,12 @@ describe("GitHub Actions immutable references", () => {
     );
   });
 
-  it("gates automated npm updates behind a 7-day cooldown", async () => {
+  it("gates automated Bun updates behind a 7-day cooldown", async () => {
     const config = await readFile(".github/dependabot.yml", "utf8");
 
-    expect(config).toMatch(/package-ecosystem:\s*["']?npm["']?/);
-    for (const key of [
-      "default-days",
-      "semver-major-days",
-      "semver-minor-days",
-      "semver-patch-days",
-    ]) {
-      expect(config).toMatch(new RegExp(`${key}:\\s*7\\b`));
-    }
+    const bun = config.split(/^\s*- package-ecosystem:\s*/m).find((entry) => entry.startsWith("bun\n"));
+    expect(bun).toMatch(/directory:\s*\/\s+schedule:\s+interval:\s*weekly\s+cooldown:\s+default-days:\s*7\b/);
+    // All release types inherit the same seven-day period.
+    expect(bun).not.toMatch(/(?:exclude|semver-\w+-days):/);
   });
 });

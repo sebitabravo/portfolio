@@ -26,7 +26,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     slug: "kintumed",
     stage: PROJECT_STAGES.BLUE,
     tags: ["Astro", "Preact", "TypeScript", "Supabase", "Drizzle ORM", "PWA"],
-    featured: false,
+    featured: true,
     homeStage: true,
     stageOrder: 0,
     status: "demo",
@@ -37,33 +37,33 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     es: {
       title: "Kintumed",
       domain: "Salud · PWA offline-first",
-      tagline: "Coordinación y trazabilidad de traslados de pacientes con sincronización offline",
+      tagline: "¿Cómo registra un traslado la tripulación cuando se queda sin señal?",
       description:
         "Proyecto de Título aprobado (INACAP, equipo de dos): consola web para operadoras y PWA móvil para tripulaciones que registra hitos sin señal en IndexedDB y sincroniza al volver la red. Piloto con datos sintéticos, historial que no se puede editar, RLS en Supabase y pruebas unitarias, de integración, E2E y de carga.",
       metrics: [
-        { label: "Pruebas", value: "4.000+ automáticas" },
-        { label: "Sin señal", value: "0 registros perdidos" },
+        { label: "Piloto", value: "Datos sintéticos" },
+        { label: "Equipo", value: "2 personas" },
       ],
       decision:
-        "PWA offline-first con IndexedDB + Supabase Realtime para registrar controles en terreno sin depender de cobertura móvil.",
+        "Guardamos cada hito en el teléfono con un identificador único. Al recuperar la conexión, la aplicación reenvía los pendientes y el servidor descarta duplicados.",
       tradeoff:
-        "Separar migraciones Drizzle de políticas RLS en Supabase suma disciplina al deploy, pero deja la autorización verificada en dos capas: middleware y base de datos.",
+        "La consola solo ve los cambios cuando vuelve la red. En un Android, ambos registros sobrevivieron a una recarga sin conexión y se sincronizaron después.",
       blogSlug: "kintumed-arquitectura-hexagonal-pwa-offline",
     },
     en: {
       title: "Kintumed",
       domain: "HealthTech · Offline-first PWA",
-      tagline: "Patient transport coordination and traceability with offline synchronization",
+      tagline: "How can a crew log a patient transfer when the signal drops?",
       description:
         "Approved capstone project (INACAP, team of two): dispatch web console and mobile PWA for ambulance crews that records milestones offline in IndexedDB and syncs on reconnect. Synthetic-data pilot with an append-only history, Supabase RLS, and unit, integration, E2E and load tests.",
       metrics: [
-        { label: "Tests", value: "4,000+ automated" },
-        { label: "Offline", value: "0 records lost" },
+        { label: "Pilot", value: "Synthetic data" },
+        { label: "Team", value: "2 people" },
       ],
       decision:
-        "Offline-first PWA with IndexedDB + Supabase Realtime so field crews record milestones without relying on cellular signal.",
+        "We store each event on the phone with a unique ID. Once connectivity returns, the app retries pending events and the server filters out duplicates.",
       tradeoff:
-        "Keeping Drizzle migrations separate from Supabase RLS policies adds a deploy step, but keeps authorization checked in two layers: middleware and database.",
+        "Dispatch only sees updates after reconnection. On one Android phone, both events survived an offline reload and synced when the network returned.",
       blogSlug: "kintumed-arquitectura-hexagonal-pwa-offline-en",
     },
   },
@@ -72,8 +72,8 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     stage: PROJECT_STAGES.VIOLET,
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS", "Resend"],
     featured: false,
-    homeStage: true,
-    stageOrder: 1,
+    homeStage: false,
+    stageOrder: 4,
     status: "production",
     publishDate: new Date("2026-11-29"),
     githubUrl: "https://github.com/sebitabravo/nodo",
@@ -119,7 +119,7 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     featured: false,
     homeStage: true,
     stageOrder: 2,
-    status: "production",
+    status: "demo",
     publishDate: new Date("2026-11-25"),
     githubUrl: "https://github.com/sebitabravo/breach-protocol",
     liveUrl: "https://sebitabravo.github.io/breach-protocol/",
@@ -127,33 +127,33 @@ export const flagshipProjectEntries: ProjectEntry[] = [
     es: {
       title: "Breach Protocol",
       domain: "3D · Rust / WASM",
-      tagline: "FPS arcade 3D en el navegador con núcleo determinista en Rust/WASM a 60 Hz",
+      tagline: "Un juego 3D que reproduce la misma partida a partir de los controles del jugador.",
       description:
-        "Juego en primera persona en WebGL 2 / Three.js sin plugins, impulsado por simulación de paso fijo en Rust compilado a WebAssembly. Clasificación verificada por replay en servidor, resolución adaptativa y pruebas E2E de presupuesto de draw calls y shaders.",
+        "Juego 3D en el navegador con simulación determinista en Rust y WebAssembly. El repositorio incluye un servidor para verificar las partidas.",
       metrics: [
-        { label: "Simulación", value: "60 Hz Rust/WASM" },
-        { label: "Draw calls", value: "20 / 30 / 60" },
+        { label: "Simulación", value: "60 Hz" },
+        { label: "Motor gráfico", value: "WebGL 2" },
       ],
       decision:
-        "El cliente envía un registro de entradas en vez de un puntaje: el servidor re-ejecuta el mismo crate de Rust para verificar el resultado.",
+        "Separé la simulación en Rust del dibujo en Three.js. El juego calcula 60 pasos por segundo aunque la pantalla dibuje a otro ritmo.",
       tradeoff:
-        "Precalentar shaders bajo la pantalla de carga exige tests que interceptan `linkProgram` para asegurar 0 enlaces nuevos en el primer cuadro.",
+        "La demo permite jugar en horizontal. Para verificar puntajes con una repetición hace falta ejecutar el servidor que incluye el repositorio.",
       blogSlug: "breach-protocol-rust-wasm-replay-60hz",
     },
     en: {
       title: "Breach Protocol",
       domain: "3D · Rust / WASM",
-      tagline: "Browser 3D arcade FPS powered by a deterministic 60 Hz Rust/WASM core",
+      tagline: "A 3D browser game that can replay a match from player inputs.",
       description:
-        "Plugin-free WebGL 2 / Three.js first-person shooter running a fixed-timestep Rust simulation compiled to WebAssembly. Server-side replay-verified leaderboard, adaptive resolution scaling, and E2E draw-call and shader-compilation budget checks.",
+        "A 3D browser game with a deterministic Rust and WebAssembly simulation. The repository includes a separate replay verification server.",
       metrics: [
-        { label: "Simulation", value: "60 Hz Rust/WASM" },
-        { label: "Draw calls", value: "20 / 30 / 60" },
+        { label: "Simulation", value: "60 Hz" },
+        { label: "Rendering", value: "WebGL 2" },
       ],
       decision:
-        "Clients submit an input log instead of a score: the server replays the exact same Rust crate to compute and verify the result.",
+        "I separated the Rust simulation from the Three.js renderer. The simulation advances 60 steps per second regardless of the display frame rate.",
       tradeoff:
-        "Warming shaders behind the loading screen requires E2E tests intercepting `linkProgram` to enforce 0 new shader links on frame one.",
+        "Play the demo in landscape. Score verification by replay requires running the separate server included in the repository.",
       blogSlug: "breach-protocol-rust-wasm-replay-60hz-en",
     },
   },
